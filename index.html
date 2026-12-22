@@ -34,7 +34,7 @@ h1{font-size:clamp(38px,6vw,76px);font-weight:850;font-stretch:104%;line-height:
 #relogio{width:clamp(104px,13vw,168px);display:block}
 #abas{display:flex;flex-wrap:wrap;gap:8px;margin-block:22px 0;padding-left:14px;font-size:16px}
 #abas button{min-height:44px;padding:8px 18px;font-weight:600;border:3px solid var(--borda);border-bottom:0;border-radius:9px 9px 0 0;background:var(--parede)}
-#abas button:hover{background:light-dark(#fff,#273734)}#abas [aria-pressed=true]{background:var(--moldura);color:#fff}
+#abas button:hover:not([aria-pressed=true]){background:light-dark(#fff,#273734)}#abas [aria-pressed=true]{background:var(--moldura);color:#fff}
 /* quadro */
 #mesa{display:grid;gap:36px;align-items:start}
 #quadro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px;background:var(--moldura);border-radius:10px;outline:3px solid var(--borda);outline-offset:-3px}
@@ -151,7 +151,17 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 #porta input{display:block;width:100%;min-height:44px;font:inherit;padding:6px 2px;color:var(--tinta);background:var(--papel);border:0;border-bottom:3px solid var(--tinta);border-radius:0}
 #porta button{margin-top:24px;min-height:48px;width:100%;background:var(--tinta);color:#fff;font-weight:700;text-align:center;border-radius:8px}
 #porta button:hover{background:var(--verde)}#porta [role=alert]{margin-top:14px;color:var(--carimbo);font-weight:600}
-.fechado :is(#mesa,#livro,#abas),.aberto #porta{display:none!important}
+/* plugins */
+#plug{padding-bottom:64px}
+#plug ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;padding:16px;background:var(--moldura);border-radius:10px;outline:3px solid var(--borda);outline-offset:-3px}
+#plug li{display:flex;flex-direction:column;border:3px solid #1c2b2e;border-radius:8px;overflow:hidden}
+#plug .topo{position:relative;height:104px;background:var(--c);border-bottom:3px solid #1c2b2e;overflow:hidden}
+#plug .topo .gente{top:8px;left:16px;margin:0;width:120px;height:142px;clip-path:none}#plug .placa{left:auto;right:10px;top:10px;transform:none}
+#plug .miolo{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}#plug h3{font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+#plug .miolo p{margin-top:5px;line-height:1.35}#plug dl{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 10px;margin:12px 0 14px;padding-top:9px;border-top:2px solid var(--claro);font-size:15px;line-height:1.3}
+#plug dt{color:var(--verde)}#plug dd{margin:0}#plug .end{overflow-wrap:anywhere;font-weight:650;user-select:all}
+#plug .forte{margin-top:auto;display:grid;place-items:center;text-decoration:none}#plug>p{margin-top:16px;color:var(--apoio)}#plug>p a{color:inherit}
+html:not(.tela-plug) #plug,.tela-plug :is(#mesa,#livro),.fechado :is(#mesa,#livro,#abas,#plug),.aberto #porta{display:none!important}
 #sair{margin-left:auto}@media(max-width:639px){#sair{margin-left:0}}
 </style></head><body>
 <header class="in"><div><h1>Empresa do Leo</h1><p id="res" aria-live="polite"></p></div>
@@ -161,21 +171,23 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 <path id="hh" d="M81 88V46h6v42z" fill="#1c2b2e"/><path id="mm" d="M82.2 92V28h3.6v64z" fill="#1c2b2e"/><circle cx="84" cy="80" r="5" fill="#ad444b"/>
 <path d="M26 164h116v8H26z" fill="#1c2b2e"/><path d="M34 168h100v20H34z" fill="#f7fbfd"/><text id="dia" x="84" y="183" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="14" fill="#ad444b" style="font-stretch:70%;letter-spacing:.5px"></text></svg>
 </header>
-<nav class="in" aria-label="Filtrar por projeto"><div id="abas"></div></nav>
+<nav class="in" aria-label="Projetos e plugins"><div id="abas"></div></nav>
 <main><div class="in"><form id="porta" class="papel" hidden><svg class="gente" viewBox="0 0 160 190" aria-hidden="true"><g stroke="#1c2b2e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M69 88h22v28q-11 10-22 0z" fill="#6a3f2a"/><path d="M10 192C10 142 34 124 64 117Q80 124 96 117C126 124 150 142 150 192Z" fill="#31476a"/><path d="M64 116 80 130 96 116 102 126 88 144 80 134 72 144 58 126Z" fill="#9db8d6"/><path d="M76 134h8l3 40-7 8-7-8z" fill="#1c2b2e"/><path d="M22 140l18-12 6 8-20 14zM138 140l-18-12-6 8 20 14z" fill="#f3c33f"/><ellipse cx="53" cy="75" rx="6" ry="8" fill="#6a3f2a"/><ellipse cx="107" cy="75" rx="6" ry="8" fill="#6a3f2a"/><ellipse cx="80" cy="71" rx="27" ry="31" fill="#6a3f2a"/><path d="M53 60v14l5-3V58zM107 60v14l-5-3V58z" fill="#17120f"/><path d="M54 50C40 42 40 30 54 24 70 18 92 18 106 24 120 30 120 42 106 50Z" fill="#31476a"/><path d="M54 44h52v12H54z" fill="#1c2b2e"/><path d="M54 56Q80 48 106 56 114 62 112 66 80 56 50 64Z" fill="#111a1c"/><path d="M80 26l8 4v8q-3 6-8 8-5-2-8-8v-8z" fill="#f3c33f"/><g fill="#1c2b2e" stroke="none"><ellipse cx="75" cy="72" rx="3" ry="4"/><ellipse cx="95" cy="72" rx="3" ry="4"/></g><path d="M70 62q5-4 9-1M91 61q5-3 9 1" fill="none" stroke-width="2.5"/><g fill="none" stroke-width="2.5"></g><path d="M86 74q8 9 -2 10" fill="#6a3f2a" stroke-width="2.5"/><path d="M78 91h13" fill="none" stroke-width="2.5"/></g></svg><svg class="mao" viewBox="0 0 34 30" aria-hidden="true"><g fill="#6a3f2a" stroke="#1c2b2e" stroke-width="2.6" stroke-linejoin="round"><path d="M2 15V9q0-5 5-5t5 5q0-7 5-7t5 7q0-6 5-6t5 6v8q0 11-15 11T2 15z"/><path d="M12 10v7M22 10v7" fill="none"/></g></svg><svg class="mao" viewBox="0 0 34 30" aria-hidden="true"><g fill="#6a3f2a" stroke="#1c2b2e" stroke-width="2.6" stroke-linejoin="round"><path d="M2 15V9q0-5 5-5t5 5q0-7 5-7t5 7q0-6 5-6t5 6v8q0 11-15 11T2 15z"/><path d="M12 10v7M22 10v7" fill="none"/></g></svg><h2>Bata o ponto para entrar</h2>
 <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="username" spellcheck="false" required>
 <label for="senha">Senha</label><input id="senha" name="senha" type="password" autocomplete="current-password" required>
 <p role="alert"></p><button>Entrar</button></form></div><div class="in" id="mesa"><div id="quadro"></div>
 <div class="lado"><section class="papel" id="agora"><h2>Trabalhando agora</h2><p id="aviso-ch" role="status"></p><div id="vivos"></div><button class="forte" data-chama="">Chamar para trabalhar</button></section>
 <section class="papel" id="aviso"><h2>Para o Diretor</h2><ul id="pend"></ul></section></div></div>
+<section class="in" id="plug" aria-label="Plugins"><ul></ul><p></p></section>
 <section class="papel" id="livro"><div class="in"><div class="cab"><div><h2>Livro de ocorrências</h2><p>O Claude anota aqui quando termina um trabalho ou toma uma decisão. As linhas de 20 e 21/12 foram anotadas depois, a partir das conversas.</p></div>
 <div class="fil"><input id="busca" name="busca" type="search" autocomplete="off" placeholder="Procurar…" aria-label="Procurar no livro"><select id="quem" name="quem" aria-label="Funcionário"></select><select id="tipo" name="tipo" aria-label="Tipo"><option value="">Tudo</option><option value="decisao">Decisões</option><option value="entrega">Entregas</option><option value="inspecao">Inspeções</option></select></div></div>
 <ul id="log"></ul></div></section></main>
 <dialog id="dlg" class="papel" aria-labelledby="dn"><div class="retrato" id="ret"></div><div id="dc"></div></dialog>
 <dialog id="cham" class="papel" aria-labelledby="ct"><div class="retrato" id="cret"></div><form id="fc"><h2 id="ct">Chamar para trabalhar</h2>
 <fieldset id="c-quem"><legend>Quem</legend><p class="nota">Escolha quantos quiser. Na dúvida, chame só o Gerente Geral.</p><div id="turma"></div><button type="button" id="c-todos">Marcar todos</button></fieldset>
+<label for="c-plug">Plugin</label><select id="c-plug" name="plugin"></select>
 <label for="c-proj">Projeto</label><select id="c-proj" name="projeto"></select>
-<label for="c-tar">O que é para fazer</label><textarea id="c-tar" name="tarefa" required minlength="3" maxlength="2000" autocomplete="off" placeholder="Ex.: escrever 3 legendas para os posts da semana…"></textarea>
+<label for="c-tar">O que é para fazer</label><textarea id="c-tar" name="tarefa" required minlength="3" maxlength="1900" autocomplete="off" placeholder="Ex.: escrever 3 legendas para os posts da semana…"></textarea>
 <p class="nota">Antes de publicar, gastar ou apagar, eles perguntam para você.</p><p role="alert"></p><button class="forte">Chamar</button></form></dialog>
 <script>
 const banco=(()=>{
@@ -214,7 +226,7 @@ const banco=(()=>{
     chama:p=>api('',{method:'POST',body:JSON.stringify(p)},'/functions/v1/chamar')
   };
   const db={
-    collection:k=>({onSnapshot(f,g){ouvintes[k]=f;falhas[k]=g;if(Object.keys(ouvintes).length===3){le();setInterval(()=>document.hidden||le(),60000);document.addEventListener('visibilitychange',()=>document.hidden||le())}}}),
+    collection:k=>({onSnapshot(f,g){ouvintes[k]=f;falhas[k]=g;if(Object.keys(ouvintes).length===4){le();setInterval(()=>document.hidden||le(),60000);document.addEventListener('visibilitychange',()=>document.hidden||le())}}}),
     doc:c=>({async update(o){
       const [k,id]=c.split('/'),x=dados[k].find(d=>d.id===id);
       const r=await api('colecao=eq.'+k+'&id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({dados:{...x.dados,...o}})});
@@ -313,7 +325,8 @@ function boneco(id,dorme){const g=GENTE[id]||GENTE.publicador,[x,y,rx,ry]=g.cab,
 const maos=id=>{const c=(GENTE[id]||GENTE.publicador).pele,m='<path d="M2 15V9q0-5 5-5t5 5q0-7 5-7t5 7q0-6 5-6t5 6v8q0 11-15 11T2 15z"/>';return `<svg class="mao" viewBox="0 0 34 30" aria-hidden="true"><g fill="${c}" stroke="${T}" stroke-width="2.6" stroke-linejoin="round">${m}<path d="M12 10v7M22 10v7" fill="none"/></g></svg>`};
 
 const TIPO={decisao:'Decisão',entrega:'Entrega',inspecao:'Inspeção',pendencia:'Resolvido'};
-const S={agentes:null,projetos:null,registros:null},feitas=new Set();let proj='',db=null;
+const S={agentes:null,projetos:null,registros:null,plugins:null},feitas=new Set();let proj='',tela=false,db=null; // tela: true na aba Plugins
+const vai=h=>{tela=h==='plugins';proj=tela?'':h};
 const SP={timeZone:'America/Sao_Paulo'},fd=new Intl.DateTimeFormat('pt-BR',{...SP,day:'2-digit',month:'2-digit'}),fh=new Intl.DateTimeFormat('pt-BR',{...SP,hour:'2-digit',minute:'2-digit'});
 const ms=r=>Date.parse(r.quando)||0,carimbo=r=>ms(r)?fd.format(ms(r))+'\u2002'+fh.format(ms(r)):'';
 const P=id=>S.projetos.find(p=>p.id===id),A=id=>S.agentes.find(a=>a.id===id);
@@ -335,10 +348,14 @@ function agora(){
  const li=ts=>{const t=ts[0];return `<li>${ts.length>1?`<span class="rostos">${ts.map(cara).join('')}</span>`:cara(t)}<b>${esc(nomes(ts))}</b><p>${esc(t.resultado&&t.fim?t.resultado:t.tarefa)}</p><span class="acoes">${t.fim?`<span class="car ${t.estado==='feito'?'desde':''}">${t.estado==='feito'?'terminou':'parou'} às ${fh.format(Date.parse(t.fim))}</span>`:espera(t)?`<span class="car">chamado às ${fh.format(Date.parse(t.criado))}</span><button data-cancela="${esc(ts.map(x=>x.id))}">Cancelar</button>`:`<span class="car desde">desde ${fh.format(Date.parse(t.inicio))}</span>`}${/^https:\/\//.test(t.link||'')&&t.fim?`<a href="${esc(t.link)}">Ver resultado</a>`:''}${/^https:\/\/claude\.ai\//.test(t.conversa||'')?`<a href="${esc(t.conversa)}" target="_blank" rel="noopener">Abrir conversa</a>`:''}</span></li>`};
  const g=[...new Set(v.map(t=>t.projeto))],ult=[...new Set(fim.map(t=>t.grupo||t.id))].slice(0,3);
  $('vivos').innerHTML=(g.map(p=>`<h3 style="--p:${esc(corP(p))}">${esc(nomeP(p))}</h3><ul>${linhas(v.filter(t=>t.projeto===p))}</ul>`).join('')||`<p class="vazio-t">Ninguém trabalhando ${proj?'neste projeto':''} agora.</p>`)+(fim.length?`<h3 style="--p:#fff">Chamados que terminaram</h3><ul>${linhas(fim.filter(t=>ult.includes(t.grupo||t.id)))}</ul>`:'')}
-function abreChamar(id){$('dlg').close();const f=$('fc');
+const ligados=()=>(S.plugins||[]).filter(p=>p.estado==='ligado'),EX=$('c-tar').placeholder;
+function abreChamar(id,plugin=''){$('dlg').close();const f=$('fc');
+ f.plugin.innerHTML='<option value="">Nenhum em especial</option>'+ligados().map(p=>`<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('');f.plugin.value=plugin;exemplo();
  $('turma').innerHTML=S.agentes.filter(a=>a.id!=='diretor').map(a=>`<label style="--c:${corA(a.id)}"><input type="checkbox" value="${esc(a.id)}"${a.id===id?' checked':''}>${esc(a.nome)}</label>`).join('');
  f.projeto.innerHTML=S.projetos.map(p=>`<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('')+'<option value="">Empresa toda</option>';if(proj)f.projeto.value=proj;
- f.querySelector('[role=alert]').textContent='';quemCh();$('cham').showModal()}
+ f.querySelector('[role=alert]').textContent='';quemCh();$('cham').showModal();if(plugin)$('c-plug').previousElementSibling.scrollIntoView()}
+const exemplo=()=>{const p=ligados().find(p=>p.id===$('c-plug').value);$('c-tar').placeholder=p?.exemplo?`Ex.: ${p.exemplo}`:EX};
+$('c-plug').addEventListener('change',exemplo);
 const caixas=()=>[...$('turma').querySelectorAll('input')],marcados=()=>caixas().filter(c=>c.checked).map(c=>c.value);
 const quantos=ids=>ids.length===1?A(ids[0]).nome:ids.length+' funcionários';
 function quemCh(){const ids=marcados(),r=$('cret');r.style.setProperty('--c',corA(ids[0]||'gerente-geral'));
@@ -346,11 +363,11 @@ function quemCh(){const ids=marcados(),r=$('cret');r.style.setProperty('--c',cor
  $('fc').querySelector('.forte').textContent=ids.length?'Chamar '+quantos(ids):'Chamar';$('c-todos').textContent=ids.length===caixas().length?'Desmarcar todos':'Marcar todos'}
 $('turma').addEventListener('change',()=>{$('fc').querySelector('[role=alert]').textContent='';quemCh()});
 $('c-todos').addEventListener('click',()=>{const m=marcados().length<caixas().length;caixas().forEach(c=>c.checked=m);quemCh()});
-$('fc').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.forte'),er=f.querySelector('[role=alert]'),ids=marcados();
+$('fc').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.forte'),er=f.querySelector('[role=alert]'),ids=marcados(),pl=ligados().find(p=>p.id===f.plugin.value);
  if(!ids.length){er.textContent='Escolha pelo menos um funcionário.';return}
  b.disabled=true;b.textContent='Chamando…';er.textContent='';
- try{const r=await banco.trabalhos.chama({agentes:ids,projeto:f.projeto.value,tarefa:f.tarefa.value.trim()});
-  if(r.acionado){f.tarefa.value='';$('cham').close();$('aviso-ch').textContent=quantos(ids)+(ids.length>1?' foram chamados e começam':' foi chamado e começa')+' em instantes.';setTimeout(()=>$('aviso-ch').textContent='',2e4)}
+ try{const r=await banco.trabalhos.chama({agentes:ids,projeto:f.projeto.value,tarefa:(pl?`Use o plugin ${pl.nome}. `:'')+f.tarefa.value.trim()});
+  if(r.acionado){f.tarefa.value='';$('cham').close();if(tela)abreAba('');$('aviso-ch').textContent=quantos(ids)+(ids.length>1?' foram chamados e começam':' foi chamado e começa')+' em instantes.';setTimeout(()=>$('aviso-ch').textContent='',2e4)}
   else{await banco.trabalhos.cancela(r.ids);er.textContent={sem_chave:'O botão ainda não está ligado ao Claude. Falta salvar a chave no banco.',chave:'O Claude não aceitou a chave. Gere outra e salve no banco.',limite:'O Claude chegou ao limite de chamados desta hora. Tente mais tarde.'}[r.motivo]||'O Claude não respondeu. Tente de novo.'}
  }catch{er.textContent='O chamado não foi enviado. Confira a conexão e tente de novo.'}
  b.disabled=false;quemCh();trabs()});
@@ -358,6 +375,12 @@ const trabs=()=>banco.trabalhos.le(l=>{TR=l;draw()}).catch(()=>{});
 function cartao(a,i,l){const at=ativos().filter(t=>t.agente===a.id&&(!proj||t.projeto===proj)).sort((x,y)=>vivo(y)-vivo(x)),tb=at[0]&&vivo(at[0]),some=proj&&!at[0]&&!usa(a,P(proj)),t=l.filter(r=>r.agente===a.id),u=proj&&!some?t.filter(r=>r.projeto===proj):t,r=u[0],dorme=!at[0]&&(!t[0]||Date.now()-ms(t[0])>864e5);
  return `<button class="vao ${some?'some':dorme?'dorme':at[0]?'ativo'+(tb?' trab':''):''}" data-a="${esc(a.id)}" aria-label="Abrir o cartão de ${esc(a.nome)}${at[0]?`, ${tb?'trabalhando em':'chamado para'} ${esc(nomeP(at[0].projeto))}`:''}">${at[0]?`<span class="placa ${tb?'':'espera'}" style="--p:${esc(corP(at[0].projeto))}"><i></i>${tb?esc(nomeP(at[0].projeto)):'Chamado: '+esc(P(at[0].projeto)?.curto||'empresa')}${at.length>1?' +'+(at.length-1):''}</span>`:''}<span class="corpo" style="--k:${i}">${boneco(a.id,dorme)}<span class="cartao papel"><span class="nome">${esc(a.nome)}</span>${furos(a)}<span class="bate">${tb?`<b class="car desde" style="--r:0deg">desde ${fh.format(Date.parse(at[0].inicio))}</b><em>${esc(at[0].tarefa)}</em>`:r?`<b class="car" style="--r:${(i*7%5-2)*.5}deg">${carimbo(r)}</b><em>${esc(r.titulo)}</em>`:proj?'Nada neste projeto ainda':'Ainda não bateu ponto'}</span></span>${maos(a.id)}${maos(a.id)}</span></button>`}
 const CANTO=['<path d="M55 190h60l-8 58H63z" fill="#d8483b"/><path d="M85 190C80 150 60 130 38 122 36 150 56 174 85 190zM85 190C84 140 90 100 82 66 60 96 64 150 85 190zM85 190C92 150 112 128 136 126 134 154 112 178 85 190z" fill="#3f8f5f"/><path d="M85 190C82 150 82 110 82 90M85 190C74 160 56 138 46 130M85 190C98 160 116 140 128 134" fill="none"/>','<path d="M40 100h90v148H40z" fill="#eef4f3"/><path d="M50 26h70l8 74H42z" fill="#8cc6e6"/><path d="M46 62q20-8 39 0t39 0l4 38H42z" fill="#5aa3cf"/><path d="M52 122h66v44H52z" fill="#1c2b2e"/><path d="M62 118h12v14H62z" fill="#3d76ad"/><path d="M96 118h12v14H96z" fill="#d8483b"/><path d="M74 146h22l-3 20H77z" fill="#fff"/>','<path d="M36 96h98v152H36z" fill="#8d9fb5"/><path d="M46 106h78v38H46zM46 152h78v38H46zM46 198h78v38H46z" fill="#c3cfdd"/><path d="M74 120h22v9H74zM74 166h22v9H74zM74 212h22v9H74z" fill="#f3c33f"/><path d="M52 66h66v30H52z" fill="#d8583c"/><path d="M60 54h52v12H60z" fill="#f4efe4"/><path d="M52 81h66" fill="none"/>'];
+function plugins(){
+ const l=(S.plugins||[]).slice().sort((a,b)=>(a.estado!=='aguarda')-(b.estado!=='aguarda')||a.ordem-b.ordem),n=ligados().length,e=l.filter(p=>p.estado==='aguarda').length,c=l.map(p=>p.conferido||'').sort().pop();
+ $('res').textContent=l.length?`${n} ${n===1?'plugin ligado':'plugins ligados'}${e?` e ${e} esperando você instalar`:''}. Toque em Usar para chamar um funcionário com o plugin.`:'Nenhum plugin cadastrado. Peça ao Claude para conferir a lista.';
+ $('plug').querySelector('ul').innerHTML=l.map(p=>{const novo=p.estado==='aguarda',on=p.estado==='ligado';
+  return `<li class="papel"><div class="topo" style="--c:${corA(p.agente)}">${boneco(p.agente,!on)}<span class="placa" style="--p:${on?'#1f9d55':novo?'#c2333c':'#8fa3a4'}">${on?'Ligado':novo?'Aguarda você':'Desligado'}</span></div><div class="miolo"><h3>${esc(p.nome)}</h3><p>${esc(p.faz)}</p><dl><dt>Quando usar</dt><dd>${esc(p.quando)}</dd><dt>Quem usa</dt><dd>${esc(A(p.agente)?.nome||'')}</dd><dt>Acesso</dt><dd>${esc(p.acesso)}</dd>${novo&&p.instalar?`<dt>Endereço</dt><dd class="end">${esc(p.instalar).replace("/","/<wbr>")}</dd>`:''}</dl>${on?`<button class="forte" data-chama="${esc(p.agente)}" data-plugin="${esc(p.id)}" aria-label="Usar ${esc(p.nome)}">Usar</button>`:`<a class="forte" href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">${novo?'Instalar':'Ligar'} no Claude</a>`}</div></li>`}).join('');
+ $('plug').querySelector('p:last-child').innerHTML=(c?`Lista conferida pelo Claude em ${esc(c.split('-').reverse().slice(0,2).join('/'))}. `:'')+'Instalar e desligar plugin só dá para fazer no <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Claude</a>.'}
 const canto=(d,c)=>`<div class="dep canto" style="--c:${c}" aria-hidden="true"><div class="vao"><svg viewBox="0 0 170 250"><g stroke="${T}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">${d}</g></svg></div><h2>&nbsp;</h2></div>`;
 function log(){const q=$('busca').value.trim().toLowerCase(),w=$('quem').value,t=$('tipo').value;
  $('log').innerHTML=regs().filter(r=>(!proj||r.projeto===proj)&&(!w||r.agente===w)&&(!t||r.tipo===t)&&(!q||(r.titulo+' '+(r.porque||'')).toLowerCase().includes(q))).map(r=>`<li><time class="car">${carimbo(r)}</time><div><h3>${esc(r.titulo)}</h3><p>${esc(r.porque)}${lk(r)}</p></div>${A(r.agente)?`<button class="quem" data-a="${esc(r.agente)}">${esc(A(r.agente).nome)}</button>`:'<span></span>'}<span>${esc(P(r.projeto)?.nome||'Empresa')}</span><span>${TIPO[r.tipo]||''}</span></li>`).join('')||'<li class="nada" style="display:block">Nenhuma linha com esses filtros.</li>'}
@@ -370,9 +393,10 @@ function desenha(){
  S.agentes.sort((a,b)=>a.ordem-b.ordem);S.projetos.sort((a,b)=>a.ordem-b.ordem);if(proj&&!P(proj))proj='';
  if(!S.agentes.length){$('res').textContent='O quadro ainda não tem cartões. Peça ao Claude para cadastrar os funcionários.';return}
  const l=regs(),u=l.find(r=>A(r.agente)),n=S.agentes.length-1;
- $('res').textContent=proj?P(proj).resumo:`${n} funcionários para ${S.projetos.length} projetos.`+(u?` Último ponto: ${A(u.agente).nome}, ${fd.format(ms(u))} às ${fh.format(ms(u))}. Quem está de olhos fechados não trabalhou nas últimas 24 horas.`:'');
+ if(tela)plugins();else $('res').textContent=proj?P(proj).resumo:`${n} funcionários para ${S.projetos.length} projetos.`+(u?` Último ponto: ${A(u.agente).nome}, ${fd.format(ms(u))} às ${fh.format(ms(u))}. Quem está de olhos fechados não trabalhou nas últimas 24 horas.`:'');
  const foco=document.activeElement?.dataset?.p,focoA=document.activeElement?.closest('#quadro')&&document.activeElement.dataset.a;
- $('abas').innerHTML=[{id:'',nome:'Todos os projetos'},...S.projetos].map(p=>`<button data-p="${esc(p.id)}" aria-pressed="${proj===p.id}">${esc(p.nome)}${(n=>n?`<span class="n" title="trabalhando agora">${n}</span>`:'')(ativos().filter(t=>!p.id||t.projeto===p.id).length)}</button>`).join('');
+ document.documentElement.classList.toggle('tela-plug',tela);
+ $('abas').innerHTML=[{id:'',nome:'Todos os projetos'},...S.projetos,{id:'plugins',nome:'Plugins'}].map(p=>`<button data-p="${esc(p.id)}" aria-pressed="${tela?p.id==='plugins':proj===p.id}">${esc(p.nome)}${(n=>n?`<span class="n" title="trabalhando agora">${n}</span>`:'')(ativos().filter(t=>!p.id||t.projeto===p.id).length)}</button>`).join('');
  if(foco!=null)[...$('abas').children].find(b=>b.dataset.p===foco)?.focus();
  let i=0;
  $('quadro').innerHTML=DEP.map(([k,nome,c])=>{const g=S.agentes.filter(a=>a.andar===k);return g.length?`<section class="dep${g.length===5?' cinco':''}" style="--n:${g.length};--c:${c}">${g.map(a=>cartao(a,i++,l)).join('')}<h2>${nome}</h2></section>${k==='administracao'?CANTO.map(d=>canto(d,c)).join(''):''}`:''}).join('');
@@ -386,14 +410,15 @@ function abre(id){const a=A(id);if(!a)return;const l=regs().filter(r=>r.agente==
  $('dc').innerHTML=`<h2 id="dn">${esc(a.nome)}</h2><p>${esc(a.faz)}</p>${id==='diretor'?'':`<button class="forte" data-chama="${esc(id)}">Chamar para trabalhar</button>`}${furos(a)}<h3 class="t">${id==='diretor'?'Só você decide':'Cuida de'}</h3><ul class="esp">${(a.especialidades||[]).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>
 <ul class="tudo">${l.map(r=>`<li><time class="car">${carimbo(r)}</time><div><h3>${esc(r.titulo)}</h3><p>${esc(r.porque)}${lk(r)}</p></div><span class="meta"><span>${esc(P(r.projeto)?.nome||'Empresa')}</span><span>${TIPO[r.tipo]||''}</span></span></li>`).join('')||'<li style="display:block">Ainda não bateu ponto.</li>'}</ul>`;
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+const abreAba=h=>{vai(h);history.replaceState(null,'',h?'#'+h:location.pathname+location.search);draw()};
 document.addEventListener('click',async e=>{if(e.target===$('dlg')||e.target===$('cham'))return e.target.close();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if('x' in d)$('dlg').close();else if('xc' in d)$('cham').close();else if('chama' in d)S.agentes&&S.projetos&&abreChamar(d.chama);
+ if('x' in d)$('dlg').close();else if('xc' in d)$('cham').close();else if('chama' in d)S.agentes&&S.projetos&&abreChamar(d.chama,d.plugin);
  else if(d.cancela){b.disabled=true;banco.trabalhos.cancela(d.cancela).catch(()=>{}).then(trabs)}
- else if(d.a)abre(d.a);else if('p' in d){proj=d.p;history.replaceState(null,'',proj?'#'+proj:location.pathname+location.search);draw()}
+ else if(d.a)abre(d.a);else if('p' in d)abreAba(d.p);
  else if(d.f){const r=S.registros.find(x=>x.id===d.f),f=!r.feito,st=b.parentElement.querySelector('[role=status]');b.disabled=true;st.textContent='Salvando…';feitas.add(d.f);
   try{await db.doc('registros/'+d.f).update(f?{feito:true,quando:new Date().toISOString()}:{feito:false})}catch{b.disabled=false;st.textContent='Não salvou. Toque de novo.'}}});
 for(const i of['busca','quem','tipo'])$(i).addEventListener('input',()=>S.registros&&S.agentes&&S.projetos&&log());
-const rota=()=>{proj=location.hash.slice(1);draw()};addEventListener('hashchange',rota);proj=location.hash.slice(1);
+const rota=()=>{vai(location.hash.slice(1));draw()};addEventListener('hashchange',rota);vai(location.hash.slice(1));
 const falha=m=>{if(!S.agentes)$('res').textContent=m};
 (async()=>{await banco.entrar(boneco);$('res').textContent='Abrindo o quadro…';const t=setTimeout(()=>falha('Os cartões estão demorando. Recarregue a página se não aparecerem.'),10000);
  db=banco.db;trabs();setInterval(()=>document.hidden||trabs(),20000);document.addEventListener('visibilitychange',()=>document.hidden||trabs());

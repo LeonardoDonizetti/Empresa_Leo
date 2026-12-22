@@ -1,5 +1,5 @@
 // Guarda só a página e os ícones. Os dados da empresa nunca passam por aqui.
-const CACHE = 'empresa-leo-2';
+const CACHE = 'empresa-leo-3';
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys()
