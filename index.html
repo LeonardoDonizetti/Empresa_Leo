@@ -97,7 +97,8 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 @media(min-width:1180px){#mesa{grid-template-columns:minmax(0,1fr) 318px}}
 @media(min-width:640px) and (max-width:1179px){#pend{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){#log li{grid-template-columns:104px minmax(0,1fr);gap:2px 16px}#log li>:nth-child(n+3){grid-column:2;justify-self:start;font-size:15px}#log li>:nth-child(n+4){display:none}}
-@media(max-width:999px){#quadro{grid-auto-flow:dense}}@media(min-width:640px) and (max-width:999px){.canto{display:grid;grid-column:span 1}.dep:last-child{grid-column:span 2}.dep:last-child .vao{grid-column:span 2}}
+@media(min-width:1000px){.dep.cinco+.canto{display:none}}
+@media(max-width:999px){#quadro{grid-auto-flow:dense}}@media(min-width:640px) and (max-width:999px){.dep.cinco{grid-column:span 4}.cinco .vao:nth-of-type(5){grid-column:span 4;border-left:0;border-top:3px solid var(--moldura)}}@media(min-width:640px) and (max-width:999px){.canto{display:grid;grid-column:span 1}.dep:last-child{grid-column:span 2}.dep:last-child .vao{grid-column:span 2}}
 @media(max-width:639px){#quadro{grid-template-columns:repeat(2,minmax(0,1fr))}.dep{grid-column:span 2}.vao{height:352px}.vao:nth-of-type(odd){border-left:0}.vao:nth-of-type(n+3){border-top:3px solid var(--moldura)}.vao:nth-of-type(odd):nth-last-of-type(1){grid-column:span 2}.nome{font-size:16px}#abas{gap:6px;padding-left:0;margin-bottom:12px}#abas button{border-bottom:3px solid var(--borda);border-radius:9px;padding:6px 13px}header.in{padding-top:26px;gap:12px}#res{font-size:16px}#log li{grid-template-columns:minmax(0,1fr)}#log li>:nth-child(n){grid-column:1}#livro{margin-top:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* trabalho */
@@ -293,7 +294,9 @@ designer:{pele:'#f6d2b8',olha:1,cab:[80,70,25,29],tras:p('M48 98C40 40 56 24 82 
 'revisor-codigo':{pele:'#f4c9ab',olha:-1,cab:[80,70,27,30],roupa:corpo('#c9493a','<g fill="#27466b" opacity=".75"><path d="M34 128h12v64H34zM114 128h12v64h-12zM10 160h140v11H10z"/></g>'+p('M62 116 80 136 98 116 104 126 80 150 56 126Z','#f6f7f5')),
  frente:p('M53 70C50 104 62 122 80 122S110 104 107 70C102 82 96 84 90 82Q78 77 68 82C62 85 57 82 53 70Z','#c4672f')+p('M52 58C48 28 62 18 80 18S112 28 108 58Z','#2f7f86')+`<path d="M49 50h62v13H49z" fill="#46a0a6"/>`+l('M61 51v11M73 51v11M87 51v11M99 51v11',2),boca:'M66 92q6 3 12 0',cor:'#fff'},
 'inspetor-seguranca':{pele:'#6a3f2a',olha:1,cab:[80,71,27,31],roupa:corpo('#31476a',p('M64 116 80 130 96 116 102 126 88 144 80 134 72 144 58 126Z','#9db8d6')+p('M76 134h8l3 40-7 8-7-8z','#1c2b2e')+p('M22 140l18-12 6 8-20 14zM138 140l-18-12-6 8 20 14z','#f3c33f')),
- frente:p('M53 60v14l5-3V58zM107 60v14l-5-3V58z','#17120f')+p('M54 50C40 42 40 30 54 24 70 18 92 18 106 24 120 30 120 42 106 50Z','#31476a')+p('M54 44h52v12H54z','#1c2b2e')+p('M54 56Q80 48 106 56 114 62 112 66 80 56 50 64Z','#111a1c')+p('M80 26l8 4v8q-3 6-8 8-5-2-8-8v-8z','#f3c33f'),boca:'M78 91h13'}
+ frente:p('M53 60v14l5-3V58zM107 60v14l-5-3V58z','#17120f')+p('M54 50C40 42 40 30 54 24 70 18 92 18 106 24 120 30 120 42 106 50Z','#31476a')+p('M54 44h52v12H54z','#1c2b2e')+p('M54 56Q80 48 106 56 114 62 112 66 80 56 50 64Z','#111a1c')+p('M80 26l8 4v8q-3 6-8 8-5-2-8-8v-8z','#f3c33f'),boca:'M78 91h13'},
+hacker:{pele:'#e8b48e',olha:-1,cab:[80,72,24,29],tras:p('M36 122C28 64 44 18 80 14 116 18 132 64 124 122Z','#3a3f55'),roupa:corpo('#3a3f55',p('M58 114Q80 138 102 114L108 126Q80 156 52 126Z','#2a2e40')+l('M68 138v24M92 138v18',3,'#8fe0a8')+p('M54 166h52v26H54z','#2a2e40')+l('M66 174l7 5-7 5M78 185h12',3,'#8fe0a8')),
+ frente:p('M56 66C52 48 62 38 78 38 96 36 108 48 104 66 98 62 95 57 93 52 84 60 68 62 62 54 60 60 58 63 56 66Z','#6b3a24')+p('M48 104C42 60 56 32 80 32S118 60 112 104C124 62 116 18 80 14 44 18 36 62 48 104Z','#4b516b'),oculos:'q',boca:'M66 91q8 6 14-1'}
 }})();
 function boneco(id,dorme){const g=GENTE[id]||GENTE.publicador,[x,y,rx,ry]=g.cab,d=g.olha,cx=x+d*5,b=y+1;
  const olhos=dorme?`<path d="M${cx-15} ${b}q5 5 10 0M${cx+5} ${b}q5 5 10 0" fill="none"/>`:`<g fill="${T}" stroke="none"><ellipse cx="${cx-10}" cy="${b}" rx="3" ry="4"/><ellipse cx="${cx+10}" cy="${b}" rx="3" ry="4"/></g>`;
@@ -364,7 +367,7 @@ function desenha(){
  $('abas').innerHTML=[{id:'',nome:'Todos os projetos'},...S.projetos].map(p=>`<button data-p="${esc(p.id)}" aria-pressed="${proj===p.id}">${esc(p.nome)}${(n=>n?`<span class="n" title="trabalhando agora">${n}</span>`:'')(ativos().filter(t=>!p.id||t.projeto===p.id).length)}</button>`).join('');
  if(foco!=null)[...$('abas').children].find(b=>b.dataset.p===foco)?.focus();
  let i=0;
- $('quadro').innerHTML=DEP.map(([k,nome,c])=>{const g=S.agentes.filter(a=>a.andar===k);return g.length?`<section class="dep" style="--n:${g.length};--c:${c}">${g.map(a=>cartao(a,i++,l)).join('')}<h2>${nome}</h2></section>${CANTO[k]?canto(k,c):''}`:''}).join('');
+ $('quadro').innerHTML=DEP.map(([k,nome,c])=>{const g=S.agentes.filter(a=>a.andar===k);return g.length?`<section class="dep${g.length===5?' cinco':''}" style="--n:${g.length};--c:${c}">${g.map(a=>cartao(a,i++,l)).join('')}<h2>${nome}</h2></section>${CANTO[k]?canto(k,c):''}`:''}).join('');
  if(focoA)$('quadro').querySelector(`[data-a="${focoA}"]`)?.focus();
  agora();
  const pe=S.registros.filter(r=>r.tipo==='pendencia'&&(!r.feito||feitas.has(r.id))&&(!proj||r.projeto===proj)).sort((a,b)=>(a.prazo||'9').localeCompare(b.prazo||'9')||a.id.localeCompare(b.id));
