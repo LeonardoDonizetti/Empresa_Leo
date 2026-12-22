@@ -103,7 +103,7 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 /* trabalho */
 .lado{display:contents}#agora{order:-1;padding:22px;border:3px solid var(--borda);border-radius:10px}
 #agora h2{font-size:28px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
-.forte{display:block;width:100%;min-height:48px;margin-top:18px;padding:8px 16px;background:var(--tinta);color:#fff;font-weight:700;text-align:center;border-radius:8px}.forte:hover{background:var(--verde)}.forte:disabled{opacity:.6}
+[hidden]{display:none!important}.forte{display:block;width:100%;min-height:48px;margin-top:18px;padding:8px 16px;background:var(--tinta);color:#fff;font-weight:700;text-align:center;border-radius:8px}.forte:hover{background:var(--verde)}.forte:disabled{opacity:.6}
 #vivos h3{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:16px;font-weight:750}
 #vivos h3::before{content:"";width:14px;height:14px;border:2.5px solid var(--tinta);border-radius:3px;background:var(--p)}
 #vivos li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 12px;margin-top:10px;font-size:15px;line-height:1.35}
@@ -122,10 +122,10 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 #fc{padding:22px 26px 28px}#fc h2{font-size:clamp(26px,6vw,34px);font-weight:800;line-height:1;letter-spacing:-.02em}
 #fc label{display:block;margin-top:16px;font-weight:650}#fc :is(select,textarea){display:block;width:100%;font:inherit;color:var(--tinta);background:var(--papel);border:3px solid var(--tinta);border-radius:8px;padding:9px 10px;min-height:48px;margin-top:5px}#fc textarea{min-height:128px;resize:vertical}
 #fc fieldset{border:0;padding:0;margin-top:16px;min-width:0}#fc legend{padding:0;font-weight:650}#fc fieldset .nota{margin-top:2px}
-#turma{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;margin-top:10px}
-#fc #turma label{display:flex;align-items:center;gap:10px;margin:0;min-height:48px;padding:6px 12px;border:3px solid var(--tinta);border-radius:8px;cursor:pointer;line-height:1.2}#fc #turma label:has(:checked){background:var(--c)}#turma label:focus-within{outline:3px solid var(--verde);outline-offset:2px}
-#turma input{flex:none;width:20px;height:20px;margin:0;accent-color:#1c2b2e;outline:0}
-#c-todos{min-height:44px;margin-top:4px;color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+:is(#turma,#plugs){display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;margin-top:10px}
+#fc :is(#turma,#plugs) label{display:flex;align-items:center;gap:10px;margin:0;min-height:48px;padding:6px 12px;border:3px solid var(--tinta);border-radius:8px;cursor:pointer;line-height:1.2}#fc :is(#turma,#plugs) label:has(:checked){background:var(--c)}:is(#turma,#plugs) label:focus-within{outline:3px solid var(--verde);outline-offset:2px}
+:is(#turma,#plugs) input{flex:none;width:20px;height:20px;margin:0;accent-color:#1c2b2e;outline:0}
+:is(#c-todos,#c-ptodos){min-height:44px;margin-top:4px;color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .retrato .fila{position:absolute;inset:0 112px 0 8px;display:flex}.retrato .fila span{position:relative;flex:1 1 0;min-width:0}.retrato .fila .gente{top:auto;bottom:-22px;left:50%;width:clamp(92px,150%,172px);height:auto;transform:translateX(-50%)}
 #vivos .rostos{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}#vivos .rostos~*{grid-column:1/-1}
 #fc .nota{margin-top:12px;font-size:15px}#fc [role=alert]{margin-top:12px;color:var(--carimbo);font-weight:600}
@@ -152,8 +152,11 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 #porta button{margin-top:24px;min-height:48px;width:100%;background:var(--tinta);color:#fff;font-weight:700;text-align:center;border-radius:8px}
 #porta button:hover{background:var(--verde)}#porta [role=alert]{margin-top:14px;color:var(--carimbo);font-weight:600}
 /* plugins */
+#c-plug summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:5px;padding:9px 12px;border:3px solid var(--tinta);border-radius:8px;line-height:1.3;cursor:pointer;list-style:none}#c-plug summary::-webkit-details-marker{display:none}#c-plug summary::after{content:"Trocar";color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}#c-plug [open] summary::after{content:"Fechar"}
+#p-todos{width:auto;min-width:min(100%,300px);margin:0 0 16px;padding-inline:22px;background:var(--papel);color:var(--tinta)}#p-todos:hover{background:var(--claro)}#p-todos:focus-visible{outline-color:#fff}
 #plug{padding-bottom:64px}
-#plug ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;padding:16px;background:var(--moldura);border-radius:10px;outline:3px solid var(--borda);outline-offset:-3px}
+#plug ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+#plug .lousa{padding:16px;background:var(--moldura);border-radius:10px;outline:3px solid var(--borda);outline-offset:-3px}
 #plug li{display:flex;flex-direction:column;border:3px solid #1c2b2e;border-radius:8px;overflow:hidden}
 #plug .topo{position:relative;height:104px;background:var(--c);border-bottom:3px solid #1c2b2e;overflow:hidden}
 #plug .topo .gente{top:8px;left:16px;margin:0;width:120px;height:142px;clip-path:none}#plug .placa{left:auto;right:10px;top:10px;transform:none}
@@ -178,16 +181,16 @@ html:not(.tela-plug) #plug,.tela-plug :is(#mesa,#livro),.fechado :is(#mesa,#livr
 <p role="alert"></p><button>Entrar</button></form></div><div class="in" id="mesa"><div id="quadro"></div>
 <div class="lado"><section class="papel" id="agora"><h2>Trabalhando agora</h2><p id="aviso-ch" role="status"></p><div id="vivos"></div><button class="forte" data-chama="">Chamar para trabalhar</button></section>
 <section class="papel" id="aviso"><h2>Para o Diretor</h2><ul id="pend"></ul></section></div></div>
-<section class="in" id="plug" aria-label="Plugins"><ul></ul><p></p></section>
+<section class="in" id="plug" aria-label="Plugins"><div class="lousa"><button class="forte" id="p-todos" data-chama="" data-plugin="*">Chamar todos para trabalhar</button><ul></ul></div><p></p></section>
 <section class="papel" id="livro"><div class="in"><div class="cab"><div><h2>Livro de ocorrências</h2><p>O Claude anota aqui quando termina um trabalho ou toma uma decisão. As linhas de 20 e 21/12 foram anotadas depois, a partir das conversas.</p></div>
 <div class="fil"><input id="busca" name="busca" type="search" autocomplete="off" placeholder="Procurar…" aria-label="Procurar no livro"><select id="quem" name="quem" aria-label="Funcionário"></select><select id="tipo" name="tipo" aria-label="Tipo"><option value="">Tudo</option><option value="decisao">Decisões</option><option value="entrega">Entregas</option><option value="inspecao">Inspeções</option></select></div></div>
 <ul id="log"></ul></div></section></main>
 <dialog id="dlg" class="papel" aria-labelledby="dn"><div class="retrato" id="ret"></div><div id="dc"></div></dialog>
 <dialog id="cham" class="papel" aria-labelledby="ct"><div class="retrato" id="cret"></div><form id="fc"><h2 id="ct">Chamar para trabalhar</h2>
 <fieldset id="c-quem"><legend>Quem</legend><p class="nota">Escolha quantos quiser. Na dúvida, chame só o Gerente Geral.</p><div id="turma"></div><button type="button" id="c-todos">Marcar todos</button></fieldset>
-<label for="c-plug">Plugin</label><select id="c-plug" name="plugin"></select>
+<fieldset id="c-plug"><legend>Plugins</legend><details><summary><span id="p-quais"></span></summary><div id="plugs"></div><button type="button" id="c-ptodos">Marcar todos</button></details></fieldset>
 <label for="c-proj">Projeto</label><select id="c-proj" name="projeto"></select>
-<label for="c-tar">O que é para fazer</label><textarea id="c-tar" name="tarefa" required minlength="3" maxlength="1900" autocomplete="off" placeholder="Ex.: escrever 3 legendas para os posts da semana…"></textarea>
+<label for="c-tar">O que é para fazer</label><textarea id="c-tar" name="tarefa" required minlength="3" maxlength="1400" autocomplete="off" placeholder="Ex.: escrever 3 legendas para os posts da semana…"></textarea>
 <p class="nota">Antes de publicar, gastar ou apagar, eles perguntam para você.</p><p role="alert"></p><button class="forte">Chamar</button></form></dialog>
 <script>
 const banco=(()=>{
@@ -350,12 +353,19 @@ function agora(){
  $('vivos').innerHTML=(g.map(p=>`<h3 style="--p:${esc(corP(p))}">${esc(nomeP(p))}</h3><ul>${linhas(v.filter(t=>t.projeto===p))}</ul>`).join('')||`<p class="vazio-t">Ninguém trabalhando ${proj?'neste projeto':''} agora.</p>`)+(fim.length?`<h3 style="--p:#fff">Chamados que terminaram</h3><ul>${linhas(fim.filter(t=>ult.includes(t.grupo||t.id)))}</ul>`:'')}
 const ligados=()=>(S.plugins||[]).filter(p=>p.estado==='ligado'),EX=$('c-tar').placeholder;
 function abreChamar(id,plugin=''){$('dlg').close();const f=$('fc');
- f.plugin.innerHTML='<option value="">Nenhum em especial</option>'+ligados().map(p=>`<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('');f.plugin.value=plugin;exemplo();
- $('turma').innerHTML=S.agentes.filter(a=>a.id!=='diretor').map(a=>`<label style="--c:${corA(a.id)}"><input type="checkbox" value="${esc(a.id)}"${a.id===id?' checked':''}>${esc(a.nome)}</label>`).join('');
+ const pls=ligados(),us=pls.filter(p=>plugin==='*'||p.id===plugin).map(p=>p.agente);$('c-plug').hidden=!pls.length;$('c-plug').querySelector('details').open=false;
+ $('plugs').innerHTML=pls.map(p=>`<label style="--c:${corA(p.agente)}"><input type="checkbox" value="${esc(p.id)}"${plugin==='*'||p.id===plugin?' checked':''}>${esc(p.nome)}</label>`).join('');
+ $('turma').innerHTML=S.agentes.filter(a=>a.id!=='diretor').map(a=>`<label style="--c:${corA(a.id)}"><input type="checkbox" value="${esc(a.id)}"${a.id===id||us.includes(a.id)?' checked':''}>${esc(a.nome)}</label>`).join('');
  f.projeto.innerHTML=S.projetos.map(p=>`<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('')+'<option value="">Empresa toda</option>';if(proj)f.projeto.value=proj;
- f.querySelector('[role=alert]').textContent='';quemCh();$('cham').showModal();if(plugin)$('c-plug').previousElementSibling.scrollIntoView()}
-const exemplo=()=>{const p=ligados().find(p=>p.id===$('c-plug').value);$('c-tar').placeholder=p?.exemplo?`Ex.: ${p.exemplo}`:EX};
-$('c-plug').addEventListener('change',exemplo);
+ f.querySelector('[role=alert]').textContent='';quemCh();quaisPl();$('cham').showModal();if(plugin)$('c-plug').scrollIntoView()}
+const caixasP=()=>[...$('plugs').querySelectorAll('input')],escolhidos=()=>{const m=caixasP().filter(c=>c.checked).map(c=>c.value);return ligados().filter(p=>m.includes(p.id))},junta=l=>new Intl.ListFormat('pt-BR').format(l);
+function quaisPl(){const l=escolhidos(),n=caixasP().length;$('p-quais').textContent=!l.length?'Nenhum em especial':l.length===n&&n>1?`Todos os ${n} ligados`:junta(l.map(p=>p.nome));
+ $('c-ptodos').textContent=l.length===n?'Desmarcar todos':'Marcar todos';$('c-tar').placeholder=l.length===1&&l[0].exemplo?`Ex.: ${l[0].exemplo}`:EX}
+// marcar um plugin já chama quem costuma usar
+const chamaDono=c=>{const a=c.checked&&ligados().find(p=>p.id===c.value)?.agente,d=a&&caixas().find(x=>x.value===a);if(d)d.checked=true};
+$('plugs').addEventListener('change',e=>{chamaDono(e.target);quemCh();quaisPl()});
+$('c-ptodos').addEventListener('click',()=>{const l=caixasP(),m=l.some(c=>!c.checked);l.forEach(c=>{c.checked=m;chamaDono(c)});quemCh();quaisPl()});
+const pedeP=l=>!l.length?'':l.length===1?`Use o plugin ${l[0].nome}. `:`Use os plugins ${junta(l.map(p=>`${p.nome} (${A(p.agente)?.nome||p.agente})`))}. `;
 const caixas=()=>[...$('turma').querySelectorAll('input')],marcados=()=>caixas().filter(c=>c.checked).map(c=>c.value);
 const quantos=ids=>ids.length===1?A(ids[0]).nome:ids.length+' funcionários';
 function quemCh(){const ids=marcados(),r=$('cret');r.style.setProperty('--c',corA(ids[0]||'gerente-geral'));
@@ -363,10 +373,10 @@ function quemCh(){const ids=marcados(),r=$('cret');r.style.setProperty('--c',cor
  $('fc').querySelector('.forte').textContent=ids.length?'Chamar '+quantos(ids):'Chamar';$('c-todos').textContent=ids.length===caixas().length?'Desmarcar todos':'Marcar todos'}
 $('turma').addEventListener('change',()=>{$('fc').querySelector('[role=alert]').textContent='';quemCh()});
 $('c-todos').addEventListener('click',()=>{const m=marcados().length<caixas().length;caixas().forEach(c=>c.checked=m);quemCh()});
-$('fc').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.forte'),er=f.querySelector('[role=alert]'),ids=marcados(),pl=ligados().find(p=>p.id===f.plugin.value);
+$('fc').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.forte'),er=f.querySelector('[role=alert]'),ids=marcados(),pl=escolhidos();
  if(!ids.length){er.textContent='Escolha pelo menos um funcionário.';return}
  b.disabled=true;b.textContent='Chamando…';er.textContent='';
- try{const r=await banco.trabalhos.chama({agentes:ids,projeto:f.projeto.value,tarefa:(pl?`Use o plugin ${pl.nome}. `:'')+f.tarefa.value.trim()});
+ try{const r=await banco.trabalhos.chama({agentes:ids,projeto:f.projeto.value,tarefa:pedeP(pl)+f.tarefa.value.trim()});
   if(r.acionado){f.tarefa.value='';$('cham').close();if(tela)abreAba('');$('aviso-ch').textContent=quantos(ids)+(ids.length>1?' foram chamados e começam':' foi chamado e começa')+' em instantes.';setTimeout(()=>$('aviso-ch').textContent='',2e4)}
   else{await banco.trabalhos.cancela(r.ids);er.textContent={sem_chave:'O botão ainda não está ligado ao Claude. Falta salvar a chave no banco.',chave:'O Claude não aceitou a chave. Gere outra e salve no banco.',limite:'O Claude chegou ao limite de chamados desta hora. Tente mais tarde.'}[r.motivo]||'O Claude não respondeu. Tente de novo.'}
  }catch{er.textContent='O chamado não foi enviado. Confira a conexão e tente de novo.'}
@@ -376,8 +386,9 @@ function cartao(a,i,l){const at=ativos().filter(t=>t.agente===a.id&&(!proj||t.pr
  return `<button class="vao ${some?'some':dorme?'dorme':at[0]?'ativo'+(tb?' trab':''):''}" data-a="${esc(a.id)}" aria-label="Abrir o cartão de ${esc(a.nome)}${at[0]?`, ${tb?'trabalhando em':'chamado para'} ${esc(nomeP(at[0].projeto))}`:''}">${at[0]?`<span class="placa ${tb?'':'espera'}" style="--p:${esc(corP(at[0].projeto))}"><i></i>${tb?esc(nomeP(at[0].projeto)):'Chamado: '+esc(P(at[0].projeto)?.curto||'empresa')}${at.length>1?' +'+(at.length-1):''}</span>`:''}<span class="corpo" style="--k:${i}">${boneco(a.id,dorme)}<span class="cartao papel"><span class="nome">${esc(a.nome)}</span>${furos(a)}<span class="bate">${tb?`<b class="car desde" style="--r:0deg">desde ${fh.format(Date.parse(at[0].inicio))}</b><em>${esc(at[0].tarefa)}</em>`:r?`<b class="car" style="--r:${(i*7%5-2)*.5}deg">${carimbo(r)}</b><em>${esc(r.titulo)}</em>`:proj?'Nada neste projeto ainda':'Ainda não bateu ponto'}</span></span>${maos(a.id)}${maos(a.id)}</span></button>`}
 const CANTO=['<path d="M55 190h60l-8 58H63z" fill="#d8483b"/><path d="M85 190C80 150 60 130 38 122 36 150 56 174 85 190zM85 190C84 140 90 100 82 66 60 96 64 150 85 190zM85 190C92 150 112 128 136 126 134 154 112 178 85 190z" fill="#3f8f5f"/><path d="M85 190C82 150 82 110 82 90M85 190C74 160 56 138 46 130M85 190C98 160 116 140 128 134" fill="none"/>','<path d="M40 100h90v148H40z" fill="#eef4f3"/><path d="M50 26h70l8 74H42z" fill="#8cc6e6"/><path d="M46 62q20-8 39 0t39 0l4 38H42z" fill="#5aa3cf"/><path d="M52 122h66v44H52z" fill="#1c2b2e"/><path d="M62 118h12v14H62z" fill="#3d76ad"/><path d="M96 118h12v14H96z" fill="#d8483b"/><path d="M74 146h22l-3 20H77z" fill="#fff"/>','<path d="M36 96h98v152H36z" fill="#8d9fb5"/><path d="M46 106h78v38H46zM46 152h78v38H46zM46 198h78v38H46z" fill="#c3cfdd"/><path d="M74 120h22v9H74zM74 166h22v9H74zM74 212h22v9H74z" fill="#f3c33f"/><path d="M52 66h66v30H52z" fill="#d8583c"/><path d="M60 54h52v12H60z" fill="#f4efe4"/><path d="M52 81h66" fill="none"/>'];
 function plugins(){
+ $('p-todos').hidden=ligados().length<2;
  const l=(S.plugins||[]).slice().sort((a,b)=>(a.estado!=='aguarda')-(b.estado!=='aguarda')||a.ordem-b.ordem),n=ligados().length,e=l.filter(p=>p.estado==='aguarda').length,c=l.map(p=>p.conferido||'').sort().pop();
- $('res').textContent=l.length?`${n} ${n===1?'plugin ligado':'plugins ligados'}${e?` e ${e} esperando você instalar`:''}. Toque em Usar para chamar um funcionário com o plugin.`:'Nenhum plugin cadastrado. Peça ao Claude para conferir a lista.';
+ $('res').textContent=l.length?`${n} ${n===1?'plugin ligado':'plugins ligados'}${e?` e ${e} esperando você instalar`:''}. Use um só ou chame todos de uma vez.`:'Nenhum plugin cadastrado. Peça ao Claude para conferir a lista.';
  $('plug').querySelector('ul').innerHTML=l.map(p=>{const novo=p.estado==='aguarda',on=p.estado==='ligado';
   return `<li class="papel"><div class="topo" style="--c:${corA(p.agente)}">${boneco(p.agente,!on)}<span class="placa" style="--p:${on?'#1f9d55':novo?'#c2333c':'#8fa3a4'}">${on?'Ligado':novo?'Aguarda você':'Desligado'}</span></div><div class="miolo"><h3>${esc(p.nome)}</h3><p>${esc(p.faz)}</p><dl><dt>Quando usar</dt><dd>${esc(p.quando)}</dd><dt>Quem usa</dt><dd>${esc(A(p.agente)?.nome||'')}</dd><dt>Acesso</dt><dd>${esc(p.acesso)}</dd>${novo&&p.instalar?`<dt>Endereço</dt><dd class="end">${esc(p.instalar).replace("/","/<wbr>")}</dd>`:''}</dl>${on?`<button class="forte" data-chama="${esc(p.agente)}" data-plugin="${esc(p.id)}" aria-label="Usar ${esc(p.nome)}">Usar</button>`:`<a class="forte" href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">${novo?'Instalar':'Ligar'} no Claude</a>`}</div></li>`}).join('');
  $('plug').querySelector('p:last-child').innerHTML=(c?`Lista conferida pelo Claude em ${esc(c.split('-').reverse().slice(0,2).join('/'))}. `:'')+'Instalar e desligar plugin só dá para fazer no <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Claude</a>.'}
