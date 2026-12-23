@@ -21,7 +21,7 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--papel:#e8eeed}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--parede);color:var(--texto);font:400 16px/1.5 Archivo,"Arial Narrow",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3,h4,p,ul{margin:0;padding:0}ul{list-style:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--texto);outline-offset:3px}.papel :focus-visible,.papel:focus-visible{outline-color:var(--tinta)}
 .in{max-width:1400px;margin:auto;padding-inline:max(16px,3vw)}
@@ -80,7 +80,7 @@ h1{font-size:clamp(38px,6vw,76px);font-weight:850;font-stretch:104%;line-height:
 .fil input,.fil select{flex:1 1 150px;font:inherit;min-height:44px;padding:6px 2px;color:var(--tinta);background-color:var(--papel);border:0;border-bottom:3px solid var(--tinta);border-radius:0}
 #log{margin-top:26px;border-top:3px solid var(--tinta)}
 #log li,.tudo li{display:grid;grid-template-columns:128px minmax(0,1fr) 190px 120px 84px;gap:2px 24px;border-bottom:1px solid var(--claro);padding:13px 0 12px;align-items:baseline}
-#log .car,.tudo .car{font-size:18px}#log h3,.tudo h3{font-size:17px;line-height:1.3;font-weight:700}
+#log .car,.tudo .car{font-size:18px}#log h4,.tudo h3{font-size:17px;line-height:1.3;font-weight:700}
 #log p,.tudo p{font-size:15px;line-height:1.45;max-width:70ch}#log a,.tudo a{color:var(--verde);text-underline-offset:3px}
 .quem{color:var(--verde);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;min-height:28px}.quem:hover{text-decoration-thickness:3px}
 .nada{padding:20px 0}
@@ -165,7 +165,7 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 #plug li{display:flex;flex-direction:column;border:3px solid #1c2b2e;border-radius:8px;overflow:hidden}
 #plug .topo{position:relative;height:104px;background:var(--c);border-bottom:3px solid #1c2b2e;overflow:hidden}
 #plug .topo .gente{top:8px;left:16px;margin:0;width:120px;height:142px;clip-path:none}#plug .placa{left:auto;right:10px;top:10px;transform:none}
-#plug .miolo{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}#plug h3{font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+#plug .miolo{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}#plug h2{font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
 #plug .miolo p{margin-top:5px;line-height:1.35}#plug dl{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 10px;margin:12px 0 14px;padding-top:9px;border-top:2px solid var(--claro);font-size:15px;line-height:1.3}
 #plug dt{color:var(--verde)}#plug dd{margin:0}#plug .end{overflow-wrap:anywhere;font-weight:650;user-select:all}
 #plug .forte{margin-top:auto;display:grid;place-items:center;text-decoration:none}#plug>p{margin-top:16px;color:var(--apoio)}#plug>p a{color:inherit}
@@ -179,6 +179,26 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 #c-fer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:6px 14px;min-height:52px;border:3px solid var(--tinta);border-radius:8px;scroll-margin-top:12px}#c-fer b{font-size:18px;font-weight:800;overflow-wrap:anywhere}#c-tira{min-height:44px;color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .miolo-ag{padding:24px 26px 32px}.miolo-ag h2{padding-right:110px;font-size:clamp(28px,6vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.02em}#ag-lista .dia{margin:24px 0 12px;padding-bottom:5px;border-bottom:3px solid var(--tinta);font-size:18px;font-weight:800}#ag-lista .tarde{color:var(--carimbo)}#ag-lista ul{display:grid;gap:18px}#ag-lista .nota{margin-top:24px}
 html:not(.tela-fer) #fer,.tela-fer :is(#mesa,#livro),html:not(.tela-plug) #plug,.tela-plug :is(#mesa,#livro),.fechado :is(#mesa,#livro,#abas,#plug,#fer,#barra),.aberto #porta{display:none!important}
+/* 23/12: menu numa linha, celular mais curto, livro por dia */
+h1{text-wrap:balance}
+#abas{scrollbar-width:none}#abas::-webkit-scrollbar{display:none}#abas button{white-space:nowrap}
+#log{border-top:0;margin-top:14px}#log .dia-l{display:block;padding:26px 0 7px;border-bottom:3px solid var(--tinta)}#log .dia-l h3{font-size:20px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+#log li:focus{outline:0}
+#l-mais{min-height:48px;margin-top:20px;padding:8px 22px;border:3px solid var(--tinta);border-radius:8px;font-weight:700}#l-mais:hover{background:var(--claro)}
+#vivos .resto{display:grid;place-items:center;min-width:52px;height:52px;padding:0 8px;border:2.5px solid var(--tinta);border-radius:8px;font-style:normal;font-weight:750}
+#vivos summary{display:inline-flex;align-items:center;min-height:44px;color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}#vivos summary::-webkit-details-marker{display:none}
+#vivos dl{margin:2px 0 6px}#vivos dt{font-weight:750}#vivos dd{margin:0 0 10px;overflow-wrap:anywhere}
+.forte,.faz :is(a,button),#abas button,#l-mais,.fecha{transition:background-color .15s,transform .1s}.forte:active,.faz :is(a,button):active,#l-mais:active{transform:translateY(2px)}
+@media(min-width:640px){#barra{background:none;border:0;pointer-events:none}#barra .forte{pointer-events:auto;max-width:340px;box-shadow:0 6px 0 #0a111040}}
+#livro{padding-bottom:calc(110px + env(safe-area-inset-bottom))}.aberto:not(.tela-fer,.tela-plug) body{padding-bottom:0}
+@media(max-width:639px){
+header.in{align-items:center}h1{font-size:clamp(30px,8.9vw,40px);white-space:nowrap}header.in>div{display:contents}#res{grid-column:1/-1;margin-top:0;min-height:0}#relogio{width:58px;grid-area:1/2}
+#abas{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(16px,3vw));padding-inline:max(16px,3vw);padding-block:4px;margin-block:12px 8px;overscroll-behavior-x:contain}#abas button{flex:none}
+.vao{height:346px}.vao:nth-of-type(odd):nth-last-of-type(1){height:208px}
+.vao:nth-last-of-type(1):nth-of-type(odd) .gente{left:18px;margin:0;top:26px;clip-path:inset(0 0 7px)}.vao:nth-last-of-type(1):nth-of-type(odd) .cartao{inset:46px 10px -40px 176px}.vao:nth-last-of-type(1):nth-of-type(odd) .mao{top:34px;left:188px}.vao:nth-last-of-type(1):nth-of-type(odd) .mao+.mao{left:auto;right:18px}
+.vao:nth-last-of-type(1):nth-of-type(odd).some .corpo{transform:translateY(96px)}
+#log .dia-l{padding-top:22px}}
+::view-transition-group(root){animation-duration:.22s}
 #sair{margin-left:auto}@media(max-width:639px){#sair{margin-left:0}}
 </style></head><body>
 <header class="in"><div><h1>Empresa do Leo</h1><p id="res" aria-live="polite"></p></div>
@@ -199,7 +219,7 @@ html:not(.tela-fer) #fer,.tela-fer :is(#mesa,#livro),html:not(.tela-plug) #plug,
 <section class="in" id="plug" aria-label="Plugins"><div class="lousa"><button class="forte" id="p-todos" data-chama="" data-plugin="*">Chamar todos para trabalhar</button><ul></ul></div><p></p></section>
 <section class="papel" id="livro"><div class="in"><div class="cab"><div><h2>Livro de ocorrências</h2><p>O Claude anota aqui quando termina um trabalho ou toma uma decisão. As linhas de 20 e 21/12 foram anotadas depois, a partir das conversas.</p></div>
 <div class="fil"><input id="busca" name="busca" type="search" autocomplete="off" placeholder="Procurar…" aria-label="Procurar no livro"><select id="quem" name="quem" aria-label="Funcionário"></select><select id="tipo" name="tipo" aria-label="Tipo"><option value="">Tudo</option><option value="decisao">Decisões</option><option value="entrega">Entregas</option><option value="inspecao">Inspeções</option></select></div></div>
-<ul id="log"></ul></div></section></main>
+<ul id="log"></ul><button type="button" id="l-mais" hidden></button></div></section></main>
 <div id="barra"><button class="forte" data-chama="">Chamar para trabalhar</button></div>
 <dialog id="dlg" class="papel" aria-labelledby="dn"><div class="retrato" id="ret"></div><div id="dc"></div></dialog>
 <dialog id="agd" class="papel" aria-labelledby="ag-t"><div class="miolo-ag"><button class="fecha" type="button" data-xa>Fechar</button><h2 id="ag-t">Agenda</h2><div id="ag-lista"></div></div></dialog>
@@ -361,14 +381,18 @@ hora();setInterval(hora,10000);
 let TR=[];
 const vivo=t=>t.estado==='trabalhando'&&Date.now()-Date.parse(t.visto)<108e5,espera=t=>t.estado==='pedido',nomeP=id=>P(id)?.nome||id||'Empresa toda',corP=id=>P(id)?.cor||'#b9cbca',corA=id=>DEP.find(d=>d[0]===A(id)?.andar)?.[2]||'#b9cbca';
 const ativos=()=>TR.filter(t=>vivo(t)||espera(t));
+const abertos=new Set();$('vivos').addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g)abertos[e.target.open?'add':'delete'](g)},true);
 function agora(){
  const v=ativos().filter(t=>!proj||t.projeto===proj),fim=TR.filter(t=>t.origem==='site'&&(t.estado==='feito'||t.estado==='parado')&&Date.now()-Date.parse(t.fim)<864e5&&(!proj||t.projeto===proj));
  const cara=t=>`<span class="rosto" style="--c:${corA(t.agente)}">${boneco(t.agente)}</span>`,nomes=ts=>new Intl.ListFormat('pt-BR').format(ts.map(t=>A(t.agente)?.nome||t.agente));
  // quem foi chamado junto e está no mesmo ponto aparece numa linha só
- const linhas=l=>[...l.reduce((m,t)=>{const k=JSON.stringify([t.grupo||t.id,t.estado,t.resultado,t.link]);return m.set(k,[...(m.get(k)||[]),t])},new Map()).values()].map(li).join('');
+ const porLinha=l=>[...l.reduce((m,t)=>{const k=JSON.stringify([t.grupo||t.id,t.estado,t.resultado,t.link]);return m.set(k,[...(m.get(k)||[]),t])},new Map()).values()].map(li).join('');
  const li=ts=>{const t=ts[0];return `<li>${ts.length>1?`<span class="rostos">${ts.map(cara).join('')}</span>`:cara(t)}<b>${esc(nomes(ts))}</b><p>${esc(t.resultado&&t.fim?t.resultado:t.tarefa)}</p><span class="acoes">${t.fim?`<span class="car ${t.estado==='feito'?'desde':''}">${t.estado==='feito'?'terminou':'parou'} às ${fh.format(Date.parse(t.fim))}</span>`:espera(t)?`<span class="car">chamado às ${fh.format(Date.parse(t.criado))}</span><button data-cancela="${esc(ts.map(x=>x.id))}">Cancelar</button>`:`<span class="car desde">desde ${fh.format(Date.parse(t.inicio))}</span>`}${/^https:\/\//.test(t.link||'')&&t.fim?`<a href="${esc(t.link)}">Ver resultado</a>`:''}${/^https:\/\/claude\.ai\//.test(t.conversa||'')?`<a href="${esc(t.conversa)}" target="_blank" rel="noopener">Abrir conversa</a>`:''}</span></li>`};
+ // chamado com vários funcionários vira um cartão só; o que cada um fez fica recolhido
+ const fechado=ts=>{if(ts.length===1||new Set(ts.map(t=>t.resultado)).size===1)return porLinha(ts);const t=ts.reduce((a,b)=>Date.parse(b.fim)>Date.parse(a.fim)?b:a),par=ts.filter(x=>x.estado==='parado').length,url=l=>ts.map(x=>x[l]).find(x=>/^https:\/\//.test(x||'')),lin=url('link'),con=url('conversa');
+  return `<li><span class="rostos">${ts.slice(0,6).map(cara).join('')}${ts.length>6?`<i class="resto">+${ts.length-6}</i>`:''}</span><b>${ts.length} funcionários</b><p>${esc(t.tarefa)}</p><span class="acoes"><span class="car ${par?'':'desde'}">${par?'parou':'terminou'} às ${fh.format(Date.parse(t.fim))}</span>${lin?`<a href="${esc(lin)}">Ver resultado</a>`:''}${/^https:\/\/claude\.ai\//.test(con||'')?`<a href="${esc(con)}" target="_blank" rel="noopener">Abrir conversa</a>`:''}</span><details data-g="${esc(t.grupo||t.id)}"${abertos.has(t.grupo||t.id)?' open':''}><summary>O que cada um fez</summary><dl>${ts.map(x=>`<dt>${esc(A(x.agente)?.nome||x.agente)}</dt><dd>${esc(x.resultado||(x.estado==='parado'?'Parou sem terminar.':'Terminou.'))}</dd>`).join('')}</dl></details></li>`};
  const g=[...new Set(v.map(t=>t.projeto))],ult=[...new Set(fim.map(t=>t.grupo||t.id))].slice(0,3);
- $('vivos').innerHTML=(g.map(p=>`<h3 style="--p:${esc(corP(p))}">${esc(nomeP(p))}</h3><ul>${linhas(v.filter(t=>t.projeto===p))}</ul>`).join('')||`<p class="vazio-t">Ninguém trabalhando ${proj?'neste projeto':''} agora.</p>`)+(fim.length?`<h3 style="--p:#fff">Chamados que terminaram</h3><ul>${linhas(fim.filter(t=>ult.includes(t.grupo||t.id)))}</ul>`:'')}
+ $('vivos').innerHTML=(g.map(p=>`<h3 style="--p:${esc(corP(p))}">${esc(nomeP(p))}</h3><ul>${porLinha(v.filter(t=>t.projeto===p))}</ul>`).join('')||`<p class="vazio-t">Ninguém trabalhando ${proj?'neste projeto':''} agora.</p>`)+(fim.length?`<h3 style="--p:#fff">Chamados que terminaram</h3><ul>${ult.map(g=>fechado(fim.filter(t=>(t.grupo||t.id)===g))).join('')}</ul>`:'')}
 const ligados=()=>(S.plugins||[]).filter(p=>p.estado==='ligado'),EX=$('c-tar').placeholder;
 let FER=null,PRE=''; // ferramenta escolhida e o texto que ela já deixa pronto
 const nomeF=f=>'/'+f.comando.split(':').pop();
@@ -401,7 +425,7 @@ $('fc').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,
  if(/: $/.test(PRE)&&f.tarefa.value.trim()===PRE.trim()){er.textContent='Complete o pedido antes de chamar.';f.tarefa.focus();return}
  b.disabled=true;b.textContent='Chamando…';er.textContent='';
  try{const r=await banco.trabalhos.chama({agentes:ids,projeto:f.projeto.value,tarefa:pedeF()+pedeP(pl)+f.tarefa.value.trim()});
-  if(r.acionado){f.tarefa.value='';$('cham').close();if(tela)abreAba('');$('aviso-ch').textContent=quantos(ids)+(ids.length>1?' foram chamados e começam':' foi chamado e começa')+' em instantes.';$('aviso-ch').scrollIntoView({block:'center'});setTimeout(()=>$('aviso-ch').textContent='',2e4)}
+  if(r.acionado){f.tarefa.value='';$('cham').close();if(tela)await abreAba('');$('aviso-ch').textContent=quantos(ids)+(ids.length>1?' foram chamados e começam':' foi chamado e começa')+' em instantes.';$('aviso-ch').scrollIntoView({block:'center'});setTimeout(()=>$('aviso-ch').textContent='',2e4)}
   else{await banco.trabalhos.cancela(r.ids);er.textContent={sem_chave:'O botão ainda não está ligado ao Claude. Falta salvar a chave no banco.',chave:'O Claude não aceitou a chave. Gere outra e salve no banco.',limite:'O Claude chegou ao limite de chamados desta hora. Tente mais tarde.'}[r.motivo]||'O Claude não respondeu. Tente de novo.'}
  }catch{er.textContent='O chamado não foi enviado. Confira a conexão e tente de novo.'}
  b.disabled=false;quemCh();trabs()});
@@ -423,14 +447,14 @@ function ferramentas(){const l=usaveis(),a=achadas();
  const item=f=>`<li><button class="papel" data-fer="${esc(f.id)}" style="--c:${corA(f.agente)}"><b>${esc(nomeF(f))}</b><span>${esc(f.faz)}</span><small>${f.grupo==='site'?'<i>Abre aqui</i>':`<i>${esc(A(f.agente)?.nome||'')}</i>${origem(f)?`<i>${esc(origem(f).nome)}</i>`:''}`}</small></button></li>`,ul=l=>`<ul>${l.map(item).join('')}</ul>`;
  const h=a?a.length?ul(a):'<p class="vazia">Nenhuma ferramenta com esse nome.</p>':Object.entries(GRUPOS).map(([k,n])=>{const g=l.filter(f=>f.grupo===k);return g.length?`<h2>${n}</h2>${ul(g)}`:''}).join('');
  if(h!==antesF)$('f-lista').innerHTML=antesF=h}
-const mostra=i=>{abreAba('');$(i).scrollIntoView()};
+const mostra=async i=>{await abreAba('');$(i).scrollIntoView()};
 const SITE={trabalhar:()=>abreChamar(''),agenda:()=>{agenda();$('agd').showModal();$('agd').scrollTop=0},pendencias:()=>{todasP=true;mostra('aviso')},plugins:()=>abreAba('plugins'),livro:()=>mostra('livro')};
 const usaFer=id=>{const f=usaveis().find(f=>f.id===id);if(f)f.grupo==='site'?SITE[f.comando]?.():abreChamar(f.agente,'',f)};
 $('p-mais').addEventListener('click',()=>{todasP=!todasP;draw();if(!todasP)$('aviso').scrollIntoView({block:'nearest'})});
 $('f-q').addEventListener('input',()=>S.agentes&&ferramentas());
 $('f-busca').addEventListener('submit',e=>{e.preventDefault();const f=achadas()?.[0];if(f)usaFer(f.id)});
 document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||!S.agentes||document.documentElement.classList.contains('fechado')||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select'))return;
- e.preventDefault();abreAba('ferramentas');$('f-q').value='/';ferramentas();$('f-q').focus()});
+ e.preventDefault();if(tela!=='ferramentas'){history.pushState(null,'','#ferramentas');vai('ferramentas');draw();mostraAba()}$('f-q').value='/';ferramentas();$('f-q').focus()});
 const linhaP=r=>`<li class="${r.feito?'ok':''}"><button class="q" data-f="${esc(r.id)}" aria-label="${r.feito?'Desmarcar':'Marcar como feito'}: ${esc(r.titulo)}" aria-pressed="${!!r.feito}"></button><div><h3>${esc(r.titulo)}</h3><p>${esc(r.porque)}</p><div class="meta"><span>${esc(P(r.projeto)?.nome||'Empresa')}</span>${r.prazo?`<b class="car">até ${esc(r.prazo.split('-').reverse().slice(0,2).join('/'))}</b>`:''}<span role="status"></span></div>${r.feito?'':`<div class="faz">${r.legenda?`<button type="button" data-copia="${esc(r.id)}" aria-label="Copiar legenda: ${esc(r.titulo)}">Copiar legenda</button>`:''}${/^https:\/\//.test(r.link||'')?`<a href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Abrir: ${esc(r.titulo)}">Abrir</a>`:''}</div>`}</div></li>`;
 const diaSP=d=>new Intl.DateTimeFormat('en-CA',SP).format(d);let todasP=false; // lista de pendências aberta inteira
 function agenda(){const hoje=diaSP(Date.now()),am=diaSP(Date.now()+864e5),t=S.registros.filter(r=>r.tipo==='pendencia'&&(!r.feito||feitas.has(r.id))),l=t.filter(r=>r.prazo).sort((a,b)=>a.prazo.localeCompare(b.prazo)||a.id.localeCompare(b.id)),sem=t.filter(r=>!r.prazo&&!r.feito).length;
@@ -441,11 +465,17 @@ function plugins(){
  const l=(S.plugins||[]).slice().sort((a,b)=>(a.estado!=='aguarda')-(b.estado!=='aguarda')||a.ordem-b.ordem),n=ligados().length,e=l.filter(p=>p.estado==='aguarda').length,c=l.map(p=>p.conferido||'').sort().pop();
  $('res').textContent=l.length?`${n} ${n===1?'plugin ligado':'plugins ligados'}${e?` e ${e} esperando você instalar`:''}. Use um só ou chame todos de uma vez.`:'Nenhum plugin cadastrado. Peça ao Claude para conferir a lista.';
  $('plug').querySelector('ul').innerHTML=l.map(p=>{const novo=p.estado==='aguarda',on=p.estado==='ligado';
-  return `<li class="papel"><div class="topo" style="--c:${corA(p.agente)}">${boneco(p.agente,!on)}<span class="placa" style="--p:${on?'#1f9d55':novo?'#c2333c':'#8fa3a4'}">${on?'Ligado':novo?'Aguarda você':'Desligado'}</span></div><div class="miolo"><h3>${esc(p.nome)}</h3><p>${esc(p.faz)}</p><dl><dt>Quando usar</dt><dd>${esc(p.quando)}</dd><dt>Quem usa</dt><dd>${esc(A(p.agente)?.nome||'')}</dd><dt>Acesso</dt><dd>${esc(p.acesso)}</dd>${novo&&p.instalar?`<dt>Endereço</dt><dd class="end">${esc(p.instalar).replace("/","/<wbr>")}</dd>`:''}</dl>${on?`<button class="forte" data-chama="${esc(p.agente)}" data-plugin="${esc(p.id)}" aria-label="Usar ${esc(p.nome)}">Usar</button>`:`<a class="forte" href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">${novo?'Instalar':'Ligar'} no Claude</a>`}</div></li>`}).join('');
+  return `<li class="papel"><div class="topo" style="--c:${corA(p.agente)}">${boneco(p.agente,!on)}<span class="placa" style="--p:${on?'#1f9d55':novo?'#c2333c':'#8fa3a4'}">${on?'Ligado':novo?'Aguarda você':'Desligado'}</span></div><div class="miolo"><h2>${esc(p.nome)}</h2><p>${esc(p.faz)}</p><dl><dt>Quando usar</dt><dd>${esc(p.quando)}</dd><dt>Quem usa</dt><dd>${esc(A(p.agente)?.nome||'')}</dd><dt>Acesso</dt><dd>${esc(p.acesso)}</dd>${novo&&p.instalar?`<dt>Endereço</dt><dd class="end">${esc(p.instalar).replace("/","/<wbr>")}</dd>`:''}</dl>${on?`<button class="forte" data-chama="${esc(p.agente)}" data-plugin="${esc(p.id)}" aria-label="Usar ${esc(p.nome)}">Usar</button>`:`<a class="forte" href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">${novo?'Instalar':'Ligar'} no Claude</a>`}</div></li>`}).join('');
  $('plug').querySelector('p:last-child').innerHTML=(c?`Lista conferida pelo Claude em ${esc(c.split('-').reverse().slice(0,2).join('/'))}. `:'')+'Instalar e desligar plugin só dá para fazer no <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Claude</a>.'}
 const canto=(d,c)=>`<div class="dep canto" style="--c:${c}" aria-hidden="true"><div class="vao"><svg viewBox="0 0 170 250"><g stroke="${T}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">${d}</g></svg></div><h2>&nbsp;</h2></div>`;
-function log(){const q=$('busca').value.trim().toLowerCase(),w=$('quem').value,t=$('tipo').value;
- $('log').innerHTML=regs().filter(r=>(!proj||r.projeto===proj)&&(!w||r.agente===w)&&(!t||r.tipo===t)&&(!q||(r.titulo+' '+(r.porque||'')).toLowerCase().includes(q))).map(r=>`<li><time class="car">${carimbo(r)}</time><div><h3>${esc(r.titulo)}</h3><p>${esc(r.porque)}${lk(r)}</p></div>${A(r.agente)?`<button class="quem" data-a="${esc(r.agente)}">${esc(A(r.agente).nome)}</button>`:'<span></span>'}<span>${esc(P(r.projeto)?.nome||'Empresa')}</span><span>${TIPO[r.tipo]||''}</span></li>`).join('')||'<li class="nada" style="display:block">Nenhuma linha com esses filtros.</li>'}
+let linhas=10; // quantas linhas do livro aparecem
+const nomeDia=t=>{const d=diaSP(t);return d===diaSP(Date.now())?'Hoje':d===diaSP(Date.now()-864e5)?'Ontem':new Intl.DateTimeFormat('pt-BR',{...SP,weekday:'long',day:'numeric',month:'long'}).format(t).replace(/^./,c=>c.toUpperCase())};
+function log(){const q=limpa($('busca').value).trim(),w=$('quem').value,t=$('tipo').value;
+ const l=regs().filter(r=>(!proj||r.projeto===proj)&&(!w||r.agente===w)&&(!t||r.tipo===t)&&(!q||limpa(r.titulo+' '+(r.porque||'')).includes(q)));let dia='';
+ $('log').innerHTML=l.slice(0,linhas).map(r=>{const d=ms(r)?nomeDia(ms(r)):'Sem data',c=d===dia?'':`<li class="dia-l"><h3>${esc(d)}</h3></li>`;dia=d;
+  return c+`<li><time class="car">${ms(r)?fh.format(ms(r)):''}</time><div><h4>${esc(r.titulo)}</h4><p>${esc(r.porque)}${lk(r)}</p></div>${A(r.agente)?`<button class="quem" data-a="${esc(r.agente)}">${esc(A(r.agente).nome)}</button>`:'<span></span>'}<span>${esc(P(r.projeto)?.nome||'Empresa')}</span><span>${TIPO[r.tipo]||''}</span></li>`}).join('')||'<li class="nada" style="display:block">Nenhuma linha com esses filtros.</li>';
+ $('l-mais').hidden=l.length<=linhas;$('l-mais').textContent=(n=>n===1?'Ver mais 1 linha':`Ver mais ${n} linhas`)(Math.min(20,l.length-linhas))}
+$('l-mais').addEventListener('click',()=>{const n=$('log').querySelectorAll('li:not(.dia-l)').length;linhas+=20;log();const x=$('log').querySelectorAll('li:not(.dia-l)')[n];if(x){x.tabIndex=-1;x.focus({preventScroll:true})}});
 let chegada=0; // 0 = nada desenhado, 1 = esperando a abertura, 2 = equipe subindo, 3 = normal
 function draw(){if(!S.agentes||!S.projetos||!S.registros)return;
  if(chegada===0&&$('abre')){chegada=1;banco.dadosProntos();banco.abertura().then(()=>{chegada=2;$('quadro').classList.add('chega');desenha();setTimeout(()=>{chegada=3;$('quadro').classList.remove('chega');desenha()},1500)});return}
@@ -475,7 +505,10 @@ function abre(id){const a=A(id);if(!a)return;const l=regs().filter(r=>r.agente==
  $('dc').innerHTML=`<h2 id="dn">${esc(a.nome)}</h2><p>${esc(a.faz)}</p>${id==='diretor'?'':`<button class="forte" data-chama="${esc(id)}">Chamar para trabalhar</button>`}${furos(a)}<h3 class="t">${id==='diretor'?'Só você decide':'Cuida de'}</h3><ul class="esp">${(a.especialidades||[]).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>
 <ul class="tudo">${l.map(r=>`<li><time class="car">${carimbo(r)}</time><div><h3>${esc(r.titulo)}</h3><p>${esc(r.porque)}${lk(r)}</p></div><span class="meta"><span>${esc(P(r.projeto)?.nome||'Empresa')}</span><span>${TIPO[r.tipo]||''}</span></span></li>`).join('')||'<li style="display:block">Ainda não bateu ponto.</li>'}</ul>`;
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
-const abreAba=h=>{vai(h);history.replaceState(null,'',h?'#'+h:location.pathname+location.search);draw()};
+const suave=f=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&chegada===3?document.startViewTransition(f).finished.catch(()=>{}):f();
+const abreAba=h=>{const u=h?'#'+h:location.pathname+location.search;if(h!==(tela||proj)){history.pushState(null,'',u);linhas=10}vai(h);return suave(()=>{draw();mostraAba()})};
+// a aba escolhida fica à vista na fila que rola de lado
+const mostraAba=()=>{const n=$('abas'),b=n.querySelector('[aria-pressed=true]');if(b&&n.scrollWidth>n.clientWidth)n.scrollLeft=b.offsetLeft-(n.clientWidth-b.offsetWidth)/2};
 document.addEventListener('click',async e=>{if(e.target.matches('dialog'))return e.target.close();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('x' in d)$('dlg').close();else if('xc' in d)$('cham').close();else if('xa' in d)$('agd').close();else if('fer' in d)usaFer(d.fer);else if(d.copia){const t=S.registros.find(x=>x.id===d.copia)?.legenda,st=b.closest('li').querySelector('[role=status]');try{await navigator.clipboard.writeText(t);st.textContent='Legenda copiada.'}catch{st.textContent='Não copiou. Toque de novo.'}}
  else if('chama' in d)S.agentes&&S.projetos&&abreChamar(d.chama,d.plugin);
@@ -483,8 +516,8 @@ document.addEventListener('click',async e=>{if(e.target.matches('dialog'))return
  else if(d.a)abre(d.a);else if('p' in d)abreAba(d.p);
  else if(d.f){const r=S.registros.find(x=>x.id===d.f),f=!r.feito,st=b.parentElement.querySelector('[role=status]');b.disabled=true;st.textContent='Salvando…';feitas.add(d.f);
   try{await db.doc('registros/'+d.f).update(f?{feito:true,quando:new Date().toISOString()}:{feito:false})}catch{b.disabled=false;st.textContent='Não salvou. Toque de novo.'}}});
-for(const i of['busca','quem','tipo'])$(i).addEventListener('input',()=>S.registros&&S.agentes&&S.projetos&&log());
-const rota=()=>{vai(location.hash.slice(1));draw()};addEventListener('hashchange',rota);vai(location.hash.slice(1));
+for(const i of['busca','quem','tipo'])$(i).addEventListener('input',()=>{linhas=10;S.registros&&S.agentes&&S.projetos&&log()});
+const rota=()=>{vai(location.hash.slice(1));if($('dlg').open)$('dlg').close();draw();mostraAba()};addEventListener('popstate',rota);vai(location.hash.slice(1));
 const falha=m=>{if(!S.agentes)$('res').textContent=m};
 (async()=>{await banco.entrar(boneco);$('res').textContent='Abrindo o quadro…';const t=setTimeout(()=>falha('Os cartões estão demorando. Recarregue a página se não aparecerem.'),10000);
  db=banco.db;trabs();setInterval(()=>document.hidden||trabs(),20000);document.addEventListener('visibilitychange',()=>document.hidden||trabs());
