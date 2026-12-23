@@ -101,7 +101,7 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 @media(max-width:639px){#quadro{grid-template-columns:repeat(2,minmax(0,1fr))}.dep{grid-column:span 2}.vao{height:352px}.vao:nth-of-type(odd){border-left:0}.vao:nth-of-type(n+3){border-top:3px solid var(--moldura)}.vao:nth-of-type(odd):nth-last-of-type(1){grid-column:span 2}.nome{font-size:16px}#abas{gap:6px;padding-left:0;margin-bottom:12px}#abas button{border-bottom:3px solid var(--borda);border-radius:9px;padding:6px 13px}header.in{padding-top:26px;gap:12px}#res{font-size:16px}#log li{grid-template-columns:minmax(0,1fr)}#log li>:nth-child(n){grid-column:1}#livro{margin-top:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* trabalho */
-.lado{display:contents}#agora{order:-1;padding:22px;border:3px solid var(--borda);border-radius:10px}
+.lado{display:contents}#agora{padding:22px;border:3px solid var(--borda);border-radius:10px}
 #agora h2{font-size:28px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
 [hidden]{display:none!important}.forte{display:block;width:100%;min-height:48px;margin-top:18px;padding:8px 16px;background:var(--tinta);color:#fff;font-weight:700;text-align:center;border-radius:8px}.forte:hover{background:var(--verde)}.forte:disabled{opacity:.6}
 #vivos h3{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:16px;font-weight:750}
@@ -129,7 +129,12 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 .retrato .fila{position:absolute;inset:0 112px 0 8px;display:flex}.retrato .fila span{position:relative;flex:1 1 0;min-width:0}.retrato .fila .gente{top:auto;bottom:-22px;left:50%;width:clamp(92px,150%,172px);height:auto;transform:translateX(-50%)}
 #vivos .rostos{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}#vivos .rostos~*{grid-column:1/-1}
 #fc .nota{margin-top:12px;font-size:15px}#fc [role=alert]{margin-top:12px;color:var(--carimbo);font-weight:600}
-@media(min-width:1180px){.lado{display:grid;gap:24px}#agora{order:0}}
+@media(min-width:1180px){.lado{display:grid;gap:24px;grid-area:1/2}#quadro{grid-area:1/1}}
+#p-mais{min-height:44px;margin-top:14px;color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.faz{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.faz:empty{display:none}.faz :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:3px solid var(--tinta);border-radius:8px;color:var(--tinta);font-size:15px;font-weight:700;text-decoration:none}.faz :is(a,button):hover{background:var(--claro)}
+/* botão de chamar sempre à mão */
+#barra{position:fixed;z-index:5;inset:auto 0 0;padding:10px max(16px,3vw) calc(10px + env(safe-area-inset-bottom));background:var(--parede);border-top:3px solid var(--borda)}#barra .forte{max-width:560px;margin:0 auto;border:3px solid var(--borda)}.aberto body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}html{scroll-padding-bottom:88px}
+#fc .pe{position:sticky;bottom:0;margin:8px -26px -28px;padding:4px 26px 14px;background:var(--papel)}#fc .pe .forte{margin-top:8px}#fc .pe [role=alert]{margin-top:4px}@media(max-width:639px){#cret{height:140px}#cret>.gente{top:4px;width:140px;height:166px}}
 /* abertura */
 #abre{position:fixed;inset:0;z-index:9;overflow:hidden;cursor:pointer;display:grid;place-items:center}
 #abre .porta{overflow:hidden;position:absolute;top:0;bottom:0;width:calc(20% + 1px);left:calc(var(--i)*20%);background:var(--c);border-right:3px solid #1c2b2e;transition:transform .6s cubic-bezier(.7,0,.3,1) calc(var(--i)*45ms)}
@@ -152,7 +157,7 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 #porta button{margin-top:24px;min-height:48px;width:100%;background:var(--tinta);color:#fff;font-weight:700;text-align:center;border-radius:8px}
 #porta button:hover{background:var(--verde)}#porta [role=alert]{margin-top:14px;color:var(--carimbo);font-weight:600}
 /* plugins */
-#c-plug summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:5px;padding:9px 12px;border:3px solid var(--tinta);border-radius:8px;line-height:1.3;cursor:pointer;list-style:none}#c-plug summary::-webkit-details-marker{display:none}#c-plug summary::after{content:"Trocar";color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}#c-plug [open] summary::after{content:"Fechar"}
+:is(#c-quem,#c-plug) summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:5px;padding:9px 12px;border:3px solid var(--tinta);border-radius:8px;line-height:1.3;cursor:pointer;list-style:none}:is(#c-quem,#c-plug) summary::-webkit-details-marker{display:none}:is(#c-quem,#c-plug) summary::after{content:"Trocar";color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}:is(#c-quem,#c-plug) [open] summary::after{content:"Fechar"}
 #p-todos{width:auto;min-width:min(100%,300px);margin:0 0 16px;padding-inline:22px;background:var(--papel);color:var(--tinta)}#p-todos:hover{background:var(--claro)}#p-todos:focus-visible{outline-color:#fff}
 #plug{padding-bottom:64px}
 #plug ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
@@ -173,7 +178,7 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 #f-lista .vazia{color:#fff;margin:20px 0 6px}
 #c-fer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding:6px 14px;min-height:52px;border:3px solid var(--tinta);border-radius:8px;scroll-margin-top:12px}#c-fer b{font-size:18px;font-weight:800;overflow-wrap:anywhere}#c-tira{min-height:44px;color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .miolo-ag{padding:24px 26px 32px}.miolo-ag h2{padding-right:110px;font-size:clamp(28px,6vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.02em}#ag-lista .dia{margin:24px 0 12px;padding-bottom:5px;border-bottom:3px solid var(--tinta);font-size:18px;font-weight:800}#ag-lista .tarde{color:var(--carimbo)}#ag-lista ul{display:grid;gap:18px}#ag-lista .nota{margin-top:24px}
-html:not(.tela-fer) #fer,.tela-fer :is(#mesa,#livro),html:not(.tela-plug) #plug,.tela-plug :is(#mesa,#livro),.fechado :is(#mesa,#livro,#abas,#plug,#fer),.aberto #porta{display:none!important}
+html:not(.tela-fer) #fer,.tela-fer :is(#mesa,#livro),html:not(.tela-plug) #plug,.tela-plug :is(#mesa,#livro),.fechado :is(#mesa,#livro,#abas,#plug,#fer,#barra),.aberto #porta{display:none!important}
 #sair{margin-left:auto}@media(max-width:639px){#sair{margin-left:0}}
 </style></head><body>
 <header class="in"><div><h1>Empresa do Leo</h1><p id="res" aria-live="polite"></p></div>
@@ -187,23 +192,24 @@ html:not(.tela-fer) #fer,.tela-fer :is(#mesa,#livro),html:not(.tela-plug) #plug,
 <main><div class="in"><form id="porta" class="papel" hidden><svg class="gente" viewBox="0 0 160 190" aria-hidden="true"><g stroke="#1c2b2e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M69 88h22v28q-11 10-22 0z" fill="#6a3f2a"/><path d="M10 192C10 142 34 124 64 117Q80 124 96 117C126 124 150 142 150 192Z" fill="#31476a"/><path d="M64 116 80 130 96 116 102 126 88 144 80 134 72 144 58 126Z" fill="#9db8d6"/><path d="M76 134h8l3 40-7 8-7-8z" fill="#1c2b2e"/><path d="M22 140l18-12 6 8-20 14zM138 140l-18-12-6 8 20 14z" fill="#f3c33f"/><ellipse cx="53" cy="75" rx="6" ry="8" fill="#6a3f2a"/><ellipse cx="107" cy="75" rx="6" ry="8" fill="#6a3f2a"/><ellipse cx="80" cy="71" rx="27" ry="31" fill="#6a3f2a"/><path d="M53 60v14l5-3V58zM107 60v14l-5-3V58z" fill="#17120f"/><path d="M54 50C40 42 40 30 54 24 70 18 92 18 106 24 120 30 120 42 106 50Z" fill="#31476a"/><path d="M54 44h52v12H54z" fill="#1c2b2e"/><path d="M54 56Q80 48 106 56 114 62 112 66 80 56 50 64Z" fill="#111a1c"/><path d="M80 26l8 4v8q-3 6-8 8-5-2-8-8v-8z" fill="#f3c33f"/><g fill="#1c2b2e" stroke="none"><ellipse cx="75" cy="72" rx="3" ry="4"/><ellipse cx="95" cy="72" rx="3" ry="4"/></g><path d="M70 62q5-4 9-1M91 61q5-3 9 1" fill="none" stroke-width="2.5"/><g fill="none" stroke-width="2.5"></g><path d="M86 74q8 9 -2 10" fill="#6a3f2a" stroke-width="2.5"/><path d="M78 91h13" fill="none" stroke-width="2.5"/></g></svg><svg class="mao" viewBox="0 0 34 30" aria-hidden="true"><g fill="#6a3f2a" stroke="#1c2b2e" stroke-width="2.6" stroke-linejoin="round"><path d="M2 15V9q0-5 5-5t5 5q0-7 5-7t5 7q0-6 5-6t5 6v8q0 11-15 11T2 15z"/><path d="M12 10v7M22 10v7" fill="none"/></g></svg><svg class="mao" viewBox="0 0 34 30" aria-hidden="true"><g fill="#6a3f2a" stroke="#1c2b2e" stroke-width="2.6" stroke-linejoin="round"><path d="M2 15V9q0-5 5-5t5 5q0-7 5-7t5 7q0-6 5-6t5 6v8q0 11-15 11T2 15z"/><path d="M12 10v7M22 10v7" fill="none"/></g></svg><h2>Bata o ponto para entrar</h2>
 <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="username" spellcheck="false" required>
 <label for="senha">Senha</label><input id="senha" name="senha" type="password" autocomplete="current-password" required>
-<p role="alert"></p><button>Entrar</button></form></div><div class="in" id="mesa"><div id="quadro"></div>
-<div class="lado"><section class="papel" id="agora"><h2>Trabalhando agora</h2><p id="aviso-ch" role="status"></p><div id="vivos"></div><button class="forte" data-chama="">Chamar para trabalhar</button></section>
-<section class="papel" id="aviso"><h2>Para o Diretor</h2><ul id="pend"></ul></section></div></div>
+<p role="alert"></p><button>Entrar</button></form></div><div class="in" id="mesa"><div class="lado"><section class="papel" id="aviso"><h2>Para o Diretor</h2><ul id="pend"></ul><button type="button" id="p-mais" aria-controls="pend"></button></section>
+<section class="papel" id="agora"><h2>Trabalhando agora</h2><p id="aviso-ch" role="status"></p><div id="vivos"></div></section></div>
+<div id="quadro"></div></div>
 <section class="in" id="fer" aria-label="Ferramentas"><div class="lousa"><form id="f-busca" role="search"><input id="f-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="/agenda, /post, /debug…" aria-label="Procurar ferramenta"></form><div id="f-lista"></div></div></section>
 <section class="in" id="plug" aria-label="Plugins"><div class="lousa"><button class="forte" id="p-todos" data-chama="" data-plugin="*">Chamar todos para trabalhar</button><ul></ul></div><p></p></section>
 <section class="papel" id="livro"><div class="in"><div class="cab"><div><h2>Livro de ocorrências</h2><p>O Claude anota aqui quando termina um trabalho ou toma uma decisão. As linhas de 20 e 21/12 foram anotadas depois, a partir das conversas.</p></div>
 <div class="fil"><input id="busca" name="busca" type="search" autocomplete="off" placeholder="Procurar…" aria-label="Procurar no livro"><select id="quem" name="quem" aria-label="Funcionário"></select><select id="tipo" name="tipo" aria-label="Tipo"><option value="">Tudo</option><option value="decisao">Decisões</option><option value="entrega">Entregas</option><option value="inspecao">Inspeções</option></select></div></div>
 <ul id="log"></ul></div></section></main>
+<div id="barra"><button class="forte" data-chama="">Chamar para trabalhar</button></div>
 <dialog id="dlg" class="papel" aria-labelledby="dn"><div class="retrato" id="ret"></div><div id="dc"></div></dialog>
 <dialog id="agd" class="papel" aria-labelledby="ag-t"><div class="miolo-ag"><button class="fecha" type="button" data-xa>Fechar</button><h2 id="ag-t">Agenda</h2><div id="ag-lista"></div></div></dialog>
 <dialog id="cham" class="papel" aria-labelledby="ct"><div class="retrato" id="cret"></div><form id="fc"><h2 id="ct">Chamar para trabalhar</h2>
-<fieldset id="c-quem"><legend>Quem</legend><p class="nota">Escolha quantos quiser. Na dúvida, chame só o Gerente Geral.</p><div id="turma"></div><button type="button" id="c-todos">Marcar todos</button></fieldset>
 <div id="c-fer" hidden><b></b><button type="button" id="c-tira">Tirar</button></div>
-<fieldset id="c-plug"><legend>Plugins</legend><details><summary><span id="p-quais"></span></summary><div id="plugs"></div><button type="button" id="c-ptodos">Marcar todos</button></details></fieldset>
-<label for="c-proj">Projeto</label><select id="c-proj" name="projeto"></select>
 <label for="c-tar">O que é para fazer</label><textarea id="c-tar" name="tarefa" required minlength="3" maxlength="1400" autocomplete="off" placeholder="Ex.: escrever 3 legendas para os posts da semana…"></textarea>
-<p class="nota">Antes de publicar, gastar ou apagar, eles perguntam para você.</p><p role="alert"></p><button class="forte">Chamar</button></form></dialog>
+<label for="c-proj">Projeto</label><select id="c-proj" name="projeto"></select>
+<fieldset id="c-quem"><legend>Quem</legend><details><summary><span id="q-quais"></span></summary><p class="nota">Escolha quantos quiser. O Gerente Geral chama quem precisar.</p><div id="turma"></div><button type="button" id="c-todos">Marcar todos</button></details></fieldset>
+<fieldset id="c-plug"><legend>Plugins</legend><details><summary><span id="p-quais"></span></summary><div id="plugs"></div><button type="button" id="c-ptodos">Marcar todos</button></details></fieldset>
+<p class="nota">Antes de publicar, gastar ou apagar, eles perguntam para você.</p><div class="pe"><p role="alert"></p><button class="forte">Chamar</button></div></form></dialog>
 <script>
 const banco=(()=>{
   const U='https://kphnociuavvrykqwiagv.supabase.co',K='sb_publishable_czGI-xvgUgYSJrfc_kbmqg_-MC6Ee7C',CH='empresa-leo-sessao',porta=document.getElementById('porta'),erro=porta.querySelector('[role=alert]'),raiz=document.documentElement;
@@ -369,12 +375,12 @@ const nomeF=f=>'/'+f.comando.split(':').pop();
 function poeFer(x){FER=x;const t=$('c-tar');if(t.value===PRE)t.value='';PRE=x?.texto||'';if(PRE&&!t.value)t.value=PRE;$('c-fer').hidden=!x;$('c-fer').firstChild.textContent=x?nomeF(x):'';$('c-plug').hidden=!!x||!ligados().length}
 $('c-tira').addEventListener('click',()=>{poeFer(null);$('c-tar').focus()});
 const pedeF=()=>FER&&FER.grupo!=='empresa'?`Use a ferramenta /${FER.comando}. `:'';
-function abreChamar(id,plugin='',fer=null){$('dlg').close();const f=$('fc');
- const pls=ligados(),us=pls.filter(p=>plugin==='*'||p.id===plugin).map(p=>p.agente);poeFer(fer);$('c-plug').querySelector('details').open=false;
+function abreChamar(id,plugin='',fer=null){$('dlg').close();const f=$('fc');if(!id&&!plugin)id='gerente-geral';
+ const pls=ligados(),us=pls.filter(p=>plugin==='*'||p.id===plugin).map(p=>p.agente);poeFer(fer);f.querySelectorAll('details').forEach(d=>d.open=false);
  $('plugs').innerHTML=pls.map(p=>`<label style="--c:${corA(p.agente)}"><input type="checkbox" value="${esc(p.id)}"${plugin==='*'||p.id===plugin?' checked':''}>${esc(p.nome)}</label>`).join('');
  $('turma').innerHTML=S.agentes.filter(a=>a.id!=='diretor').map(a=>`<label style="--c:${corA(a.id)}"><input type="checkbox" value="${esc(a.id)}"${a.id===id||us.includes(a.id)?' checked':''}>${esc(a.nome)}</label>`).join('');
- f.projeto.innerHTML=S.projetos.map(p=>`<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('')+'<option value="">Empresa toda</option>';if(proj)f.projeto.value=proj;
- f.querySelector('[role=alert]').textContent='';quemCh();quaisPl();$('cham').showModal();if(fer)$('c-fer').scrollIntoView();else if(plugin)$('c-plug').scrollIntoView()}
+ f.projeto.innerHTML=S.projetos.map(p=>`<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('')+'<option value="">Empresa toda</option>';f.projeto.value=proj||(/@stoic/.test(fer?.texto)&&P('stoic')?'stoic':''); // sem projeto aberto, vale para a empresa toda
+ f.querySelector('[role=alert]').textContent='';quemCh();quaisPl();$('cham').showModal();$('cham').scrollTop=0}
 const caixasP=()=>[...$('plugs').querySelectorAll('input')],escolhidos=()=>{const m=caixasP().filter(c=>c.checked).map(c=>c.value);return ligados().filter(p=>m.includes(p.id))},junta=l=>new Intl.ListFormat('pt-BR').format(l);
 function quaisPl(){const l=escolhidos(),n=caixasP().length;$('p-quais').textContent=!l.length?'Nenhum em especial':l.length===n&&n>1?`Todos os ${n} ligados`:junta(l.map(p=>p.nome));
  $('c-ptodos').textContent=l.length===n?'Desmarcar todos':'Marcar todos';$('c-tar').placeholder=l.length===1&&l[0].exemplo?`Ex.: ${l[0].exemplo}`:EX}
@@ -387,15 +393,15 @@ const caixas=()=>[...$('turma').querySelectorAll('input')],marcados=()=>caixas()
 const quantos=ids=>ids.length===1?A(ids[0]).nome:ids.length+' funcionários';
 function quemCh(){const ids=marcados(),r=$('cret');r.style.setProperty('--c',corA(ids[0]||'gerente-geral'));
  r.innerHTML=(ids.length===1?boneco(ids[0]):`<div class="fila">${(ids.length?ids:caixas().map(c=>c.value)).map(i=>`<span>${boneco(i,!ids.length)}</span>`).join('')}</div>`)+'<button class="fecha" type="button" data-xc>Fechar</button>';
- $('fc').querySelector('.forte').textContent=ids.length?'Chamar '+quantos(ids):'Chamar';$('c-todos').textContent=ids.length===caixas().length?'Desmarcar todos':'Marcar todos'}
+ $('fc').querySelector('.forte').textContent=ids.length?'Chamar '+quantos(ids):'Chamar';$('q-quais').textContent=!ids.length?'Ninguém escolhido':ids.length===caixas().length?'Todos os '+ids.length:ids.length>4?ids.length+' funcionários':junta(ids.map(i=>A(i).nome));$('c-todos').textContent=ids.length===caixas().length?'Desmarcar todos':'Marcar todos'}
 $('turma').addEventListener('change',()=>{$('fc').querySelector('[role=alert]').textContent='';quemCh()});
 $('c-todos').addEventListener('click',()=>{const m=marcados().length<caixas().length;caixas().forEach(c=>c.checked=m);quemCh()});
 $('fc').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.forte'),er=f.querySelector('[role=alert]'),ids=marcados(),pl=FER?[]:escolhidos();
- if(!ids.length){er.textContent='Escolha pelo menos um funcionário.';return}
+ if(!ids.length){er.textContent='Escolha pelo menos um funcionário.';$('c-quem').querySelector('details').open=true;return}
  if(/: $/.test(PRE)&&f.tarefa.value.trim()===PRE.trim()){er.textContent='Complete o pedido antes de chamar.';f.tarefa.focus();return}
  b.disabled=true;b.textContent='Chamando…';er.textContent='';
  try{const r=await banco.trabalhos.chama({agentes:ids,projeto:f.projeto.value,tarefa:pedeF()+pedeP(pl)+f.tarefa.value.trim()});
-  if(r.acionado){f.tarefa.value='';$('cham').close();if(tela)abreAba('');$('aviso-ch').textContent=quantos(ids)+(ids.length>1?' foram chamados e começam':' foi chamado e começa')+' em instantes.';setTimeout(()=>$('aviso-ch').textContent='',2e4)}
+  if(r.acionado){f.tarefa.value='';$('cham').close();if(tela)abreAba('');$('aviso-ch').textContent=quantos(ids)+(ids.length>1?' foram chamados e começam':' foi chamado e começa')+' em instantes.';$('aviso-ch').scrollIntoView({block:'center'});setTimeout(()=>$('aviso-ch').textContent='',2e4)}
   else{await banco.trabalhos.cancela(r.ids);er.textContent={sem_chave:'O botão ainda não está ligado ao Claude. Falta salvar a chave no banco.',chave:'O Claude não aceitou a chave. Gere outra e salve no banco.',limite:'O Claude chegou ao limite de chamados desta hora. Tente mais tarde.'}[r.motivo]||'O Claude não respondeu. Tente de novo.'}
  }catch{er.textContent='O chamado não foi enviado. Confira a conexão e tente de novo.'}
  b.disabled=false;quemCh();trabs()});
@@ -418,16 +424,18 @@ function ferramentas(){const l=usaveis(),a=achadas();
  const h=a?a.length?ul(a):'<p class="vazia">Nenhuma ferramenta com esse nome.</p>':Object.entries(GRUPOS).map(([k,n])=>{const g=l.filter(f=>f.grupo===k);return g.length?`<h2>${n}</h2>${ul(g)}`:''}).join('');
  if(h!==antesF)$('f-lista').innerHTML=antesF=h}
 const mostra=i=>{abreAba('');$(i).scrollIntoView()};
-const SITE={trabalhar:()=>abreChamar(''),agenda:()=>{agenda();$('agd').showModal();$('agd').scrollTop=0},pendencias:()=>mostra('aviso'),plugins:()=>abreAba('plugins'),livro:()=>mostra('livro')};
+const SITE={trabalhar:()=>abreChamar(''),agenda:()=>{agenda();$('agd').showModal();$('agd').scrollTop=0},pendencias:()=>{todasP=true;mostra('aviso')},plugins:()=>abreAba('plugins'),livro:()=>mostra('livro')};
 const usaFer=id=>{const f=usaveis().find(f=>f.id===id);if(f)f.grupo==='site'?SITE[f.comando]?.():abreChamar(f.agente,'',f)};
+$('p-mais').addEventListener('click',()=>{todasP=!todasP;draw();if(!todasP)$('aviso').scrollIntoView({block:'nearest'})});
 $('f-q').addEventListener('input',()=>S.agentes&&ferramentas());
 $('f-busca').addEventListener('submit',e=>{e.preventDefault();const f=achadas()?.[0];if(f)usaFer(f.id)});
 document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||!S.agentes||document.documentElement.classList.contains('fechado')||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select'))return;
  e.preventDefault();abreAba('ferramentas');$('f-q').value='/';ferramentas();$('f-q').focus()});
-const linhaP=r=>`<li class="${r.feito?'ok':''}"><button class="q" data-f="${esc(r.id)}" aria-label="${r.feito?'Desmarcar':'Marcar como feito'}: ${esc(r.titulo)}" aria-pressed="${!!r.feito}"></button><div><h3>${esc(r.titulo)}</h3><p>${esc(r.porque)}</p><div class="meta"><span>${esc(P(r.projeto)?.nome||'Empresa')}</span>${r.prazo?`<b class="car">até ${esc(r.prazo.split('-').reverse().slice(0,2).join('/'))}</b>`:''}<span role="status"></span></div></div></li>`;
-function agenda(){const dia=d=>new Intl.DateTimeFormat('en-CA',SP).format(d),hoje=dia(new Date()),am=dia(Date.now()+864e5),t=S.registros.filter(r=>r.tipo==='pendencia'&&(!r.feito||feitas.has(r.id))),l=t.filter(r=>r.prazo).sort((a,b)=>a.prazo.localeCompare(b.prazo)||a.id.localeCompare(b.id)),sem=t.filter(r=>!r.prazo&&!r.feito).length;
+const linhaP=r=>`<li class="${r.feito?'ok':''}"><button class="q" data-f="${esc(r.id)}" aria-label="${r.feito?'Desmarcar':'Marcar como feito'}: ${esc(r.titulo)}" aria-pressed="${!!r.feito}"></button><div><h3>${esc(r.titulo)}</h3><p>${esc(r.porque)}</p><div class="meta"><span>${esc(P(r.projeto)?.nome||'Empresa')}</span>${r.prazo?`<b class="car">até ${esc(r.prazo.split('-').reverse().slice(0,2).join('/'))}</b>`:''}<span role="status"></span></div>${r.feito?'':`<div class="faz">${r.legenda?`<button type="button" data-copia="${esc(r.id)}" aria-label="Copiar legenda: ${esc(r.titulo)}">Copiar legenda</button>`:''}${/^https:\/\//.test(r.link||'')?`<a href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Abrir: ${esc(r.titulo)}">Abrir</a>`:''}</div>`}</div></li>`;
+const diaSP=d=>new Intl.DateTimeFormat('en-CA',SP).format(d);let todasP=false; // lista de pendências aberta inteira
+function agenda(){const hoje=diaSP(Date.now()),am=diaSP(Date.now()+864e5),t=S.registros.filter(r=>r.tipo==='pendencia'&&(!r.feito||feitas.has(r.id))),l=t.filter(r=>r.prazo).sort((a,b)=>a.prazo.localeCompare(b.prazo)||a.id.localeCompare(b.id)),sem=t.filter(r=>!r.prazo&&!r.feito).length;
  const nome=d=>d<hoje?'Atrasado':d===hoje?'Hoje':d===am?'Amanhã':new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(Date.parse(d)).replace(/^./,c=>c.toUpperCase());
- $('ag-lista').innerHTML=([...l.reduce((m,r)=>m.set(nome(r.prazo),[...(m.get(nome(r.prazo))||[]),r]),new Map())].map(([n,rs])=>`<h3 class="dia${n==='Atrasado'?' tarde':''}">${n}</h3><ul>${rs.map(linhaP).join('')}</ul>`).join('')||'<p class="nota">Nada com data marcada.</p>')+(sem?`<p class="nota">${sem===1?'Mais 1 pendência sem data está':`Mais ${sem} pendências sem data estão`} em "Para o Diretor", no quadro.</p>`:'')}
+ $('ag-lista').innerHTML=([...l.reduce((m,r)=>m.set(nome(r.prazo),[...(m.get(nome(r.prazo))||[]),r]),new Map())].map(([n,rs])=>`<h3 class="dia${n==='Atrasado'?' tarde':''}">${n}</h3><ul>${rs.map(linhaP).join('')}</ul>`).join('')||'<p class="nota">Nada com data marcada.</p>')+(sem?`<p class="nota">${sem===1?'Mais 1 pendência sem data está':`Mais ${sem} pendências sem data estão`} em "Para o Diretor", na tela inicial.</p>`:'')}
 function plugins(){
  $('p-todos').hidden=ligados().length<2;
  const l=(S.plugins||[]).slice().sort((a,b)=>(a.estado!=='aguarda')-(b.estado!=='aguarda')||a.ordem-b.ordem),n=ligados().length,e=l.filter(p=>p.estado==='aguarda').length,c=l.map(p=>p.conferido||'').sort().pop();
@@ -457,7 +465,10 @@ function desenha(){
  if(focoA)$('quadro').querySelector(`[data-a="${focoA}"]`)?.focus();
  agora();
  const pe=S.registros.filter(r=>r.tipo==='pendencia'&&(!r.feito||feitas.has(r.id))&&(!proj||r.projeto===proj)).sort((a,b)=>(a.prazo||'9').localeCompare(b.prazo||'9')||a.id.localeCompare(b.id));
- $('pend').innerHTML=pe.map(linhaP).join('')||'<li style="display:block">Nada esperando você.</li>';
+ // de início, só o que vence até amanhã, ou as 3 primeiras
+ const am=diaSP(Date.now()+864e5),perto=Math.max(3,pe.filter(r=>r.prazo&&r.prazo<=am).length),sobra=pe.length>perto;
+ $('pend').innerHTML=(todasP?pe:pe.slice(0,perto)).map(linhaP).join('')||'<li style="display:block">Nada esperando você.</li>';
+ $('p-mais').hidden=!sobra;$('p-mais').textContent=todasP?'Ver menos':`Ver todas as ${pe.length}`;$('p-mais').setAttribute('aria-expanded',todasP);
  const v=$('quem').value;$('quem').innerHTML='<option value="">Todos</option>'+S.agentes.map(a=>`<option value="${esc(a.id)}">${esc(a.nome)}</option>`).join('');$('quem').value=v;log()}
 function abre(id){const a=A(id);if(!a)return;const l=regs().filter(r=>r.agente===id);
  $('ret').style.setProperty('--c',DEP.find(d=>d[0]===a.andar)?.[2]);$('ret').innerHTML=boneco(id)+'<button class="fecha" data-x>Fechar</button>';
@@ -466,7 +477,8 @@ function abre(id){const a=A(id);if(!a)return;const l=regs().filter(r=>r.agente==
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 const abreAba=h=>{vai(h);history.replaceState(null,'',h?'#'+h:location.pathname+location.search);draw()};
 document.addEventListener('click',async e=>{if(e.target.matches('dialog'))return e.target.close();const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if('x' in d)$('dlg').close();else if('xc' in d)$('cham').close();else if('xa' in d)$('agd').close();else if('fer' in d)usaFer(d.fer);else if('chama' in d)S.agentes&&S.projetos&&abreChamar(d.chama,d.plugin);
+ if('x' in d)$('dlg').close();else if('xc' in d)$('cham').close();else if('xa' in d)$('agd').close();else if('fer' in d)usaFer(d.fer);else if(d.copia){const t=S.registros.find(x=>x.id===d.copia)?.legenda,st=b.closest('li').querySelector('[role=status]');try{await navigator.clipboard.writeText(t);st.textContent='Legenda copiada.'}catch{st.textContent='Não copiou. Toque de novo.'}}
+ else if('chama' in d)S.agentes&&S.projetos&&abreChamar(d.chama,d.plugin);
  else if(d.cancela){b.disabled=true;banco.trabalhos.cancela(d.cancela).catch(()=>{}).then(trabs)}
  else if(d.a)abre(d.a);else if('p' in d)abreAba(d.p);
  else if(d.f){const r=S.registros.find(x=>x.id===d.f),f=!r.feito,st=b.parentElement.querySelector('[role=status]');b.disabled=true;st.textContent='Salvando…';feitas.add(d.f);
