@@ -179,7 +179,8 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 #fc{padding:22px 26px 28px}#fc h2{font-size:clamp(26px,6vw,34px);font-weight:800;line-height:1;letter-spacing:-.02em}
 #fc label{display:block;margin-top:16px;font-weight:650}#fc :is(select,textarea){display:block;width:100%;font:inherit;color:var(--tinta);background:var(--papel);border:1.5px solid var(--tinta);border-radius:11px;padding:9px 10px;min-height:48px;margin-top:5px}#fc textarea{min-height:128px;resize:vertical}
 #fc fieldset{border:0;padding:0;margin-top:16px;min-width:0}#fc legend{padding:0;font-weight:650}#fc fieldset .nota{margin-top:2px}
-:is(#turma,#plugs){display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px;margin-top:10px}
+:is(#turma,#plugs) .tema{margin-top:16px}:is(#turma,#plugs) .tema>div:last-child{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:8px}
+.tema-t{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.tema-t h3{font-size:17px;font-weight:750;line-height:1.2}.tema-t button{flex:none;min-height:44px;color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}
 #fc :is(#turma,#plugs) label{display:flex;align-items:center;gap:10px;margin:0;min-height:48px;padding:6px 12px;border:1.5px solid var(--tinta);border-radius:11px;cursor:pointer;line-height:1.2}#fc :is(#turma,#plugs) label:has(:checked){background:color-mix(in oklab,var(--c) 20%,#fff)}:is(#turma,#plugs) label:focus-within{outline:3px solid var(--verde);outline-offset:2px}
 :is(#turma,#plugs) input{flex:none;width:20px;height:20px;margin:0;accent-color:#12151f;outline:0}
 :is(#c-todos,#c-ptodos){min-height:44px;margin-top:4px;color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}
@@ -231,12 +232,12 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 :is(#c-quem,#c-plug) summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:5px;padding:9px 12px;border:1.5px solid var(--tinta);border-radius:11px;line-height:1.3;cursor:pointer;list-style:none}:is(#c-quem,#c-plug) summary::-webkit-details-marker{display:none}:is(#c-quem,#c-plug) summary::after{content:"Trocar";color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}:is(#c-quem,#c-plug) [open] summary::after{content:"Fechar"}
 #p-todos{width:auto;min-width:min(100%,300px);margin:0 0 16px;padding-inline:22px;background:var(--papel);color:var(--tinta)}#p-todos:hover{background:var(--claro)}#p-todos:focus-visible{outline-color:#fff}
 #plug{padding-bottom:64px}
-#plug ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+#plug .lousa h2{margin:26px 0 10px;color:#fff;font-size:21px;font-weight:750;line-height:1.2}#plug ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
 #plug .lousa{padding:16px;background:var(--moldura);border-radius:16px;outline:1.5px solid var(--borda);outline-offset:-3px}
 #plug li{display:flex;flex-direction:column;border:1.5px solid #12151f;border-radius:11px;overflow:hidden}
 #plug .topo{position:relative;height:104px;background:color-mix(in oklab,var(--c) 18%,#fff);border-bottom:1.5px solid #12151f;overflow:hidden}
 #plug .topo .gente{position:absolute;left:16px;bottom:-1px;width:104px}#plug .placa{left:auto;right:10px;top:10px;transform:none}
-#plug .miolo{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}#plug h2{font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+#plug .miolo{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}#plug h3{font-size:22px;font-weight:800;line-height:1.1;letter-spacing:-.02em}
 #plug .miolo p{margin-top:5px;line-height:1.35}#plug dl{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 10px;margin:12px 0 14px;padding-top:9px;border-top:2px solid var(--claro);font-size:15px;line-height:1.3}
 #plug dt{color:var(--verde)}#plug dd{margin:0}#plug .end{overflow-wrap:anywhere;font-weight:650;user-select:all}
 #plug .forte{margin-top:auto;display:grid;place-items:center;text-decoration:none}#plug>p{margin-top:16px;color:var(--apoio)}#plug>p a{color:inherit}
@@ -372,7 +373,7 @@ header.in{align-items:center}h1{font-size:clamp(30px,8.9vw,40px);white-space:now
 <div id="estante" aria-hidden="true"></div>
 <section class="in" id="prj" aria-label="Projetos"><div id="prj-esc" role="group" aria-label="Escolher projeto"></div><div id="prj-corpo"></div></section>
 <section class="in" id="fer" aria-label="Ferramentas"><div class="lousa"><form id="f-busca" role="search"><input id="f-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="/agenda, /post, /debug…" aria-label="Procurar ferramenta"></form><div id="f-lista"></div></div></section>
-<section class="in" id="plug" aria-label="Plugins"><div class="lousa"><button class="forte" id="p-todos" data-chama="" data-plugin="*">Chamar todos para trabalhar</button><ul></ul></div><p></p></section>
+<section class="in" id="plug" aria-label="Plugins"><div class="lousa"><button class="forte" id="p-todos" data-chama="" data-plugin="*">Chamar todos para trabalhar</button><div id="plug-lista"></div></div><p></p></section>
 <section class="papel" id="livro"><div class="in"><div class="cab"><div><h2 tabindex="-1">Livro de ocorrências</h2><p>O Claude anota aqui quando termina um trabalho ou toma uma decisão. As linhas de 20 e 21/12 foram anotadas depois, a partir das conversas.</p></div>
 <div class="fil"><input id="busca" name="busca" type="search" autocomplete="off" placeholder="Procurar…" aria-label="Procurar no livro"><select id="quem" name="quem" aria-label="Funcionário"></select><select id="tipo" name="tipo" aria-label="Tipo"><option value="">Tudo</option><option value="decisao">Decisões</option><option value="entrega">Entregas</option><option value="inspecao">Inspeções</option></select></div></div>
 <ul id="log"></ul><button type="button" id="l-mais" hidden></button></div></section></main>
@@ -574,6 +575,15 @@ function agora(){
   return `<li><span class="rostos">${ts.slice(0,6).map(cara).join('')}${ts.length>6?`<i class="resto">+${ts.length-6}</i>`:''}</span><b>${ts.length} funcionários</b><p>${esc(t.tarefa)}</p><span class="acoes"><span class="car ${par?'':'desde'}">${par?'parou':'terminou'} às ${fh.format(Date.parse(t.fim))}</span>${lin?`<a href="${esc(lin)}">Ver resultado</a>`:''}${/^https:\/\/claude\.ai\//.test(con||'')?`<a href="${esc(con)}" target="_blank" rel="noopener">Abrir conversa</a>`:''}</span><details data-g="${esc(t.grupo||t.id)}"${abertos.has(t.grupo||t.id)?' open':''}><summary>O que cada um fez</summary><dl>${ts.map(x=>`<dt>${esc(A(x.agente)?.nome||x.agente)}</dt><dd>${esc(x.resultado||(x.estado==='parado'?'Parou sem terminar.':'Terminou.'))}</dd>`).join('')}</dl></details></li>`};
  const g=[...new Set(v.map(t=>t.projeto))],ult=[...new Set(fim.map(t=>t.grupo||t.id))].slice(0,3);
  $('vivos').innerHTML=(g.map(p=>`<h3 style="--p:${esc(corP(p))}">${esc(nomeP(p))}</h3><ul>${porLinha(v.filter(t=>t.projeto===p))}</ul>`).join('')||`<p class="vazio-t">Ninguém trabalhando ${proj?'neste projeto':''} agora.</p>`)+(fim.length?`<h3 style="--p:#fff">Chamados que terminaram</h3><ul>${ult.map(g=>fechado(fim.filter(t=>(t.grupo||t.id)===g))).join('')}</ul>`:'')}
+// temas da janela de chamar e da aba Plugins; cada linha do banco diz o seu em `tema`, e quem ainda não tem vai pelo setor
+const TEMAS={escrita:'Textos e escrita',design:'Design e animação',posts:'Posts e redes sociais',vendas:'Marketing, vendas e atendimento',codigo:'Sites e aplicativos',conferir:'Conferir e testar',numeros:'Números, contas e contratos',planejar:'Planejar e organizar',outros:'Outros'};
+const TEMA_SETOR={direcao:'planejar',conteudo:'posts',vendas:'vendas',tecnologia:'codigo',administracao:'numeros',inspetoria:'conferir'};
+const temaDe=x=>[x.tema,TEMA_SETOR[x.andar||A(x.agente)?.andar]].find(t=>Object.hasOwn(TEMAS,t))||'outros';
+const porTema=l=>Object.entries(TEMAS).map(([k,n])=>[n,l.filter(x=>temaDe(x)===k)]).filter(g=>g[1].length);
+const caixasTema=(l,marca)=>porTema(l.slice().sort((a,b)=>a.ordem-b.ordem)).map(([n,g])=>`<div class="tema" role="group" aria-label="${n}"><div class="tema-t"><h3>${n}</h3>${g.length>1?`<button type="button" data-tema="${n}"></button>`:''}</div><div>${g.map(x=>`<label style="--c:${corA(x.agente||x.id)}"><input type="checkbox" value="${esc(x.id)}"${marca(x)?' checked':''}>${esc(x.nome)}</label>`).join('')}</div></div>`).join('');
+const doTema=b=>[...b.closest('.tema').querySelectorAll('input')];
+const rotulaTemas=c=>c.querySelectorAll('[data-tema]').forEach(b=>{const t=doTema(b).every(x=>x.checked)?'Desmarcar':'Marcar';b.textContent=t+' todos';b.setAttribute('aria-label',`${t} todos de ${b.dataset.tema}`)});
+const marcaTema=e=>{const b=e.target.closest('[data-tema]');if(!b)return null;const l=doTema(b),m=l.some(c=>!c.checked);l.forEach(c=>{c.checked=m});return l};
 const ligados=()=>(S.plugins||[]).filter(p=>p.estado==='ligado'),EX=$('c-tar').placeholder;
 let FER=null,PRE=''; // ferramenta escolhida e o texto que ela já deixa pronto
 const nomeF=f=>'/'+f.comando.split(':').pop();
@@ -582,24 +592,26 @@ $('c-tira').addEventListener('click',()=>{poeFer(null);$('c-tar').focus()});
 const pedeF=()=>FER&&FER.grupo!=='empresa'?`Use a ferramenta /${FER.comando}. `:'';
 function abreChamar(id,plugin='',fer=null){$('dlg').close();const f=$('fc');if(!id&&!plugin)id='gerente-geral';
  const pls=ligados(),us=pls.filter(p=>plugin==='*'||p.id===plugin).map(p=>p.agente);poeFer(fer);f.querySelectorAll('details').forEach(d=>d.open=false);
- $('plugs').innerHTML=pls.map(p=>`<label style="--c:${corA(p.agente)}"><input type="checkbox" value="${esc(p.id)}"${plugin==='*'||p.id===plugin?' checked':''}>${esc(p.nome)}</label>`).join('');
- $('turma').innerHTML=S.agentes.filter(a=>a.id!=='diretor').map(a=>`<label style="--c:${corA(a.id)}"><input type="checkbox" value="${esc(a.id)}"${a.id===id||us.includes(a.id)?' checked':''}>${esc(a.nome)}</label>`).join('');
+ $('plugs').innerHTML=caixasTema(pls,p=>plugin==='*'||p.id===plugin);
+ $('turma').innerHTML=caixasTema(S.agentes.filter(a=>a.id!=='diretor'),a=>a.id===id||us.includes(a.id));
  f.projeto.innerHTML=S.projetos.map(p=>`<option value="${esc(p.id)}">${esc(p.nome)}</option>`).join('')+'<option value="">Empresa toda</option>';f.projeto.value=proj||(tela==='projetos'?PJ:'')||(/@stoic/.test(fer?.texto)&&P('stoic')?'stoic':''); // sem projeto aberto, vale para a empresa toda
  f.querySelector('[role=alert]').textContent='';quemCh();quaisPl();$('cham').showModal();$('cham').scrollTop=0}
 const caixasP=()=>[...$('plugs').querySelectorAll('input')],escolhidos=()=>{const m=caixasP().filter(c=>c.checked).map(c=>c.value);return ligados().filter(p=>m.includes(p.id))},junta=l=>new Intl.ListFormat('pt-BR').format(l);
-function quaisPl(){const l=escolhidos(),n=caixasP().length;$('p-quais').textContent=!l.length?'Nenhum em especial':l.length===n&&n>1?`Todos os ${n} ligados`:junta(l.map(p=>p.nome));
+function quaisPl(){const l=escolhidos(),n=caixasP().length;rotulaTemas($('plugs'));$('p-quais').textContent=!l.length?'Nenhum em especial':l.length===n&&n>1?`Todos os ${n} ligados`:junta(l.map(p=>p.nome));
  $('c-ptodos').textContent=l.length===n?'Desmarcar todos':'Marcar todos';$('c-tar').placeholder=l.length===1&&l[0].exemplo?`Ex.: ${l[0].exemplo}`:EX}
 // marcar um plugin já chama quem costuma usar
 const chamaDono=c=>{const a=c.checked&&ligados().find(p=>p.id===c.value)?.agente,d=a&&caixas().find(x=>x.value===a);if(d)d.checked=true};
 $('plugs').addEventListener('change',e=>{chamaDono(e.target);quemCh();quaisPl()});
+$('plugs').addEventListener('click',e=>{const l=marcaTema(e);if(l){l.forEach(chamaDono);quemCh();quaisPl()}});
 $('c-ptodos').addEventListener('click',()=>{const l=caixasP(),m=l.some(c=>!c.checked);l.forEach(c=>{c.checked=m;chamaDono(c)});quemCh();quaisPl()});
 const pedeP=l=>!l.length?'':l.length===1?`Use o plugin ${l[0].nome}. `:`Use os plugins ${junta(l.map(p=>`${p.nome} (${A(p.agente)?.nome||p.agente})`))}. `;
 const caixas=()=>[...$('turma').querySelectorAll('input')],marcados=()=>caixas().filter(c=>c.checked).map(c=>c.value);
 const quantos=ids=>ids.length===1?A(ids[0]).nome:ids.length+' funcionários';
-function quemCh(){const ids=marcados(),r=$('cret');r.style.setProperty('--c',corA(ids[0]||'gerente-geral'));
+function quemCh(){const ids=marcados(),r=$('cret');rotulaTemas($('turma'));r.style.setProperty('--c',corA(ids[0]||'gerente-geral'));
  r.innerHTML=(ids.length===1?boneco(ids[0]):`<div class="fila">${(ids.length?ids:caixas().map(c=>c.value)).map(i=>`<span>${boneco(i,!ids.length)}</span>`).join('')}</div>`)+'<button class="fecha" type="button" data-xc>Fechar</button>';
  $('fc').querySelector('.forte').textContent=ids.length?'Chamar '+quantos(ids):'Chamar';$('q-quais').textContent=!ids.length?'Ninguém escolhido':ids.length===caixas().length?'Todos os '+ids.length:ids.length>4?ids.length+' funcionários':junta(ids.map(i=>A(i).nome));$('c-todos').textContent=ids.length===caixas().length?'Desmarcar todos':'Marcar todos'}
-$('turma').addEventListener('change',()=>{$('fc').querySelector('[role=alert]').textContent='';quemCh()});
+const trocaTurma=()=>{$('fc').querySelector('[role=alert]').textContent='';quemCh()};
+$('turma').addEventListener('change',trocaTurma);$('turma').addEventListener('click',e=>{if(marcaTema(e))trocaTurma()});
 $('c-todos').addEventListener('click',()=>{const m=marcados().length<caixas().length;caixas().forEach(c=>c.checked=m);quemCh()});
 $('fc').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('.forte'),er=f.querySelector('[role=alert]'),ids=marcados(),pl=FER?[]:escolhidos();
  if(!ids.length){er.textContent='Escolha pelo menos um funcionário.';$('c-quem').querySelector('details').open=true;return}
@@ -793,8 +805,9 @@ function plugins(){
  $('p-todos').hidden=ligados().length<2;
  const l=(S.plugins||[]).slice().sort((a,b)=>(a.estado!=='aguarda')-(b.estado!=='aguarda')||a.ordem-b.ordem),n=ligados().length,e=l.filter(p=>p.estado==='aguarda').length,c=l.map(p=>p.conferido||'').sort().pop();
  $('res').textContent=l.length?`${n} ${n===1?'plugin ligado':'plugins ligados'}${e?` e ${e} esperando você instalar`:''}. Use um só ou chame todos de uma vez.`:'Nenhum plugin cadastrado. Peça ao Claude para conferir a lista.';
- $('plug').querySelector('ul').innerHTML=l.map(p=>{const novo=p.estado==='aguarda',on=p.estado==='ligado';
-  return `<li class="papel"><div class="topo" style="--c:${corA(p.agente)}">${boneco(p.agente,!on)}<span class="placa" style="--p:${on?'#1f9d55':novo?'#c2333c':'#8fa3a4'}">${on?'Ligado':novo?'Aguarda você':'Desligado'}</span></div><div class="miolo"><h2>${esc(p.nome)}</h2><p>${esc(p.faz)}</p><dl><dt>Quando usar</dt><dd>${esc(p.quando)}</dd><dt>Quem usa</dt><dd>${esc(A(p.agente)?.nome||'')}</dd><dt>Acesso</dt><dd>${esc(p.acesso)}</dd>${novo&&p.instalar?`<dt>Endereço</dt><dd class="end">${esc(p.instalar).replace("/","/<wbr>")}</dd>`:''}</dl>${on?`<button class="forte" data-chama="${esc(p.agente)}" data-plugin="${esc(p.id)}" aria-label="Usar ${esc(p.nome)}">Usar</button>`:`<a class="forte" href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">${novo?'Instalar':'Ligar'} no Claude</a>`}</div></li>`}).join('');
+ const cartao=p=>{const novo=p.estado==='aguarda',on=p.estado==='ligado';
+  return `<li class="papel"><div class="topo" style="--c:${corA(p.agente)}">${boneco(p.agente,!on)}<span class="placa" style="--p:${on?'#1f9d55':novo?'#c2333c':'#8fa3a4'}">${on?'Ligado':novo?'Aguarda você':'Desligado'}</span></div><div class="miolo"><h3>${esc(p.nome)}</h3><p>${esc(p.faz)}</p><dl><dt>Quando usar</dt><dd>${esc(p.quando)}</dd><dt>Quem usa</dt><dd>${esc(A(p.agente)?.nome||'')}</dd><dt>Acesso</dt><dd>${esc(p.acesso)}</dd>${novo&&p.instalar?`<dt>Endereço</dt><dd class="end">${esc(p.instalar).replace("/","/<wbr>")}</dd>`:''}</dl>${on?`<button class="forte" data-chama="${esc(p.agente)}" data-plugin="${esc(p.id)}" aria-label="Usar ${esc(p.nome)}">Usar</button>`:`<a class="forte" href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">${novo?'Instalar':'Ligar'} no Claude</a>`}</div></li>`};
+ $('plug-lista').innerHTML=porTema(l).map(([n,g])=>`<h2>${n}</h2><ul>${g.map(cartao).join('')}</ul>`).join('');
  $('plug').querySelector('p:last-child').innerHTML=(c?`Lista conferida pelo Claude em ${esc(c.split('-').reverse().slice(0,2).join('/'))}. `:'')+'Instalar e desligar plugin só dá para fazer no <a href="https://claude.ai/customize/plugins" target="_blank" rel="noopener">Claude</a>.'}
 let linhas=10; // quantas linhas do livro aparecem
 const nomeDia=t=>{const d=diaSP(t);return d===diaSP(Date.now())?'Hoje':d===diaSP(Date.now()-864e5)?'Ontem':new Intl.DateTimeFormat('pt-BR',{...SP,weekday:'long',day:'numeric',month:'long'}).format(t).replace(/^./,c=>c.toUpperCase())};
