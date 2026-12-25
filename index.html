@@ -158,6 +158,7 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 .fecha{position:absolute;top:14px;right:14px;min-height:44px;padding:8px 16px;font-weight:700;color:var(--tinta);background:#fff;border:1.5px solid #12151f;border-radius:11px}.fecha:hover{background:#12151f;color:#fff}
 #dc>p{margin-top:12px;font-size:17px;max-width:52ch}#dc .furos{font-size:15px;margin-block:18px 0;gap:4px 18px}#dc .furos i{width:15px;height:15px}
 #dc h3.t{font-size:15px;color:var(--verde);font-weight:600;margin-top:22px}#dc .esp li{padding-top:2px}
+.certs{list-style:none;margin:4px 0 0;padding:0}.certs li{display:flex;justify-content:space-between;align-items:center;gap:0 16px;border-bottom:1px solid var(--claro)}.certs a{color:var(--verde);text-underline-offset:3px;padding:10px 0;min-width:0}.certs span{color:var(--apoio);font-size:14px;text-align:right;flex:0 1 auto;max-width:42%}#dc p.estudo{color:var(--apoio);font-size:14px;margin-top:8px}
 .tudo{margin-top:24px;border-top:1.5px solid var(--tinta)}.tudo li{grid-template-columns:104px minmax(0,1fr);gap:2px 16px}.tudo .meta{grid-column:2}
 @media(max-width:860px){#log li{grid-template-columns:104px minmax(0,1fr);gap:2px 16px}#log li>:nth-child(n+3){grid-column:2;justify-self:start;font-size:15px}#log li>:nth-child(n+4){display:none}}
 @media(max-width:639px){#abas{gap:6px;padding-left:0;margin-bottom:12px}#abas button{padding:6px 13px}header.in{padding-top:26px;gap:12px}#res{font-size:16px}#log li{grid-template-columns:minmax(0,1fr)}#log li>:nth-child(n){grid-column:1}#livro{margin-top:44px}}
@@ -841,9 +842,12 @@ function desenha(){
  $('pend').innerHTML=(todasP?pe:pe.slice(0,perto)).map(linhaP).join('')||'<li style="display:block">Nada esperando você.</li>';
  $('p-mais').hidden=!sobra;$('p-mais').textContent=todasP?'Ver menos':`Ver todas as ${pe.length}`;$('p-mais').setAttribute('aria-expanded',todasP);
  const v=$('quem').value;$('quem').innerHTML='<option value="">Todos</option>'+S.agentes.map(a=>`<option value="${esc(a.id)}">${esc(a.nome)}</option>`).join('');$('quem').value=v;log()}
+// estudo do conteúdo de certificações reais; o texto completo fica no banco (private.treinos)
+function treinoH(t){if(!t)return'';const c=(t.certs||[]).filter(x=>/^https:\/\//.test(x.link));
+ return (t.domina?.length?`<h3 class="t">Sabe fazer bem</h3><ul class="esp">${t.domina.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:'')+(c.length?`<h3 class="t">Treinado no conteúdo de</h3><ul class="certs">${c.map(x=>`<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a><span>${esc(x.de)}</span></li>`).join('')}</ul><p class="estudo">É estudo do conteúdo, não um certificado.${/^\d{4}-\d\d-\d\d$/.test(t.em)?` Conferido em ${t.em.split('-').reverse().join('/')}.`:''}</p>`:'')}
 function abre(id){const a=A(id);if(!a)return;const l=regs().filter(r=>r.agente===id);
  $('ret').style.setProperty('--c',DEP.find(d=>d[0]===a.andar)?.[2]);$('ret').innerHTML=boneco(id)+'<button class="fecha" data-x>Fechar</button>';
- $('dc').innerHTML=`<h2 id="dn">${esc(a.nome)}</h2><p>${esc(a.faz)}</p>${id==='diretor'?'':`<button class="forte" data-chama="${esc(id)}">Chamar para trabalhar</button>`}${furos(a)}<h3 class="t">${id==='diretor'?'Só você decide':'Cuida de'}</h3><ul class="esp">${(a.especialidades||[]).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>
+ $('dc').innerHTML=`<h2 id="dn">${esc(a.nome)}</h2><p>${esc(a.faz)}</p>${id==='diretor'?'':`<button class="forte" data-chama="${esc(id)}">Chamar para trabalhar</button>`}${furos(a)}<h3 class="t">${id==='diretor'?'Só você decide':'Cuida de'}</h3><ul class="esp">${(a.especialidades||[]).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>${treinoH(a.treino)}
 <ul class="tudo">${l.map(r=>`<li><time class="car">${carimbo(r)}</time><div><h3>${esc(r.titulo)}</h3><p>${esc(r.porque)}${lk(r)}</p></div><span class="meta"><span>${esc(P(r.projeto)?.nome||'Empresa')}</span><span>${TIPO[r.tipo]||''}</span></span></li>`).join('')||'<li style="display:block">Ainda não bateu ponto.</li>'}</ul>`;
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 const suave=f=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&chegada===3?document.startViewTransition(f).finished.catch(()=>{}):f();
