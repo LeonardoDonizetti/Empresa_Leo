@@ -188,6 +188,10 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 .retrato .fila{position:absolute;inset:0 112px 0 8px;display:flex}.retrato .fila span{position:relative;flex:1 1 0;min-width:0}.retrato .fila .gente{position:absolute;bottom:-1px;left:50%;width:clamp(46px,150%,150px);transform:translateX(-50%)}
 #vivos .rostos{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}#vivos .rostos~*{grid-column:1/-1}
 #fc .nota{margin-top:12px;font-size:15px}#fc [role=alert]{margin-top:12px;color:var(--carimbo);font-weight:600}
+#p-modo{display:flex;gap:8px;margin-top:14px}#p-modo[hidden]{display:none}#p-modo button{min-height:44px;padding:6px 14px;border:1.5px solid var(--tinta);border-radius:11px;font-size:15px;font-weight:700}#p-modo [aria-pressed=true]{background:var(--tinta);color:#fff}
+.resp{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:2px 10px 2px 4px;border-radius:9px;background:color-mix(in oklab,var(--c) 13%,#fff);color:var(--tinta);font-weight:650}.resp:hover{background:color-mix(in oklab,var(--c) 24%,#fff)}.resp .gente{width:30px}
+#pend .meta{align-items:center}#pend:has(.grupo) .resp{display:none}#pend .car.fase{color:#4c5468}
+#pend .grupo{display:block;padding-top:14px;border-top:1.5px solid var(--borda)}#pend .grupo:first-child{padding-top:0;border-top:0}#pend .grupo h3{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800}.grupo .gente{width:40px}.grupo span{font:500 14px/1.4 var(--mono);color:#5d667c}
 #p-mais{min-height:44px;margin-top:14px;color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .faz{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.faz:empty{display:none}.faz :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1.5px solid var(--tinta);border-radius:11px;color:var(--tinta);font-size:15px;font-weight:700;text-decoration:none}.faz :is(a,button):hover{background:var(--claro)}
 /* botão de chamar sempre à mão */
@@ -358,7 +362,7 @@ header.in{align-items:center}h1{font-size:clamp(30px,8.9vw,40px);white-space:now
 <div class="fio rede tres" style="--n:3" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="quadro"></div>
 <div class="fio rede sobe" style="--n:2" aria-hidden="true"><i></i><i></i></div>
-<div class="fim"><section class="cx" id="aviso"><h2 class="rot" tabindex="-1">Aprovação · é só sua</h2><ul id="pend"></ul><button type="button" id="p-mais" aria-controls="pend"></button></section>
+<div class="fim"><section class="cx" id="aviso"><h2 class="rot" tabindex="-1">Aprovação · é só sua</h2><div id="p-modo" role="group" aria-label="Como separar as pendências" hidden><button type="button" data-modo="ordem">Por ordem</button><button type="button" data-modo="agente">Por agente</button></div><ul id="pend"></ul><button type="button" id="p-mais" aria-controls="pend"></button></section>
 <section class="cx" id="prontos"><h2 class="rot" tabindex="-1">Pronto</h2><ul></ul><button type="button" class="sub" data-ir="livro">Ver o livro inteiro</button></section>
 <section class="cx preta" id="hoje"><h2><i></i><i></i><i></i><span>$ time --hoje</span></h2><dl></dl></section>
 <section class="cx" id="trancas"><h2 class="rot">Só com o seu ok</h2><ul></ul></section></div></div>
@@ -696,13 +700,19 @@ function ferramentas(){const l=usaveis(),a=achadas();
 const mostra=async i=>{await abreAba('');$(i).scrollIntoView()};
 const SITE={trabalhar:()=>abreChamar(''),agenda:()=>{agenda();$('agd').showModal();$('agd').scrollTop=0},pendencias:()=>{todasP=true;mostra('aviso')},plugins:()=>abreAba('plugins'),livro:()=>mostra('livro')};
 const usaFer=id=>{const f=usaveis().find(f=>f.id===id);if(f)f.grupo==='site'?SITE[f.comando]?.():abreChamar(f.agente,'',f)};
+$('p-modo').addEventListener('click',e=>{const b=e.target.closest('[data-modo]');if(!b)return;porA=b.dataset.modo==='agente';try{localStorage.setItem('pendencias-por',b.dataset.modo)}catch{}draw()});
 $('p-mais').addEventListener('click',()=>{todasP=!todasP;draw();if(!todasP)$('aviso').scrollIntoView({block:'nearest'})});
 $('f-q').addEventListener('input',()=>S.agentes&&ferramentas());
 $('f-busca').addEventListener('submit',e=>{e.preventDefault();const f=achadas()?.[0];if(f)usaFer(f.id)});
 document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey||!S.agentes||document.documentElement.classList.contains('fechado')||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select'))return;
  e.preventDefault();if(tela!=='ferramentas'){history.pushState(null,'','#ferramentas');vai('ferramentas');draw();mostraAba()}$('f-q').value='/';ferramentas();$('f-q').focus()});
-const linhaP=r=>`<li class="${r.feito?'ok':''}"><button class="q" data-f="${esc(r.id)}" aria-label="${r.feito?'Desmarcar':'Marcar como feito'}: ${esc(r.titulo)}" aria-pressed="${!!r.feito}"></button><div><h3>${esc(r.titulo)}</h3><p>${esc(r.porque)}</p><div class="meta"><span>${esc(P(r.projeto)?.nome||'Empresa')}</span>${r.prazo?`<b class="car">até ${esc(r.prazo.split('-').reverse().slice(0,2).join('/'))}</b>`:''}<span role="status"></span></div>${r.feito?'':`<div class="faz">${r.legenda?`<button type="button" data-copia="${esc(r.id)}" aria-label="Copiar legenda: ${esc(r.titulo)}">Copiar legenda</button>`:''}${/^https:\/\//.test(r.link||'')?`<a href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Abrir: ${esc(r.titulo)}">Abrir</a>`:''}</div>`}</div></li>`;
-const diaSP=d=>new Intl.DateTimeFormat('en-CA',SP).format(d);let todasP=false; // lista de pendências aberta inteira
+// quem da equipe organiza a pendência; o texto do banco começa com o nome, que aqui vira botão
+const semNome=r=>A(r.resp)?String(r.porque||'').replace(/^[^:.]{3,40}: (.)/,(_,c)=>c.toUpperCase()):r.porque;
+const bResp=r=>A(r.resp)?`<button type="button" class="resp" data-a="${esc(r.resp)}" style="--c:${corA(r.resp)}" aria-label="${esc(A(r.resp).nome)} organiza. Abrir a ficha">${boneco(r.resp)}${esc(curtoA(A(r.resp)))}</button>`:'';
+const ordemP=(a,b)=>(a.prazo||'9').localeCompare(b.prazo||'9')||(a.ordem??99)-(b.ordem??99)||a.id.localeCompare(b.id);
+const porAgente=l=>[...l.reduce((m,r)=>{const k=A(r.resp)?r.resp:'';return m.set(k,[...(m.get(k)||[]),r])},new Map())].map(([k,rs])=>`<li class="grupo"><h3>${k?boneco(k):''}${k?esc(A(k).nome):'Sem agente'}<span>${rs.length}</span></h3></li>${rs.map(linhaP).join('')}`).join('');
+const linhaP=r=>`<li class="${r.feito?'ok':''}"><button class="q" data-f="${esc(r.id)}" aria-label="${r.feito?'Desmarcar':'Marcar como feito'}: ${esc(r.titulo)}" aria-pressed="${!!r.feito}"></button><div><h3>${esc(r.titulo)}</h3><p>${esc(semNome(r))}</p><div class="meta"><span>${esc(P(r.projeto)?.nome||'Empresa')}</span>${bResp(r)}${r.prazo?`<b class="car">até ${esc(r.prazo.split('-').reverse().slice(0,2).join('/'))}</b>`:r.fase?`<b class="car fase">${esc(r.fase)}</b>`:''}<span role="status"></span></div>${r.feito?'':`<div class="faz">${r.legenda?`<button type="button" data-copia="${esc(r.id)}" aria-label="${esc(r.copia||'Copiar legenda')}: ${esc(r.titulo)}">${esc(r.copia||'Copiar legenda')}</button>`:''}${/^https:\/\//.test(r.link||'')?`<a href="${esc(r.link)}" target="_blank" rel="noopener" aria-label="Abrir: ${esc(r.titulo)}">Abrir</a>`:''}</div>`}</div></li>`;
+const diaSP=d=>new Intl.DateTimeFormat('en-CA',SP).format(d);let todasP=false,porA=false;try{porA=localStorage.getItem('pendencias-por')==='agente'}catch{} // lista de pendências aberta inteira
 function agenda(){const hoje=diaSP(Date.now()),am=diaSP(Date.now()+864e5),t=S.registros.filter(r=>r.tipo==='pendencia'&&(!r.feito||feitas.has(r.id))),l=t.filter(r=>r.prazo).sort((a,b)=>a.prazo.localeCompare(b.prazo)||a.id.localeCompare(b.id)),sem=t.filter(r=>!r.prazo&&!r.feito).length;
  const nome=d=>d<hoje?'Atrasado':d===hoje?'Hoje':d===am?'Amanhã':new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(Date.parse(d)).replace(/^./,c=>c.toUpperCase());
  $('ag-lista').innerHTML=([...l.reduce((m,r)=>m.set(nome(r.prazo),[...(m.get(nome(r.prazo))||[]),r]),new Map())].map(([n,rs])=>`<h3 class="dia${n==='Atrasado'?' tarde':''}">${n}</h3><ul>${rs.map(linhaP).join('')}</ul>`).join('')||'<p class="nota">Nada com data marcada.</p>')+(sem?`<p class="nota">${sem===1?'Mais 1 pendência sem data está':`Mais ${sem} pendências sem data estão`} em "Aprovação", no Mapa.</p>`:'')}
@@ -717,7 +727,7 @@ const diaBom=(c,d)=>{while((c.evita||[0,6]).includes(dUTC(d).getUTCDay())||FOLGA
 const daqui=(c,n)=>diaBom(c,somaD(diaSP(Date.now()),n))+'T'+(c.quando?.slice(11,16)||c.hora||'14:30');
 const passoT=c=>({primeira:{ligar:'Ligar para',mensagem:'Mandar mensagem para',direct:'Mandar direct para'}[c.acao],link:'Mandar o link para',retorno:{ligar:'Ligar de novo para',mensagem:'Mandar o lembrete para',direct:'Mandar o lembrete no direct para'}[c.acao],espera:'Ver se respondeu:',conversa:'Responder'}[c.passo]||'')+' '+c.nome;
 const itens=p=>[...contatos(p).filter(vivoC).map(c=>({c,q:c.quando||'',topo:c.passo==='link'||c.passo==='conversa',o:c.ordem})),
- ...S.registros.filter(r=>r.tipo==='pendencia'&&r.projeto===p&&(!r.feito||feitas.has(r.id))).map(r=>({r,q:r.prazo||'',o:r.id}))]
+ ...S.registros.filter(r=>r.tipo==='pendencia'&&r.projeto===p&&(!r.feito||feitas.has(r.id))).map(r=>({r,q:r.prazo||'',o:String(r.ordem??99).padStart(4,'0')+r.id}))]
  .sort((a,b)=>(b.topo||0)-(a.topo||0)||(a.q?0:1)-(b.q?0:1)||(a.q.length>10?a.q:a.q+'T99').localeCompare(b.q.length>10?b.q:b.q+'T99')||(a.o>b.o?1:-1));
 const venceu=i=>!i.r?.feito&&(i.topo||i.q&&i.q.slice(0,10)<=diaSP(Date.now()));
 const vencem=p=>S.projetos.filter(x=>!p||x.id===p).reduce((n,x)=>n+itens(x.id).filter(venceu).length,0);
@@ -731,7 +741,7 @@ const bLigar=(c,x='')=>c.telefone?`<a class="${x}" href="tel:+${soN(c.telefone)}
 // WhatsApp já abre com o texto; o direct não aceita texto pronto, então ele vai copiado
 const bMsg=(c,t,x='',n='')=>c.acao!=='direct'&&c.whatsapp?`<a class="${x}" href="${esc(zap(c,t))}" target="_blank" rel="noopener" data-vai="mensagem" data-id="${esc(c.id)}">${n||'Mensagem'}</a>`:c.instagram&&(c.acao==='direct'||!c.whatsapp)?`<a class="${x}" href="${esc(insta(c))}" target="_blank" rel="noopener" data-vai="mensagem" data-id="${esc(c.id)}" data-leva="${esc(t)}">${n?'Copiar e abrir o Instagram':'Direct'}</a>`:'';
 function linhaO(i,n){const [q,cl]=quandoT(i.q),num=`<span class="num">${n}</span>`;
- if(i.r){const r=i.r;return `<li class="${r.feito?'ok':''}">${num}<div><h3>${esc(r.titulo)}</h3><span class="hora ${cl}">${esc(q)}</span><p>${esc(r.porque)}</p><div class="faz">${r.legenda?`<button type="button" data-copia="${esc(r.id)}">Copiar legenda</button>`:''}${https(r.link)?`<a href="${esc(r.link)}" target="_blank" rel="noopener">Abrir</a>`:''}<button type="button" data-f="${esc(r.id)}" aria-label="${r.feito?'Desmarcar':'Marcar como feito'}: ${esc(r.titulo)}">${r.feito?'Desmarcar':'Feito'}</button><span role="status"></span></div></div></li>`}
+ if(i.r){const r=i.r;return `<li class="${r.feito?'ok':''}">${num}<div><h3>${esc(r.titulo)}</h3><span class="hora ${cl}">${esc(!r.prazo&&r.fase||q)}</span><p>${esc(semNome(r))}</p><div class="meta">${bResp(r)}</div><div class="faz">${r.legenda?`<button type="button" data-copia="${esc(r.id)}">${esc(r.copia||'Copiar legenda')}</button>`:''}${https(r.link)?`<a href="${esc(r.link)}" target="_blank" rel="noopener">Abrir</a>`:''}<button type="button" data-f="${esc(r.id)}" aria-label="${r.feito?'Desmarcar':'Marcar como feito'}: ${esc(r.titulo)}">${r.feito?'Desmarcar':'Feito'}</button><span role="status"></span></div></div></li>`}
  const c=i.c,t=TX(c,textoAgora(c)),lig=c.acao==='ligar'&&c.passo!=='link';
  return `<li>${num}<div><h3>${esc(passoT(c))}</h3><span class="hora ${cl}">${esc(i.topo?'Estão esperando você':q)}</span><div class="faz">${lig?bLigar(c,'cheio')+bMsg(c,t):bMsg(c,t,'cheio')+bLigar(c)}<button type="button" data-c="${esc(c.id)}" data-aba="${lig?'ligacao':'mensagem'}" aria-label="O que falar com ${esc(c.nome)}">O que falar</button></div></div></li>`}
 let todaO=false,semana=0,antesPj='';
@@ -836,18 +846,20 @@ function desenha(){
  mapa(l);
  if(caixa){const s=focoA!=null?`[data-a="${focoA}"]`:focoI!=null?`[data-ir="${focoI}"]`:`[data-p="${foco}"]`;$(caixa).querySelector(s)?.focus()}
  agora();
- const pe=S.registros.filter(r=>r.tipo==='pendencia'&&(!r.feito||feitas.has(r.id))&&(!proj||r.projeto===proj)).sort((a,b)=>(a.prazo||'9').localeCompare(b.prazo||'9')||a.id.localeCompare(b.id));
+ const pe=S.registros.filter(r=>r.tipo==='pendencia'&&(!r.feito||feitas.has(r.id))&&(!proj||r.projeto===proj)).sort(ordemP);
  // de início, só o que vence até amanhã, ou as 3 primeiras
  const am=diaSP(Date.now()+864e5),perto=CEL.matches?2:Math.max(3,pe.filter(r=>r.prazo&&r.prazo<=am).length),sobra=pe.length>perto;
- $('pend').innerHTML=(todasP?pe:pe.slice(0,perto)).map(linhaP).join('')||'<li style="display:block">Nada esperando você.</li>';
- $('p-mais').hidden=!sobra;$('p-mais').textContent=todasP?'Ver menos':`Ver todas as ${pe.length}`;$('p-mais').setAttribute('aria-expanded',todasP);
+ $('pend').innerHTML=(porA?porAgente(pe):(todasP?pe:pe.slice(0,perto)).map(linhaP).join(''))||'<li style="display:block">Nada esperando você.</li>';
+ document.querySelectorAll('#p-modo button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.modo==='agente')===porA));$('p-modo').hidden=!pe.some(r=>A(r.resp));$('p-mais').hidden=!sobra||porA;$('p-mais').textContent=todasP?'Ver menos':`Ver todas as ${pe.length}`;$('p-mais').setAttribute('aria-expanded',todasP);
  const v=$('quem').value;$('quem').innerHTML='<option value="">Todos</option>'+S.agentes.map(a=>`<option value="${esc(a.id)}">${esc(a.nome)}</option>`).join('');$('quem').value=v;log()}
 // estudo do conteúdo de certificações reais; o texto completo fica no banco (private.treinos)
 function treinoH(t){if(!t)return'';const c=(t.certs||[]).filter(x=>/^https:\/\//.test(x.link));
  return (t.domina?.length?`<h3 class="t">Sabe fazer bem</h3><ul class="esp">${t.domina.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:'')+(c.length?`<h3 class="t">Treinado no conteúdo de</h3><ul class="certs">${c.map(x=>`<li><a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.nome)}</a><span>${esc(x.de)}</span></li>`).join('')}</ul><p class="estudo">É estudo do conteúdo, não um certificado.${/^\d{4}-\d\d-\d\d$/.test(t.em)?` Conferido em ${t.em.split('-').reverse().join('/')}.`:''}</p>`:'')}
+// o que este funcionário está organizando para o Leo
+const orgH=id=>{const l=S.registros.filter(r=>r.tipo==='pendencia'&&!r.feito&&r.resp===id).sort(ordemP);return l.length?`<h3 class="t">Organiza para você (${l.length})</h3><ul class="esp">${l.map(r=>`<li>${esc(r.titulo)}${lk(r)}</li>`).join('')}</ul>`:''};
 function abre(id){const a=A(id);if(!a)return;const l=regs().filter(r=>r.agente===id);
  $('ret').style.setProperty('--c',DEP.find(d=>d[0]===a.andar)?.[2]);$('ret').innerHTML=boneco(id)+'<button class="fecha" data-x>Fechar</button>';
- $('dc').innerHTML=`<h2 id="dn">${esc(a.nome)}</h2><p>${esc(a.faz)}</p>${id==='diretor'?'':`<button class="forte" data-chama="${esc(id)}">Chamar para trabalhar</button>`}${furos(a)}<h3 class="t">${id==='diretor'?'Só você decide':'Cuida de'}</h3><ul class="esp">${(a.especialidades||[]).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>${treinoH(a.treino)}
+ $('dc').innerHTML=`<h2 id="dn">${esc(a.nome)}</h2><p>${esc(a.faz)}</p>${id==='diretor'?'':`<button class="forte" data-chama="${esc(id)}">Chamar para trabalhar</button>`}${furos(a)}<h3 class="t">${id==='diretor'?'Só você decide':'Cuida de'}</h3><ul class="esp">${(a.especialidades||[]).map(e=>`<li>${esc(e)}</li>`).join('')}</ul>${orgH(id)}${treinoH(a.treino)}
 <ul class="tudo">${l.map(r=>`<li><time class="car">${carimbo(r)}</time><div><h3>${esc(r.titulo)}</h3><p>${esc(r.porque)}${lk(r)}</p></div><span class="meta"><span>${esc(P(r.projeto)?.nome||'Empresa')}</span><span>${TIPO[r.tipo]||''}</span></span></li>`).join('')||'<li style="display:block">Ainda não bateu ponto.</li>'}</ul>`;
  if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 const suave=f=>document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&chegada===3?document.startViewTransition(f).finished.catch(()=>{}):f();
