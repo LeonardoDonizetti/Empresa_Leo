@@ -3,7 +3,7 @@
 <title>Empresa do Leo</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://kphnociuavvrykqwiagv.supabase.co; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://kphnociuavvrykqwiagv.supabase.co; img-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icones/claude.svg" type="image/svg+xml">
 <link rel="icon" href="icones/claude-192.png" sizes="192x192" type="image/png">
@@ -112,7 +112,7 @@ h1{font-size:clamp(34px,4.4vw,56px);font-weight:850;line-height:.96;letter-spaci
 .mapa:not(.tudo-a) .lado>:not(#agora){display:none}.lado>#registro{order:2}
 #prontos .meta a,#log p a{display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;margin:-10px 0 -10px -4px}#log .quem{min-height:44px}}
 /* estante */
-:is(.fechado,.tela-prj,.tela-plug,.tela-fer) #estante{display:none}
+:is(.fechado,.tela-posts,.tela-prj,.tela-plug,.tela-fer) #estante{display:none}
 #estante{margin-top:44px;background:linear-gradient(#0000,#3a3140 46px,#241f2b)}#estante ul{display:flex;justify-content:center;gap:clamp(10px,2vw,34px);padding:44px 12px 0;border-bottom:7px solid #4a3d44;overflow:hidden}#estante ul+ul{padding-top:30px}
 #estante li{flex:none;display:flex;align-items:end;gap:3px}#estante .gente{width:62px}#estante li i{display:flex;align-items:end;gap:2px;width:38px;height:27px;padding:4px 5px;border-radius:3px 3px 0 0;background:#12151f;border:1px solid #3c4663}#estante li i::before,#estante li i::after{content:"";flex:1;height:45%;background:#3c4663}#estante li i::after{height:85%}#estante .on i::before,#estante .on i::after{background:#5b86ff}
 @media(min-width:1180px){.mapa{grid-template-columns:220px minmax(0,1fr) 220px;gap:0 38px}.lado{display:grid;gap:34px}.meio{grid-area:1/2}.esq{grid-area:1/1}.dir{grid-area:1/3}
@@ -257,6 +257,20 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 .miolo-ag{padding:24px 26px 32px}.miolo-ag h2{padding-right:110px;font-size:clamp(28px,6vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.02em}#ag-lista .dia{margin:24px 0 12px;padding-bottom:5px;border-bottom:1.5px solid var(--tinta);font-size:18px;font-weight:800}#ag-lista .tarde{color:var(--carimbo)}#ag-lista ul{display:grid;gap:18px}#ag-lista .nota{margin-top:24px}
 /* projetos */
 #prj{padding-bottom:64px}
+/* aba Posts */
+#pos-dias{display:flex;gap:8px;margin-top:20px;padding:4px;margin-inline:-4px;overflow-x:auto;scrollbar-width:thin}
+#pos-dias button{flex:none;display:grid;justify-items:center;gap:2px;min-width:62px;min-height:62px;padding:8px 10px;border:1.5px solid var(--borda);border-radius:13px;background:#fff;font-size:14px;line-height:1.15;color:var(--apoio)}
+#pos-dias b{font:750 19px/1.1 var(--mono);color:var(--tinta)}#pos-dias button:hover{border-color:var(--verde)}
+#pos-dias .foi-se{background:#eaf6ee;border-color:#b9dfc6}#pos-dias .foi-se span::before{content:"✓ ";color:#167c3c}#pos-dias .tarde b{color:var(--carimbo)}
+#pos-dias [aria-pressed=true]{background:var(--moldura);border-color:var(--moldura);color:#fff}#pos-dias [aria-pressed=true] :is(b,span::before){color:#fff}
+#pos .cab2>.car{font-size:16px}#pos h2+p{margin-top:6px;color:var(--apoio)}
+#slides{display:flex;gap:10px;margin-top:18px;padding-bottom:10px;overflow-x:auto;scroll-snap-type:x proximity}
+#slides li{flex:none;width:min(232px,62vw);scroll-snap-align:start}#slides .q-s{display:grid;place-items:center;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--claro);color:var(--apoio);font-size:15px;text-align:center}
+#slides img{display:block;width:100%;height:100%;object-fit:cover}#slides small{display:block;margin-top:5px;font:500 13px/1.3 var(--mono);color:var(--apoio)}
+#pos .faz{margin-top:14px}#pos .faz .cheio{background:var(--tinta);color:#fff}#pos .faz .cheio:hover{background:var(--verde);border-color:var(--verde)}#pos .faz button:disabled{opacity:.55}
+#pos h3{margin-top:24px;font-size:17px;font-weight:750}#pos .leg{margin-top:8px;max-width:66ch;white-space:pre-wrap;overflow-wrap:anywhere}#pos [role=status]{min-height:1.5em;margin-top:8px;font-weight:600;color:var(--verde)}
+@media(max-width:639px){#pos-dias{margin-top:8px}#pos .faz :is(a,button){flex:1 1 auto;justify-content:center}#pos .faz .cheio{flex-basis:100%;min-height:50px}}
+/* aba Projetos */
 #prj-esc{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
 #prj-esc button{display:flex;align-items:center;gap:9px;min-height:48px;padding:7px 14px;font-weight:700;border:1.5px solid var(--borda);border-radius:11px}#prj-esc button::before{content:"";flex:none;width:16px;height:16px;border:2.5px solid var(--borda);border-radius:3px;background:var(--p)}
 #prj-esc [aria-pressed=true]{background:var(--papel);color:var(--tinta)}#prj-esc button:hover:not([aria-pressed=true]){background:light-dark(#fff,#273734)}
@@ -292,7 +306,7 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 .hist{margin-top:18px;font-size:15px}.hist summary,.muda summary{min-height:44px;display:flex;align-items:center;color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}.hist summary::-webkit-details-marker,.muda summary::-webkit-details-marker{display:none}.muda{margin-top:14px}
 @media(min-width:1000px){.folhas.duas{grid-template-columns:minmax(0,1fr) 392px}#lug .g{columns:1}}
 @media(max-width:639px){#prj-esc{margin-top:8px}:is(#ordem,#cont) .faz{gap:7px}:is(#ordem,#cont) .faz :is(a,button){padding-inline:10px}.foi .faz :is(a,button){padding-inline:8px;font-size:14px}.foi{padding-block:9px 11px}#prj-esc button{flex:1 1 auto}#prj-esc .sub{flex:1 1 100%;margin:0}.folha{padding:20px 16px 22px}.miolo-c{padding:18px 16px 0}.foi{margin-inline:-16px;padding-inline:16px}.abas-c button{flex:1 1 auto;padding-inline:8px;text-align:center}#lug li button{grid-template-columns:minmax(0,1fr)}#lug .prox{text-align:left}}
-html:not(.tela-prj) #prj,.tela-prj :is(#mesa,#livro),html:not(.tela-fer) #fer,.tela-fer :is(#mesa,#livro),html:not(.tela-plug) #plug,.tela-plug :is(#mesa,#livro),.fechado :is(#mesa,#livro,#abas,#plug,#fer,#prj,#barra),.aberto #porta{display:none!important}
+html:not(.tela-posts) #pos,.tela-posts :is(#mesa,#livro),html:not(.tela-prj) #prj,.tela-prj :is(#mesa,#livro),html:not(.tela-fer) #fer,.tela-fer :is(#mesa,#livro),html:not(.tela-plug) #plug,.tela-plug :is(#mesa,#livro),.fechado :is(#mesa,#livro,#abas,#plug,#fer,#prj,#pos,#barra),.aberto #porta{display:none!important}
 /* 23/12: menu numa linha, celular mais curto, livro por dia */
 h1{text-wrap:balance}
 #abas{scrollbar-width:none}#abas::-webkit-scrollbar{display:none}#abas button{white-space:nowrap}
@@ -304,7 +318,7 @@ h1{text-wrap:balance}
 #vivos dl{margin:2px 0 6px}#vivos dt{font-weight:750}#vivos dd{margin:0 0 10px;overflow-wrap:anywhere}
 .forte,.faz :is(a,button),#abas button,#l-mais,.fecha{transition:background-color .15s,transform .1s}.forte:active,.faz :is(a,button):active,#l-mais:active{transform:translateY(2px)}
 @media(min-width:640px){#barra{background:none;border:0;pointer-events:none}#barra .forte{pointer-events:auto;max-width:340px;box-shadow:0 6px 0 #0a111040}}
-#livro{padding-bottom:calc(110px + env(safe-area-inset-bottom))}.aberto:not(.tela-fer,.tela-plug,.tela-prj) body{padding-bottom:0}
+#livro{padding-bottom:calc(110px + env(safe-area-inset-bottom))}.aberto:not(.tela-posts,.tela-fer,.tela-plug,.tela-prj) body{padding-bottom:0}
 @media(max-width:639px){
 header.in{align-items:center}h1{font-size:clamp(30px,8.9vw,40px);white-space:nowrap}header.in>div{display:contents}#res{grid-column:1/-1;margin-top:0;min-height:0}
 #abas{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(16px,3vw));padding-inline:max(16px,3vw);padding-block:4px;margin-block:12px 8px;overscroll-behavior-x:contain}#abas button{flex:none}
@@ -342,7 +356,7 @@ header.in{align-items:center}h1{font-size:clamp(30px,8.9vw,40px);white-space:now
 <path id="hh" d="M81 88V46h6v42z" fill="#1c2b2e"/><path id="mm" d="M82.2 92V28h3.6v64z" fill="#1c2b2e"/><circle cx="84" cy="80" r="5" fill="#ad444b"/>
 <path d="M26 164h116v8H26z" fill="#1c2b2e"/><path d="M34 168h100v20H34z" fill="#f7fbfd"/><text id="dia" x="84" y="183" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="14" fill="#ad444b" style="font-stretch:70%;letter-spacing:.5px"></text></svg>
 </header>
-<nav class="in" aria-label="Mapa, projetos, ferramentas e plugins"><div id="abas"></div></nav>
+<nav class="in" aria-label="Mapa, posts, projetos, ferramentas e plugins"><div id="abas"></div></nav>
 <main><div class="in"><form id="porta" class="papel" hidden><h2>Bata o ponto para entrar</h2>
 <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="username" spellcheck="false" required>
 <label for="senha">Senha</label><input id="senha" name="senha" type="password" autocomplete="current-password" required>
@@ -376,6 +390,7 @@ header.in{align-items:center}h1{font-size:clamp(30px,8.9vw,40px);white-space:now
 <section class="cx" id="fila"><h2 class="rot">Fila de cada projeto</h2><ul></ul></section>
 <section class="cx" id="soma"><h2 class="rot">Trabalho feito</h2><ul class="dias"></ul></section></div></div></div>
 <div id="estante" aria-hidden="true"></div>
+<section class="in" id="pos" aria-label="Posts"><div id="pos-dias" role="group" aria-label="Escolher o dia"></div><div id="pos-corpo"></div></section>
 <section class="in" id="prj" aria-label="Projetos"><div id="prj-esc" role="group" aria-label="Escolher projeto"></div><div id="prj-corpo"></div></section>
 <section class="in" id="fer" aria-label="Ferramentas"><div class="lousa"><form id="f-busca" role="search"><input id="f-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="/agenda, /post, /debug…" aria-label="Procurar ferramenta"></form><div id="f-lista"></div></div></section>
 <section class="in" id="plug" aria-label="Plugins"><div class="lousa"><button class="forte" id="p-todos" data-chama="" data-plugin="*">Chamar todos para trabalhar</button><div id="plug-lista"></div></div><p></p></section>
@@ -408,13 +423,15 @@ const banco=(()=>{
     if(r.status<500&&r.status!==429)sai();
     throw new Error('sessao');
   }
-  async function api(q,o={},onde='/rest/v1/painel?'){
+  async function pede(q,o={},onde='/rest/v1/painel?'){
     if(Date.now()>s.expira)await(renovando||=renova().finally(()=>renovando=null));
     const r=await fetch(U+onde+q,{...o,headers:{apikey:K,Authorization:'Bearer '+s.access_token,'Content-Type':'application/json',...o.headers}});
     if(r.status===401)sai();
     if(!r.ok)throw new Error(r.status);
-    return r.json();
+    return r;
   }
+  const api=async(...a)=>(await pede(...a)).json();
+  const foto=async c=>(await pede(c,{},'/storage/v1/object/authenticated/posts/')).blob(); // depósito fechado: só abre com a sessão do dono
   const ouvintes={},falhas={},dados={};let antes='';
   async function le(){
     try{
@@ -479,7 +496,7 @@ const banco=(()=>{
     });
   });
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-  return{db,entrar,trabalhos,dadosProntos,abertura:()=>fimAbertura};
+  return{db,entrar,trabalhos,foto,dadosProntos,abertura:()=>fimAbertura};
 })();
 </script>
 <script>{
@@ -554,7 +571,7 @@ const boneco=ARTE.gente;
 
 const TIPO={decisao:'Decisão',entrega:'Entrega',inspecao:'Inspeção',pendencia:'Resolvido'};
 const S={agentes:null,projetos:null,registros:null,plugins:null,ferramentas:null,contatos:null},feitas=new Set();let proj='',tela='',db=null; // tela: '' é o quadro
-const TELAS={projetos:'Projetos',ferramentas:'Ferramentas',plugins:'Plugins'},vai=h=>{const [a,b]=h.split('/');tela=a in TELAS?a:'';proj=tela?'':h;if(tela==='projetos'&&b)PJ=b};
+const TELAS={posts:'Posts',projetos:'Projetos',ferramentas:'Ferramentas',plugins:'Plugins'},vai=h=>{const [a,b]=h.split('/');tela=a in TELAS?a:'';proj=tela?'':h;if(tela==='projetos'&&b)PJ=b};
 let PJ='';try{PJ=localStorage.getItem('projeto-aberto')||''}catch{} // projeto aberto na aba Projetos
 const SP={timeZone:'America/Sao_Paulo'},fd=new Intl.DateTimeFormat('pt-BR',{...SP,day:'2-digit',month:'2-digit'}),fh=new Intl.DateTimeFormat('pt-BR',{...SP,hour:'2-digit',minute:'2-digit'});
 const ms=r=>Date.parse(r.quando)||0,carimbo=r=>ms(r)?fd.format(ms(r))+'\u2002'+fh.format(ms(r)):'';
@@ -716,6 +733,38 @@ const diaSP=d=>new Intl.DateTimeFormat('en-CA',SP).format(d);let todasP=false,po
 function agenda(){const hoje=diaSP(Date.now()),am=diaSP(Date.now()+864e5),t=S.registros.filter(r=>r.tipo==='pendencia'&&(!r.feito||feitas.has(r.id))),l=t.filter(r=>r.prazo).sort((a,b)=>a.prazo.localeCompare(b.prazo)||a.id.localeCompare(b.id)),sem=t.filter(r=>!r.prazo&&!r.feito).length;
  const nome=d=>d<hoje?'Atrasado':d===hoje?'Hoje':d===am?'Amanhã':new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',weekday:'long',day:'numeric',month:'long'}).format(Date.parse(d)).replace(/^./,c=>c.toUpperCase());
  $('ag-lista').innerHTML=([...l.reduce((m,r)=>m.set(nome(r.prazo),[...(m.get(nome(r.prazo))||[]),r]),new Map())].map(([n,rs])=>`<h3 class="dia${n==='Atrasado'?' tarde':''}">${n}</h3><ul>${rs.map(linhaP).join('')}</ul>`).join('')||'<p class="nota">Nada com data marcada.</p>')+(sem?`<p class="nota">${sem===1?'Mais 1 pendência sem data está':`Mais ${sem} pendências sem data estão`} em "Aprovação", no Mapa.</p>`:'')}
+// ---- aba Posts: o que ele posta à mão, com as imagens, a legenda e a música do dia
+// post é a pendência com legenda e data; as imagens ficam no depósito em <id>/1.jpg, 2.jpg… e `fotos` diz quantas são
+let PO='',antesPo='',avisoPo='';const FOTOS=new Map();
+const postsL=()=>S.registros.filter(r=>r.tipo==='pendencia'&&r.legenda&&r.prazo&&!r.copia).sort(ordemP);
+const paraPostar=()=>postsL().filter(r=>!r.feito&&r.prazo<=diaSP(Date.now())).length;
+const musica=r=>/Música: ([^.]+)/i.exec(r.porque||'')?.[1].trim()||'',arquivo=(r,i)=>`${r.prazo}-${String(i+1).padStart(2,'0')}.jpg`;
+function pegaFotos(r){let f=FOTOS.get(r.id);if(f||!(r.fotos>0))return f;
+ f={l:Array(Math.min(r.fotos,20)).fill(null),erro:false};FOTOS.set(r.id,f);
+ Promise.all(f.l.map((_,i)=>banco.foto(`${encodeURIComponent(r.id)}/${i+1}.jpg`).then(b=>{f.l[i]={url:URL.createObjectURL(b),file:new File([b],arquivo(r,i),{type:'image/jpeg'})};if(PO===r.id)posts()})))
+  .catch(()=>{f.erro=true;if(PO===r.id)posts()});return f}
+const manda=f=>!!navigator.canShare?.({files:f.l.map(x=>x.file)});
+function posts(){const l=postsL(),hoje=diaSP(Date.now());if(tela!=='posts')return;
+ const falta=l.filter(r=>!r.feito);if(!l.some(r=>r.id===PO))PO=(falta[0]||l.at(-1))?.id||'';
+ $('res').textContent=!l.length?'Nenhum post pronto por enquanto.':falta.length?`${falta.length===1?'1 post pronto':falta.length+' posts prontos'} para você postar. ${l.length-falta.length} de ${l.length} já saíram.`:'Tudo postado. Os próximos aparecem aqui quando ficarem prontos.';
+ const r=l.find(x=>x.id===PO),f=r&&pegaFotos(r),dias=l.map(x=>{const [s,d]=diaT(x.prazo).split(' ');return `<button type="button" data-post="${esc(x.id)}" aria-pressed="${x.id===PO}" class="${x.feito?'foi-se':x.prazo<hoje?'tarde':''}" aria-label="${esc(x.titulo)}, ${d}${x.feito?', já postado':x.prazo<hoje?', atrasado':''}"><span>${x.prazo===hoje?'Hoje':esc(s.replace(/^./,c=>c.toUpperCase()))}</span><b>${d.slice(0,2)}</b></button>`}).join('');
+ const pronto=f&&f.l.every(Boolean),n=f?.l.length||0,[q,cl]=r?quandoT(r.prazo):[];
+ const h=!r?'':`<div class="folhas"><section class="folha papel"><div class="cab2"><h2>${esc(r.titulo.replace(/^Postar (o|a) (.)/,(_,a,c)=>c.toUpperCase()))}</h2><span class="car ${cl}">${esc(r.feito?'Postado':q)}</span></div>
+${musica(r)?`<p>Música: <b>${esc(musica(r))}</b></p>`:''}${f?`<ul id="slides" tabindex="0" aria-label="Imagens, na ordem de postar">${f.l.map((x,i)=>`<li><div class="q-s">${x?`<img src="${x.url}" alt="Imagem ${i+1} de ${n}">`:f.erro?'Não abriu':'Abrindo…'}</div><small>${i+1} de ${n}</small></li>`).join('')}</ul>`:'<p>As imagens deste post não estão aqui. Toque em Abrir para ir até elas.</p>'}
+<div class="faz">${f?.erro?'<button type="button" class="cheio" data-denovo>Tentar abrir de novo</button>':f?(pronto&&manda(f)?'<button type="button" class="cheio" data-manda>Mandar para o Instagram</button><button type="button" data-baixa>':`<button type="button" class="cheio" data-baixa${pronto?'':' disabled'}>`)+`${n===1?'Baixar a imagem':`Baixar as ${n} imagens`}</button>`:''}<button type="button" data-legenda>Copiar legenda</button>${https(r.link)?`<a href="${esc(r.link)}" target="_blank" rel="noopener">Abrir</a>`:''}<button type="button" data-foi>${r.feito?'Ainda não postei':'Já postei'}</button></div><p role="status">${esc(avisoPo)}</p>
+<h3>Legenda</h3><p class="leg">${esc(r.legenda)}</p></section></div>`;
+ if(dias!==$('pos-dias')._h){$('pos-dias').innerHTML=$('pos-dias')._h=dias;const b=$('pos-dias').querySelector('[aria-pressed=true]');if(b)$('pos-dias').scrollLeft=b.offsetLeft-$('pos-dias').offsetLeft-60}
+ if(h!==antesPo){const x=$('slides')?.scrollLeft||0,m=$('pos-corpo').dataset.id===PO;$('pos-corpo').innerHTML=antesPo=h;$('pos-corpo').dataset.id=PO;if(m&&$('slides'))$('slides').scrollLeft=x}}
+$('pos').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,r=S.registros.find(x=>x.id===(d.post||PO)),f=FOTOS.get(PO);
+ const diz=t=>{avisoPo=t;posts()},copia=()=>navigator.clipboard.writeText(r.legenda).then(()=>true,()=>false);
+ if(d.post){PO=d.post;avisoPo='';posts();$('pos-dias').querySelector('[aria-pressed=true]')?.focus()}
+ else if('denovo' in d){FOTOS.delete(PO);posts()}
+ else if('legenda' in d)diz(await copia()?'Legenda copiada.':'Não copiou. Toque de novo.');
+ else if('manda' in d){const c=await copia();
+  try{await navigator.share({files:f.l.map(x=>x.file)});diz(c?'A legenda está copiada: cole no Instagram.':'Agora copie a legenda e cole no Instagram.')}catch(x){if(x.name!=='AbortError')diz('Não abriu o compartilhar. Use Baixar.')}}
+ else if('baixa' in d){for(const x of f.l){const a=document.createElement('a');a.href=x.url;a.download=x.file.name;a.click();await new Promise(ok=>setTimeout(ok,250))}diz('As imagens foram para os Downloads, numeradas na ordem.')}
+ else if('foi' in d){const v=!r.feito;b.disabled=true;feitas.add(r.id);
+  try{await db.doc('registros/'+r.id).update(v?{feito:true,quando:new Date().toISOString()}:{feito:false});diz(v?'Anotado no livro.':'Voltou para a fila.')}catch{b.disabled=false;diz('Não salvou. Toque de novo.')}}});
 // ---- aba Projetos: ordem do que fazer, agenda da semana e lugares para chamar
 const ETAPA={publicado:'Falta chamar',novo:'Falta chamar',contatado:'Esperando resposta',respondeu:'Conversando',proposta:'Conversando',fechado:'Fechados','sem interesse':'Sem interesse'};
 const contatos=p=>(S.contatos||[]).filter(c=>c.projeto===p),vivoC=c=>c.passo!=='encerrado',https=u=>/^https:\/\//.test(u||'');
@@ -838,10 +887,10 @@ function desenha(){
  S.agentes.sort((a,b)=>a.ordem-b.ordem);S.projetos.sort((a,b)=>a.ordem-b.ordem);if(proj&&!P(proj))proj='';
  if(!S.agentes.length){$('res').textContent='O quadro ainda não tem cartões. Peça ao Claude para cadastrar os funcionários.';return}
  const l=regs(),u=l.find(r=>A(r.agente)),n=S.agentes.length-1;
- if(tela==='projetos')projetos();else if(tela==='plugins')plugins();else if(tela)ferramentas();else $('res').textContent=proj?`Equipe do projeto ${P(proj).nome}. Toque em Todos para ver a empresa inteira.`:`${n} funcionários para ${S.projetos.length} projetos.`+(u?` Último ponto: ${A(u.agente).nome}, ${fd.format(ms(u))} às ${fh.format(ms(u))}. A bolinha verde marca quem está trabalhando.`:'');
+ if(tela==='posts')posts();else if(tela==='projetos')projetos();else if(tela==='plugins')plugins();else if(tela)ferramentas();else $('res').textContent=proj?`Equipe do projeto ${P(proj).nome}. Toque em Todos para ver a empresa inteira.`:`${n} funcionários para ${S.projetos.length} projetos.`+(u?` Último ponto: ${A(u.agente).nome}, ${fd.format(ms(u))} às ${fh.format(ms(u))}. A bolinha verde marca quem está trabalhando.`:'');
  const foco=document.activeElement?.dataset?.p,caixa=document.activeElement?.closest('#time,#quadro,#chefe,#atalhos,#fichas,#tarefas')?.id,focoA=document.activeElement?.dataset?.a,focoI=document.activeElement?.dataset?.ir;
- document.documentElement.classList.toggle('tela-prj',tela==='projetos');document.documentElement.classList.toggle('tela-plug',tela==='plugins');document.documentElement.classList.toggle('tela-fer',tela==='ferramentas');if($('agd').open)agenda();
- $('abas').innerHTML=[{id:'',nome:'Mapa'},...Object.entries(TELAS).map(([id,nome])=>({id,nome}))].map(p=>`<button data-p="${esc(p.id)}" aria-pressed="${p.id===tela}">${esc(p.nome)}${p.id==='projetos'?selo(vencem()):''}${(n=>n?`<span class="n" title="trabalhando agora">${n}</span>`:'')(ativos().filter(t=>!p.id||t.projeto===p.id).length)}</button>`).join('');
+ document.documentElement.classList.toggle('tela-prj',tela==='projetos');document.documentElement.classList.toggle('tela-posts',tela==='posts');document.documentElement.classList.toggle('tela-plug',tela==='plugins');document.documentElement.classList.toggle('tela-fer',tela==='ferramentas');if($('agd').open)agenda();
+ $('abas').innerHTML=[{id:'',nome:'Mapa'},...Object.entries(TELAS).map(([id,nome])=>({id,nome}))].map(p=>`<button data-p="${esc(p.id)}" aria-pressed="${p.id===tela}">${esc(p.nome)}${p.id==='projetos'?selo(vencem()):p.id==='posts'?selo(paraPostar()):''}${(n=>n?`<span class="n" title="trabalhando agora">${n}</span>`:'')(ativos().filter(t=>!p.id||t.projeto===p.id).length)}</button>`).join('');
  if(foco!=null&&!caixa)[...$('abas').children].find(b=>b.dataset.p===foco)?.focus();
  mapa(l);
  if(caixa){const s=focoA!=null?`[data-a="${focoA}"]`:focoI!=null?`[data-ir="${focoI}"]`:`[data-p="${foco}"]`;$(caixa).querySelector(s)?.focus()}
