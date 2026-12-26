@@ -276,6 +276,18 @@ dialog::backdrop{background:#0f1a1cd0}dialog[open]{animation:puxa .3s cubic-bezi
 #prj-esc [aria-pressed=true]{background:var(--papel);color:var(--tinta)}#prj-esc button:hover:not([aria-pressed=true]){background:light-dark(#fff,#273734)}
 .vence{display:inline-block;min-width:24px;padding:0 6px;border-radius:12px;background:#b3262f;color:#fff;font-size:14px;font-weight:700;line-height:24px;text-align:center}#abas .vence{margin-left:7px}
 .sub{min-height:44px;color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}#prj-esc .sub{margin-left:auto;padding:0;border:0;color:inherit}#prj-esc .sub::before{display:none}#prj-esc .sub:hover{background:none!important}
+/* para quem ligar agora */
+.vez{margin-top:18px;padding:22px 22px 20px;border-radius:16px;background:var(--moldura);color:#fff}.vez :focus-visible{outline-color:#fff}
+.vez .selo-v{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:15px;background:#ffffff1f;font-size:15px;font-weight:700;line-height:1.3}.vez .selo-v::before{content:"";width:9px;height:9px;border-radius:50%;background:#9fb4ff}
+.vez.ja .selo-v{background:#1c7f41}.vez.ja .selo-v::before{background:#fff;animation:pulsa 1.6s ease-in-out infinite}.vez.passou .selo-v{background:#b3262f}.vez.passou .selo-v::before{background:#fff}@keyframes pulsa{50%{opacity:.25}}
+.vez h2{margin-top:12px;font-size:clamp(25px,5.4vw,36px);font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}.vez h2+p{margin-top:7px;font-size:17px;line-height:1.4;color:#dbe2f6}
+.vez .faz{margin-top:16px}.vez .faz :is(a,button){min-height:52px;padding-inline:20px;border-color:#ffffff66;background:none;color:#fff}.vez .faz :is(a,button):hover{background:#ffffff24}.vez .faz .cheio{background:#fff;border-color:#fff;color:var(--tinta)}.vez .faz .cheio:hover{background:#dfe5f3}
+.vez .segue{margin-top:16px;padding-top:12px;border-top:1px solid #ffffff2e;font-size:15px;line-height:1.4;color:#dbe2f6}.vez [role=status]{font-weight:600}.vez [role=status]:empty{display:none}
+#avisa{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;margin-top:10px;font-size:15px;color:var(--apoio)}#avisa:empty{display:none}#avisa button{min-height:44px;color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#avisa .liga{min-height:48px;padding:6px 18px;border:1.5px solid var(--tinta);border-radius:11px;background:#fff;color:var(--tinta);font-size:16px;text-decoration:none}#avisa .liga:hover{background:var(--claro)}#avisa button:disabled{opacity:.55}
+@media(max-width:639px){.vez{padding:18px 16px 16px}.vez .faz :is(a,button){flex:1 1 auto;justify-content:center;text-align:center;padding-inline:12px}.vez .faz .cheio{flex-basis:100%}#avisa .liga{flex:1 1 100%;text-align:center}}
+@media(prefers-reduced-motion:reduce){.vez.ja .selo-v::before{animation:none}}
+#lug .bom{color:#167c3c;font-weight:700}
 .folhas{display:grid;gap:22px;margin-top:18px;align-items:start}
 .folha{padding:24px 22px 26px;border:1.5px solid var(--borda);border-radius:16px}.folha h2{font-size:28px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
 .folha .cab2{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
@@ -360,7 +372,7 @@ header.in{align-items:center}h1{font-size:clamp(30px,8.9vw,40px);white-space:now
 <main><div class="in"><form id="porta" class="papel" hidden><h2>Bata o ponto para entrar</h2>
 <label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="username" spellcheck="false" required>
 <label for="senha">Senha</label><input id="senha" name="senha" type="password" autocomplete="current-password" required>
-<p role="alert"></p><button>Entrar</button></form></div><div class="in" id="mesa"><div id="atalhos" role="group" aria-label="Ir direto para"></div>
+<p role="alert"></p><button>Entrar</button></form></div><div class="in" id="mesa"><div id="atalhos" role="group" aria-label="Ir direto para"></div><div id="vez-m"></div>
 <div class="mapa"><div class="meio">
 <section class="cx" id="onde"><h2 class="rot">Onde a empresa está</h2><ul></ul></section>
 <div class="fio rede solta azul" style="--n:8" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -391,7 +403,7 @@ header.in{align-items:center}h1{font-size:clamp(30px,8.9vw,40px);white-space:now
 <section class="cx" id="soma"><h2 class="rot">Trabalho feito</h2><ul class="dias"></ul></section></div></div></div>
 <div id="estante" aria-hidden="true"></div>
 <section class="in" id="pos" aria-label="Posts"><div id="pos-dias" role="group" aria-label="Escolher o dia"></div><div id="pos-corpo"></div></section>
-<section class="in" id="prj" aria-label="Projetos"><div id="prj-esc" role="group" aria-label="Escolher projeto"></div><div id="prj-corpo"></div></section>
+<section class="in" id="prj" aria-label="Projetos"><div id="prj-esc" role="group" aria-label="Escolher projeto"></div><div id="vez"></div><div id="avisa"></div><div id="prj-corpo"></div></section>
 <section class="in" id="fer" aria-label="Ferramentas"><div class="lousa"><form id="f-busca" role="search"><input id="f-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="/agenda, /post, /debug…" aria-label="Procurar ferramenta"></form><div id="f-lista"></div></div></section>
 <section class="in" id="plug" aria-label="Plugins"><div class="lousa"><button class="forte" id="p-todos" data-chama="" data-plugin="*">Chamar todos para trabalhar</button><div id="plug-lista"></div></div><p></p></section>
 <section class="papel" id="livro"><div class="in"><div class="cab"><div><h2 tabindex="-1">Livro de ocorrências</h2><p>O Claude anota aqui quando termina um trabalho ou toma uma decisão. As linhas de 20 e 21/12 foram anotadas depois, a partir das conversas.</p></div>
@@ -455,6 +467,14 @@ const banco=(()=>{
       await le();
     }})
   };
+  // avisos no celular: o aparelho fica guardado no banco e a função `avisar` manda na hora marcada
+  const AP='/rest/v1/aparelhos?',AV='/functions/v1/avisar';
+  const avisos={
+    chave:async()=>(await api('',{method:'POST',body:'{"pede":"chave"}'},AV)).chave,
+    guarda:a=>pede('on_conflict=endpoint',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(a)},AP),
+    tira:e=>pede('endpoint=eq.'+encodeURIComponent(e),{method:'DELETE'},AP),
+    testa:e=>api('',{method:'POST',body:JSON.stringify({pede:'teste',endpoint:e})},AV)
+  };
   const cor=c=>document.querySelector('meta[name=theme-color]').content=c;
   // Instalar: o botão só existe quando o navegador diz que dá para instalar
   let convite=null;const bi=document.createElement('button');bi.type='button';bi.className='instala';bi.textContent='Instalar o aplicativo';
@@ -496,7 +516,7 @@ const banco=(()=>{
     });
   });
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-  return{db,entrar,trabalhos,foto,dadosProntos,abertura:()=>fimAbertura};
+  return{db,entrar,trabalhos,foto,avisos,dadosProntos,abertura:()=>fimAbertura};
 })();
 </script>
 <script>{
@@ -571,7 +591,8 @@ const boneco=ARTE.gente;
 
 const TIPO={decisao:'Decisão',entrega:'Entrega',inspecao:'Inspeção',pendencia:'Resolvido'};
 const S={agentes:null,projetos:null,registros:null,plugins:null,ferramentas:null,contatos:null},feitas=new Set();let proj='',tela='',db=null; // tela: '' é o quadro
-const TELAS={posts:'Posts',projetos:'Projetos',ferramentas:'Ferramentas',plugins:'Plugins'},vai=h=>{const [a,b]=h.split('/');tela=a in TELAS?a:'';proj=tela?'':h;if(tela==='projetos'&&b)PJ=b};
+const TELAS={posts:'Posts',projetos:'Projetos',ferramentas:'Ferramentas',plugins:'Plugins'},vai=h=>{const [a,b,c]=h.split('/');abrirC=a==='projetos'&&c||'';tela=a in TELAS?a:'';proj=tela?'':h;if(tela==='projetos'&&b)PJ=b};
+let abrirC=''; // lugar pedido pelo aviso do celular: #projetos/<projeto>/<lugar>
 let PJ='';try{PJ=localStorage.getItem('projeto-aberto')||''}catch{} // projeto aberto na aba Projetos
 const SP={timeZone:'America/Sao_Paulo'},fd=new Intl.DateTimeFormat('pt-BR',{...SP,day:'2-digit',month:'2-digit'}),fh=new Intl.DateTimeFormat('pt-BR',{...SP,hour:'2-digit',minute:'2-digit'});
 const ms=r=>Date.parse(r.quando)||0,carimbo=r=>ms(r)?fd.format(ms(r))+'\u2002'+fh.format(ms(r)):'';
@@ -793,6 +814,53 @@ function linhaO(i,n){const [q,cl]=quandoT(i.q),num=`<span class="num">${n}</span
  if(i.r){const r=i.r;return `<li class="${r.feito?'ok':''}">${num}<div><h3>${esc(r.titulo)}</h3><span class="hora ${cl}">${esc(!r.prazo&&r.fase||q)}</span><p>${esc(semNome(r))}</p><div class="meta">${bResp(r)}</div><div class="faz">${r.legenda?`<button type="button" data-copia="${esc(r.id)}">${esc(r.copia||'Copiar legenda')}</button>`:''}${https(r.link)?`<a href="${esc(r.link)}" target="_blank" rel="noopener">Abrir</a>`:''}<button type="button" data-f="${esc(r.id)}" aria-label="${r.feito?'Desmarcar':'Marcar como feito'}: ${esc(r.titulo)}">${r.feito?'Desmarcar':'Feito'}</button><span role="status"></span></div></div></li>`}
  const c=i.c,t=TX(c,textoAgora(c)),lig=c.acao==='ligar'&&c.passo!=='link';
  return `<li>${num}<div><h3>${esc(passoT(c))}</h3><span class="hora ${cl}">${esc(i.topo?'Estão esperando você':q)}</span><div class="faz">${lig?bLigar(c,'cheio')+bMsg(c,t):bMsg(c,t,'cheio')+bLigar(c)}<button type="button" data-c="${esc(c.id)}" data-aba="${lig?'ligacao':'mensagem'}" aria-label="O que falar com ${esc(c.nome)}">O que falar</button></div></div></li>`}
+// ---- para quem ligar agora. A janela vem do lugar (`janela`: ["14:30","16:30"]); sem ela, vale a regra geral do Leo
+const janela=c=>Array.isArray(c.janela)&&c.janela.length===2?c.janela:(c.quando?.slice(11,16)||c.hora||'14:30')<'12:00'?['09:30','11:30']:['14:00','16:30'];
+const hT=h=>horaT('0000-00-00T'+h),mais=(h,n)=>{const [a,b]=h.split(':').map(Number),m=Math.min(a*60+b+n,1439);return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const janelaT=c=>{const [a,b]=janela(c);return `das ${hT(a)} às ${hT(b)}`};
+const diasT=c=>{const l=[1,2,3,4,5,6,0].filter(d=>!(c.evita||[0,6]).includes(d)),n=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];return l.length>2&&l.every((d,i)=>!i||d===l[i-1]+1)?`de ${n[l[0]]} a ${n[l.at(-1)]}`:new Intl.ListFormat('pt-BR').format(l.map(d=>n[d]))};
+// ja = pode chamar agora; hoje = mais tarde hoje; passou = perdeu a hora; depois = outro dia
+function vezDe(c){const n=agoraSP(),d=n.slice(0,10),h=n.slice(11,16);
+ if(c.passo==='link'||c.passo==='conversa')return{e:'ja',topo:1,q:''};
+ if(!c.quando)return null;const cd=c.quando.slice(0,10),ch=c.quando.slice(11,16)||janela(c)[0];
+ if(cd>d)return{e:'depois',q:c.quando};
+ let [a,b]=janela(c);if(cd===d){if(ch<a||ch>=b)b=mais(ch,60);a=ch}
+ if(diaBom(c,d)!==d||h>=b)return{e:'passou',q:c.quando};
+ return h<a?{e:'hoje',q:d+'T'+a}:{e:'ja',q:c.quando,ate:b}}
+const bomJa=c=>{const n=agoraSP(),h=n.slice(11,16),[a,b]=janela(c);return diaBom(c,n.slice(0,10))===n.slice(0,10)&&h>=a&&h<b};
+const ORD={ja:0,hoje:1,passou:2,depois:3};
+const naVez=p=>(S.contatos||[]).filter(c=>vivoC(c)&&(!p||c.projeto===p)).map(c=>({c,v:vezDe(c)})).filter(x=>x.v).sort((x,y)=>ORD[x.v.e]-ORD[y.v.e]||(y.v.topo||0)-(x.v.topo||0)||x.v.q.localeCompare(y.v.q)||x.c.ordem-y.c.ordem);
+const falta=q=>{const m=Math.max(1,Math.round((Date.parse(q+':00-03:00')-Date.now())/6e4)),d=m/1440|0,h=(m%1440)/60|0,n=(v,s)=>v+' '+s+(v>1?'s':'');return d?n(d,'dia')+(h?' e '+n(h,'hora'):''):h?n(h,'hora')+(m%60?` e ${m%60} min`:''):n(m,'minuto')};
+let stV='',voltaV=null;
+function cartaoV(p,soHoje){const l=naVez(p),x=l[0];if(!x||soHoje&&x.v.e==='depois')return'';
+ const {c,v}=x,lig=c.acao==='ligar'&&c.passo!=='link',t=TX(c,textoAgora(c)),fala=`<button type="button" class="CL" data-c="${esc(c.id)}" data-aba="${c.passo==='conversa'?'respostas':lig?'ligacao':'mensagem'}">O que falar</button>`,age=k=>lig?bLigar(c,k)||bMsg(c,t,k):bMsg(c,t,k)||bLigar(c,k);
+ const [y,m,dd]=(v.q||'').slice(0,10).split('-'),dia=v.q?new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',weekday:'long'}).format(dUTC(v.q.slice(0,10))):'',am=v.q.slice(0,10)===somaD(diaSP(Date.now()),1);
+ const selo={ja:v.topo?'Estão esperando você':lig?'Ligue agora':'Chame agora',hoje:'Hoje às '+horaT(v.q||'0000-00-00T00:00'),passou:'Passou da hora',depois:'Próximo contato'}[v.e];
+ const txt={ja:v.topo?'Pediram retorno. Quanto antes, melhor.':`Boa hora até as ${hT(v.ate||'00:00')}.`,hoje:`Falta ${falta(v.q)}. Boa hora ${janelaT(c)}.`,passou:`Agora não é boa hora. O próximo dia bom é ${v.e==='passou'?quandoT(daqui(c,1))[0].replace(/^./,k=>k.toLowerCase()):''}.`,depois:`${am?'Amanhã':dia.replace(/^./,k=>k.toUpperCase())}, ${dd}/${m}, às ${horaT(v.q||'0000-00-00T00:00')}. Falta ${falta(v.q)}.`}[v.e].replace(/Falta (?=\d+ \w+s\b)/,'Faltam ');
+ const dv=v.q.slice(0,10),seg=l.slice(1).filter(k=>v.e==='depois'?k.v.q.slice(0,10)===dv:k.v.e!=='depois').slice(0,3);
+ return `<section class="vez ${v.e}" aria-label="Para quem ligar"><span class="selo-v">${selo}</span><h2>${esc(passoT(c))}</h2><p>${esc(txt)}</p><div class="faz">${v.e==='passou'?`<button type="button" class="cheio" data-adia="${esc(c.id)}">Remarcar</button>`+fala.replace('CL',''):v.e==='ja'?age('cheio')+fala.replace('CL',''):fala.replace('CL','cheio').replace('O que falar','Ver o que falar')+age('')}</div><p role="status">${stV?esc(stV)+(voltaV?' <button type="button" class="sub" style="color:inherit" data-voltav>Desfazer</button>':''):''}</p>${seg.length?`<p class="segue">Depois: ${seg.map(k=>esc((k.v.q&&k.v.e!=='passou'?horaT(k.v.q)+' ':'')+k.c.nome)).join(', ')}.</p>`:''}</section>`}
+const antesV={};
+function vez(){if(!S.contatos||!S.projetos)return;for(const [i,p,s] of[['vez',PJ,false],['vez-m',proj,true]]){const h=(i==='vez')===(tela==='projetos')&&(i==='vez'||!tela)?cartaoV(p,s):'';if(h!==antesV[i]&&!(h&&$(i).contains(document.activeElement)&&antesV[i]?.replace(/<p>.*?<\/p>/,'')===h.replace(/<p>.*?<\/p>/,'')))$(i).innerHTML=antesV[i]=h}}
+setInterval(()=>document.hidden||chegada!==3||vez(),20000);document.addEventListener('visibilitychange',()=>document.hidden||chegada!==3||vez());
+async function adia(id){const c=S.contatos.find(x=>x.id===id),q=daqui(c,1);try{await gravaC(id,{quando:q});voltaV=[id,{quando:c.quando}];stV=`${c.nome}: ${quandoT(q)[0].replace(/^./,k=>k.toLowerCase())}.`}catch{voltaV=null;stV='Não salvou. Tente de novo.'}vez()}
+// ---- aviso no celular na hora de cada contato
+const AVS={pode:'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window,sub:null,st:'',ocupado:false};
+function avisa(){if(!S.contatos)return;const tem=tela==='projetos'&&contatos(PJ).some(vivoC),b=(k,n,x='')=>`<button type="button" class="${x}" data-av="${k}"${AVS.ocupado?' disabled':''}>${n}</button>`;
+ $('avisa').innerHTML=!tem?'':!AVS.pode?'<span>Este navegador não recebe avisos. No celular, abra o painel pelo Chrome.</span>':Notification.permission==='denied'?'<span>Os avisos estão bloqueados. Libere as notificações deste site nas configurações do Chrome.</span>':(AVS.sub?`<span>Você recebe um aviso neste aparelho na hora de cada contato.</span>${b('testa','Testar')}${b('tira','Desligar')}`:b('liga','Me avisar na hora de cada contato','liga'))+`<span role="status">${esc(AVS.st)}</span>`}
+const guardaAp=s=>{const j=s.toJSON();return banco.avisos.guarda({endpoint:s.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth})};
+// a cada abertura confere se o aparelho continua cadastrado: o navegador pode trocar o endereço sozinho
+async function confereAv(){if(!AVS.pode)return;try{const r=await navigator.serviceWorker.ready,s=await r.pushManager.getSubscription();if(s&&Notification.permission==='granted'){await guardaAp(s);AVS.sub=s}}catch{}avisa()}
+async function mudaAv(k){AVS.ocupado=true;AVS.st=k==='testa'?'Mandando…':'Um momento…';avisa();try{
+  const r=await navigator.serviceWorker.ready;
+  if(k==='liga'){if(await Notification.requestPermission()!=='granted')AVS.st='Sem a permissão, o celular não consegue avisar.';else{
+    const c=await banco.avisos.chave(),b=Uint8Array.from(atob(c.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0));
+    (await r.pushManager.getSubscription())?.unsubscribe();const s=await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b});
+    try{await guardaAp(s)}catch(e){await s.unsubscribe();throw e}AVS.sub=s;AVS.st='Avisos ligados.'}}
+  else if(k==='tira'){await banco.avisos.tira(AVS.sub.endpoint);await AVS.sub.unsubscribe();AVS.sub=null;AVS.st='Avisos desligados.'}
+  else{await banco.avisos.testa(AVS.sub.endpoint);AVS.st='Aviso de teste enviado.'}}
+ catch{AVS.st='Não deu certo. Confira a conexão e tente de novo.'}AVS.ocupado=false;avisa()}
+document.addEventListener('click',async e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.av)mudaAv(d.av);else if(d.adia){e.target.closest('button').disabled=true;adia(d.adia)}else if('voltav' in d&&voltaV){const [i,v]=voltaV;voltaV=null;try{await gravaC(i,v);stV='Desfeito.'}catch{stV='Não deu para desfazer.'}vez()}});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{const h=e.data?.abre;if(typeof h==='string'&&/^#projetos\/[\w-]+\/[\w-]+$/.test(h)){location.hash=h}});
 let todaO=false,semana=0,antesPj='';
 function projetos(){
  if(!P(PJ))PJ=(S.projetos.find(p=>contatos(p.id).length)||S.projetos[0]).id;
@@ -806,8 +874,9 @@ function projetos(){
  const gr=[...new Set(Object.values(ETAPA))].map(e=>[e,cs.filter(c=>(ETAPA[c.status]||'Falta chamar')===e).sort((a,b)=>a.ordem-b.ordem)]).filter(x=>x[1].length);
  const h=`<div class="folhas duas"><section class="folha papel" id="o-que"><div class="cab2"><h2>O que fazer, nesta ordem</h2>${at.length>1?`<button type="button" class="sub" data-remarca>Remarcar os ${at.length} atrasados</button>`:''}</div><p role="status" id="o-st"></p><ul id="ordem">${l.slice(0,n).map((x,i)=>linhaO(x,i+1)).join('')||'<li style="display:block">Nada esperando você neste projeto.</li>'}</ul>${l.length>5?`<button type="button" class="sub" data-toda>${todaO?'Ver só os 5 primeiros':`Ver a lista inteira (${l.length})`}</button>`:''}</section>
 <section class="folha papel"><div class="cab2"><div><h2>Agenda da semana</h2><p>${curto(ini)} a ${curto(dias[6])}</p></div><div class="setas"><button type="button" data-sem="-1" aria-label="Semana anterior"${semana?'':' disabled'}>&#8592;</button><button type="button" data-sem="1" aria-label="Próxima semana">&#8594;</button></div></div><ul id="sem">${dias.map(dia).join('')}</ul></section></div>
-${cs.length?`<div class="folhas"><section class="folha papel" id="lug"><h2>Lugares</h2>${gr.map(([e,g])=>`<h3>${e} (${g.length})</h3><ul>${g.map(c=>`<li><button type="button" data-c="${esc(c.id)}"><span style="color:inherit"><b>${esc(c.nome)}</b><span>${esc([c.ramo,c.bairro].filter(Boolean).join(', '))}</span></span><span class="prox">${vivoC(c)?esc(c.passo==='link'||c.passo==='conversa'?'Esperando você':quandoT(c.quando)[0]):''}</span></button></li>`).join('')}</ul>`).join('')}</section></div>`:''}`;
+${cs.length?`<div class="folhas"><section class="folha papel" id="lug"><h2>Lugares</h2>${gr.map(([e,g])=>`<h3>${e} (${g.length})</h3><ul>${g.map(c=>`<li><button type="button" data-c="${esc(c.id)}"><span style="color:inherit"><b>${esc(c.nome)}</b><span>${esc([c.ramo,c.bairro].filter(Boolean).join(', '))}</span>${vivoC(c)?`<span class="${bomJa(c)?'bom':''}">${bomJa(c)?'Boa hora agora, até as '+hT(janela(c)[1]):'Melhor horário: '+janelaT(c)}</span>`:''}</span><span class="prox">${vivoC(c)?esc(c.passo==='link'||c.passo==='conversa'?'Esperando você':quandoT(c.quando)[0]):''}</span></button></li>`).join('')}</ul>`).join('')}</section></div>`:''}`;
  if(h!==antesPj)$('prj-corpo').innerHTML=antesPj=h;
+ if(abrirC&&S.contatos?.some(c=>c.id===abrirC)){const i=abrirC;abrirC='';if($('cont').open)$('cont').close();abreC(i)}
  if($('cont').open&&!$('cont').contains(document.activeElement?.closest('input')))cartaoC()}
 let CO=null; // lugar aberto: id, aba e o que dá para desfazer
 const oC=()=>S.contatos.find(c=>c.id===CO?.id);
@@ -821,7 +890,7 @@ function cartaoC(){const c=oC();if(!c)return;const k=textoAgora(c),emp=c.nome,N=
  const op={primeira:CO.aba==='ligacao'?[['link','Pediram o link'],['naoatendeu','Não atenderam']]:[['enviei','Já enviei'],['respondeu','Responderam']],link:[['enviei','Já mandei o link'],['respondeu','Responderam']],espera:[['respondeu','Responderam']],conversa:[['enviei','Já respondi'],['link','Pediram o link'],['fechou','Fechou']]};op.retorno=op.primeira;
  const bt=c.passo==='encerrado'?[['reabre','Abrir de novo']]:[...(op[c.passo]||[]),['nao',c.passo==='espera'?'Não responderam, encerrar':'Não querem']];
  const [q,cl]=quandoT(c.quando),ab=[['mensagem','Mensagem'],['ligacao','Ligação'],['respostas','Respostas']];
- $('cont').firstChild.innerHTML=`<button class="fecha" type="button" data-xo>Fechar</button><h2 id="co-n">${esc(c.nome)}</h2><span class="hora ${vivoC(c)?cl:''}">${esc(vivoC(c)?passoT(c).replace(' '+c.nome,'').replace(/ para$|:$/,'')+(c.quando?'. '+q:''):ETAPA[c.status])}</span><p class="fato">${esc(c.fato)}</p><div class="faz">${bLigar(c)}${bMsg(c,TX(c,k))}${https(c.demo)?`<a href="${esc(c.demo)}" target="_blank" rel="noopener" aria-label="Ver o site de exemplo">Ver site</a>`:''}</div>${c.telefone?`<p class="fato">Telefone: <b>${esc(fone(c.telefone))}</b>${c.whatsapp&&soN(c.whatsapp)!==soN(c.telefone)?`. WhatsApp: <b>${esc(fone(c.whatsapp))}</b>`:''}</p>`:''}
+ $('cont').firstChild.innerHTML=`<button class="fecha" type="button" data-xo>Fechar</button><h2 id="co-n">${esc(c.nome)}</h2><span class="hora ${vivoC(c)?cl:''}">${esc(vivoC(c)?passoT(c).replace(' '+c.nome,'').replace(/ para$|:$/,'')+(c.quando?'. '+q:''):ETAPA[c.status])}</span>${vivoC(c)?`<p class="fato"><b>Melhor horário:</b> ${esc(janelaT(c)+', '+diasT(c))}.${bomJa(c)?' Agora é boa hora.':''}</p>`:''}<p class="fato">${esc(c.fato)}</p><div class="faz">${bLigar(c)}${bMsg(c,TX(c,k))}${https(c.demo)?`<a href="${esc(c.demo)}" target="_blank" rel="noopener" aria-label="Ver o site de exemplo">Ver site</a>`:''}</div>${c.telefone?`<p class="fato">Telefone: <b>${esc(fone(c.telefone))}</b>${c.whatsapp&&soN(c.whatsapp)!==soN(c.telefone)?`. WhatsApp: <b>${esc(fone(c.whatsapp))}</b>`:''}</p>`:''}
 <div class="abas-c" role="tablist">${ab.map(([i,n])=>`<button type="button" role="tab" id="ab-${i}" aria-controls="co-p" aria-selected="${CO.aba===i}" data-ab="${i}">${n}</button>`).join('')}</div><div id="co-p" role="tabpanel" aria-labelledby="ab-${CO.aba}">${A3[CO.aba]()}</div>
 ${vivoC(c)?`<details class="muda"><summary>Mudar o dia</summary><form class="campo" data-dia><label for="co-d">Dia e hora</label><div><input id="co-d" type="date" required value="${esc(c.quando.slice(0,10))}"><input type="time" aria-label="Hora" required value="${esc(c.quando.slice(11,16)||'14:30')}"><button>Salvar</button></div></form></details>`:''}
 ${c.historico?.length?`<details class="hist"><summary>O que já aconteceu</summary><ul>${c.historico.slice().reverse().map(x=>`<li><span class="car">${esc(diaT(x.em.slice(0,10)))}</span> ${esc(x.o)}</li>`).join('')}</ul></details>`:''}
@@ -894,7 +963,7 @@ function desenha(){
  if(foco!=null&&!caixa)[...$('abas').children].find(b=>b.dataset.p===foco)?.focus();
  mapa(l);
  if(caixa){const s=focoA!=null?`[data-a="${focoA}"]`:focoI!=null?`[data-ir="${focoI}"]`:`[data-p="${foco}"]`;$(caixa).querySelector(s)?.focus()}
- agora();
+ agora();vez();avisa();
  const pe=S.registros.filter(r=>r.tipo==='pendencia'&&(!r.feito||feitas.has(r.id))&&(!proj||r.projeto===proj)).sort(ordemP);
  // de início, só o que vence até amanhã, ou as 3 primeiras
  const am=diaSP(Date.now()+864e5),perto=CEL.matches?2:Math.max(3,pe.filter(r=>r.prazo&&r.prazo<=am).length),sobra=pe.length>perto;
@@ -927,6 +996,6 @@ for(const i of['busca','quem','tipo'])$(i).addEventListener('input',()=>{linhas=
 const rota=()=>{vai(location.hash.slice(1));for(const i of['dlg','cont'])if($(i).open)$(i).close();draw();mostraAba()};addEventListener('popstate',rota);vai(location.hash.slice(1));
 const falha=m=>{if(!S.agentes)$('res').textContent=m};
 (async()=>{await banco.entrar(boneco);$('res').textContent='Abrindo o quadro…';const t=setTimeout(()=>falha('Os cartões estão demorando. Recarregue a página se não aparecerem.'),10000);
- db=banco.db;trabs();setInterval(()=>document.hidden||trabs(),20000);document.addEventListener('visibilitychange',()=>document.hidden||trabs());
+ db=banco.db;confereAv();trabs();setInterval(()=>document.hidden||trabs(),20000);document.addEventListener('visibilitychange',()=>document.hidden||trabs());
  for(const k in S)db.collection(k).onSnapshot(s=>{clearTimeout(t);S[k]=s.docs.map(d=>({...d.data(),id:d.id}));draw()},()=>{clearTimeout(t);falha('Não deu para ler os cartões. Recarregue a página.')})})();
 }</script></body></html>
