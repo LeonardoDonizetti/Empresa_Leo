@@ -11,25 +11,25 @@
   "theme_color": "#fafbfd",
   "icons": [
     {
-      "src": "icones/claude-192.png",
+      "src": "icones/diretor-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icones/claude-512.png",
+      "src": "icones/diretor-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icones/claude-cheio-192.png",
+      "src": "icones/diretor-cheio-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icones/claude-cheio-512.png",
+      "src": "icones/diretor-cheio-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
