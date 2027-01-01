@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "teste": "node teste.mjs",
+    "monta": "esbuild tela.js --bundle --minify --format=iife --global-name=Radar --loader:.css=text --target=es2022 --legal-comments=eof --outfile=../radar.js"
+  },
+  "dependencies": {
+    "fzstd": "0.1.1",
+    "hyparquet": "1.35.4",
+    "leaflet": "1.9.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

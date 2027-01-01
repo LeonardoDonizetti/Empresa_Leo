@@ -3,7 +3,7 @@
 <title>Empresa do Leo</title>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://kphnociuavvrykqwiagv.supabase.co; img-src 'self' blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://kphnociuavvrykqwiagv.supabase.co https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com https://nominatim.openstreetmap.org https://dns.google; img-src 'self' blob: data: https://tile.openstreetmap.org; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icones/diretor-aba-96.png" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="icones/diretor-180.png">
@@ -111,7 +111,7 @@ h1{font-size:clamp(34px,4.4vw,56px);font-weight:850;line-height:.96;letter-spaci
 .mapa:not(.tudo-a) .lado>:not(#agora){display:none}.lado>#registro{order:2}
 #prontos .meta a,#log p a{display:inline-flex;align-items:center;min-height:44px;padding-inline:10px;margin:-10px 0 -10px -4px}#log .quem{min-height:44px}}
 /* estante */
-:is(.fechado,.tela-posts,.tela-prj,.tela-crm,.tela-plug,.tela-fer) #estante{display:none}
+:is(.fechado,.tela-posts,.tela-prj,.tela-crm,.tela-radar,.tela-plug,.tela-fer) #estante{display:none}
 #estante{margin-top:44px;background:linear-gradient(#0000,#3a3140 46px,#241f2b)}#estante ul{display:flex;justify-content:center;gap:clamp(10px,2vw,34px);padding:44px 12px 0;border-bottom:7px solid #4a3d44;overflow:hidden}#estante ul+ul{padding-top:30px}
 #estante li{flex:none;display:flex;align-items:end;gap:3px}#estante .gente{width:62px}#estante li i{display:flex;align-items:end;gap:2px;width:38px;height:27px;padding:4px 5px;border-radius:3px 3px 0 0;background:#12151f;border:1px solid #3c4663}#estante li i::before,#estante li i::after{content:"";flex:1;height:45%;background:#3c4663}#estante li i::after{height:85%}#estante .on i::before,#estante .on i::after{background:#5b86ff}
 @media(min-width:1180px){.mapa{grid-template-columns:220px minmax(0,1fr) 220px;gap:0 38px}.lado{display:grid;gap:34px}.meio{grid-area:1/2}.esq{grid-area:1/1}.dir{grid-area:1/3}
@@ -324,7 +324,7 @@ dialog{opacity:0;transform:translateY(36px);transition:transform .3s cubic-bezie
 .hist{margin-top:18px;font-size:15px}.hist summary,.muda summary{min-height:44px;display:flex;align-items:center;color:var(--verde);font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}.hist summary::-webkit-details-marker,.muda summary::-webkit-details-marker{display:none}.muda{margin-top:14px}
 @media(min-width:1000px){.folhas.duas{grid-template-columns:minmax(0,1fr) 392px}#lug .g{columns:1}}
 @media(max-width:639px){#prj-esc{margin-top:8px}:is(#ordem,#cont) .faz{gap:7px}:is(#ordem,#cont) .faz :is(a,button){padding-inline:10px}.foi .faz :is(a,button){padding-inline:8px;font-size:14px}.foi{padding-block:9px 11px}#prj-esc button{flex:1 1 auto}#prj-esc .sub{flex:1 1 100%;margin:0}.folha{padding:20px 16px 22px}.miolo-c{padding:18px 16px 0}.foi{margin-inline:-16px;padding-inline:16px}.abas-c button{flex:1 1 auto;padding-inline:8px;text-align:center}#lug li button{grid-template-columns:minmax(0,1fr)}#lug .prox{text-align:left}}
-html:not(.tela-posts) #pos,.tela-posts :is(#mesa,#livro),html:not(.tela-prj) #prj,.tela-prj :is(#mesa,#livro),html:not(.tela-crm) #crm,.tela-crm :is(#mesa,#livro),html:not(.tela-fer) #fer,.tela-fer :is(#mesa,#livro),html:not(.tela-plug) #plug,.tela-plug :is(#mesa,#livro),.fechado :is(#mesa,#livro,#abas,#plug,#fer,#prj,#crm,#pos,#barra),.aberto #porta{display:none!important}
+html:not(.tela-posts) #pos,.tela-posts :is(#mesa,#livro),html:not(.tela-prj) #prj,.tela-prj :is(#mesa,#livro),html:not(.tela-crm) #crm,.tela-crm :is(#mesa,#livro),html:not(.tela-radar) #radar,.tela-radar :is(#mesa,#livro),html:not(.tela-fer) #fer,.tela-fer :is(#mesa,#livro),html:not(.tela-plug) #plug,.tela-plug :is(#mesa,#livro),.fechado :is(#mesa,#livro,#abas,#plug,#fer,#prj,#crm,#radar,#pos,#barra),.aberto #porta{display:none!important}
 /* aba CRM: resumo, busca e um quadro com uma coluna por etapa */
 #crm{padding-bottom:64px}#crm-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 0}#crm-n>div{padding:14px 16px;border:1.5px solid var(--borda);border-radius:14px;background:#fff}
 #crm-n dt{font-size:15px;font-weight:650;color:var(--apoio)}#crm-n dd{margin:0}#crm-n .v{font-size:clamp(23px,5.6vw,32px);font-weight:800;line-height:1.15;letter-spacing:-.02em}#crm-n .x{font-size:14px;line-height:1.35;color:var(--apoio)}
@@ -365,7 +365,7 @@ h1{text-wrap:balance}
 #vivos dl{margin:2px 0 6px}#vivos dt{font-weight:750}#vivos dd{margin:0 0 10px;overflow-wrap:anywhere}
 .forte,.faz :is(a,button),#abas button,#l-mais,.fecha{transition:background-color .15s,transform .1s}.forte:active,.faz :is(a,button):active,#l-mais:active{transform:translateY(2px)}
 @media(min-width:640px){#barra{background:none;border:0;pointer-events:none}#barra .forte{pointer-events:auto;max-width:340px;box-shadow:0 6px 0 #0a111040}}
-#livro{padding-bottom:calc(110px + env(safe-area-inset-bottom))}.aberto:not(.tela-posts,.tela-fer,.tela-plug,.tela-prj,.tela-crm) body{padding-bottom:0}
+#livro{padding-bottom:calc(110px + env(safe-area-inset-bottom))}.aberto:not(.tela-posts,.tela-fer,.tela-plug,.tela-prj,.tela-crm,.tela-radar) body{padding-bottom:0}
 @media(max-width:639px){
 header.in{align-items:center}h1{font-size:clamp(30px,8.9vw,40px);white-space:nowrap}header.in>div{display:contents}#res{grid-column:1/-1;margin-top:0;min-height:0}
 #abas{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(16px,3vw));padding-inline:max(16px,3vw);padding-block:4px;margin-block:12px 8px;overscroll-behavior-x:contain}#abas button{flex:none}
@@ -439,7 +439,8 @@ header.in{align-items:center}h1{font-size:clamp(30px,8.9vw,40px);white-space:now
 <div id="estante" aria-hidden="true"></div>
 <section class="in" id="pos" aria-label="Posts"><div id="pos-dias" role="group" aria-label="Escolher o dia"></div><div id="pos-corpo"></div></section>
 <section class="in" id="prj" aria-label="Projetos"><div id="prj-esc" role="group" aria-label="Escolher projeto"></div><div id="vez"></div><div id="avisa"></div><div id="prj-corpo"></div></section>
-<section class="in" id="crm" aria-label="CRM"><dl id="crm-n"></dl><div id="crm-topo"><input id="crm-q" type="search" autocomplete="off" placeholder="Procurar contato…" aria-label="Procurar contato"><button type="button" class="claro" id="crm-pr" data-precos hidden>Preços</button><button type="button" class="forte" data-novo>Novo contato</button></div><p id="crm-st" role="status"></p><div id="crm-fases" role="group" aria-label="Escolher a etapa"></div><div id="crm-corpo"></div></section>
+<section class="in" id="radar" aria-label="Radar de empresas sem site"></section>
+<section class="in" id="crm" aria-label="CRM"><dl id="crm-n"></dl><div id="crm-topo"><input id="crm-q" type="search" autocomplete="off" placeholder="Procurar contato…" aria-label="Procurar contato"><button type="button" class="claro" id="crm-pr" data-precos hidden>Preços</button><button type="button" class="claro" data-p="radar">Achar empresas</button><button type="button" class="forte" data-novo>Novo contato</button></div><p id="crm-st" role="status"></p><div id="crm-fases" role="group" aria-label="Escolher a etapa"></div><div id="crm-corpo"></div></section>
 <section class="in" id="fer" aria-label="Ferramentas"><div class="lousa"><form id="f-busca" role="search"><input id="f-q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="/agenda, /post, /debug…" aria-label="Procurar ferramenta"></form><div id="f-lista"></div></div></section>
 <section class="in" id="plug" aria-label="Plugins"><div class="lousa"><button class="forte" id="p-todos" data-chama="" data-plugin="*">Chamar todos para trabalhar</button><div id="plug-lista"></div></div><p></p></section>
 <section class="papel" id="livro"><div class="in"><div class="cab"><div><h2 tabindex="-1">Livro de ocorrências</h2><p>O Claude anota aqui quando termina um trabalho ou toma uma decisão. As linhas de 20 e 21/12 foram anotadas depois, a partir das conversas.</p></div>
@@ -517,7 +518,8 @@ const banco=(()=>{
       const vez=fila.then(manda);fila=vez.catch(()=>{});
       try{await vez}catch(e){x.dados=velho;conta(k);throw e}finally{versao++;if(!--salvando)le()}
     }}),
-    async cria(k,id,o){await api('',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({colecao:k,id,dados:o})});await le()}
+    async cria(k,id,o){await api('',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({colecao:k,id,dados:o})});await le()},
+    async criaV(k,l){await api('',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify(l.map(([id,dados])=>({colecao:k,id,dados})))});await le()}
   };
   // avisos no celular: o aparelho fica guardado no banco e a função `avisar` manda na hora marcada
   const AP='/rest/v1/aparelhos?',AV='/functions/v1/avisar';
@@ -643,7 +645,7 @@ const boneco=ARTE.gente;
 
 const TIPO={decisao:'Decisão',entrega:'Entrega',inspecao:'Inspeção',pendencia:'Resolvido'};
 const S={agentes:null,projetos:null,registros:null,plugins:null,ferramentas:null,contatos:null},feitas=new Set();let proj='',tela='',db=null; // tela: '' é o quadro
-const TELAS={posts:'Posts',crm:'CRM',projetos:'Projetos',ferramentas:'Ferramentas',plugins:'Plugins'},vai=h=>{const [a,b,c]=h.split('/');abrirC=a==='projetos'&&c||'';tela=a in TELAS?a:'';proj=tela?'':h;if(tela==='projetos'&&b)PJ=b};
+const TELAS={posts:'Posts',crm:'CRM',radar:'Radar',projetos:'Projetos',ferramentas:'Ferramentas',plugins:'Plugins'},vai=h=>{const [a,b,c]=h.split('/');abrirC=a==='projetos'&&c||'';tela=a in TELAS?a:'';proj=tela?'':h;if(tela==='projetos'&&b)PJ=b};
 let abrirC=''; // lugar pedido pelo aviso do celular: #projetos/<projeto>/<lugar>
 let PJ='';try{PJ=localStorage.getItem('projeto-aberto')||''}catch{} // projeto aberto na aba Projetos
 const SP={timeZone:'America/Sao_Paulo'},fd=new Intl.DateTimeFormat('pt-BR',{...SP,day:'2-digit',month:'2-digit'}),fh=new Intl.DateTimeFormat('pt-BR',{...SP,hour:'2-digit',minute:'2-digit'});
@@ -1126,6 +1128,11 @@ $('crm-q').addEventListener('input',()=>S.contatos&&S.projetos&&crm());
 document.addEventListener('click',async e=>{const b=e.target.closest('button'),d=b?.dataset;if(!d)return;
  if('novo' in d)S.contatos&&abreNovo();else if('xn' in d)$('novo').close();else if('precos' in d)abrePrecos($('cont').open?oC()?.projeto:'');else if('xp' in d)$('precos').close();else if(d.fase)vaiFase(d.fase)
  else if('voltak' in d&&voltaK){const [i,v]=voltaK;voltaK=null;stK='Desfeito.';try{await gravaC(i,v)}catch{stK='Não deu para desfazer.';crm()}}});
+// aba Radar: o mapa de empresas sem site mora em radar/radar.js e só carrega quando a aba abre
+let radarJs;const radarD={contatos:()=>S.contatos||[],hoje:()=>diaSP(Date.now()),agora:agoraSP,soma:somaD,bom:diaBom,cria:l=>db.criaV('contatos',l),abre:id=>{abreAba('crm');abreC(id,'ficha')}};
+function radar(){$('res').textContent='Escolha o lugar e o ramo. O mapa mostra quem não tem site, e um toque manda para o CRM.';document.documentElement.classList.add('tela-radar');
+ if(window.Radar)return Radar.mostra($('radar'),radarD);
+ radarJs||=new Promise((ok,ruim)=>{const s=document.createElement('script');s.src='radar/radar.js?v=1';s.onload=ok;s.onerror=()=>{s.remove();ruim()};document.head.append(s)}).then(()=>tela==='radar'&&radar(),()=>{radarJs=null;$('radar').textContent='O mapa não abriu. Confira a conexão e toque na aba de novo.'})}
 function plugins(){
  $('p-todos').hidden=ligados().length<2;
  const l=(S.plugins||[]).slice().sort((a,b)=>(a.estado!=='aguarda')-(b.estado!=='aguarda')||a.ordem-b.ordem),n=ligados().length,e=l.filter(p=>p.estado==='aguarda').length,c=l.map(p=>p.conferido||'').sort().pop();
@@ -1151,9 +1158,9 @@ function desenha(){
  S.agentes.sort((a,b)=>a.ordem-b.ordem);S.projetos.sort((a,b)=>a.ordem-b.ordem);if(proj&&!P(proj))proj='';
  if(!S.agentes.length){$('res').textContent='O quadro ainda não tem cartões. Peça ao Claude para cadastrar os funcionários.';return}
  const l=regs(),u=l.find(r=>A(r.agente)),n=S.agentes.length-1;
- if(tela==='posts')posts();else if(tela==='projetos')projetos();else if(tela==='crm')crm();else if(tela==='plugins')plugins();else if(tela)ferramentas();else $('res').textContent=proj?`Equipe do projeto ${P(proj).nome}. Toque em Todos para ver a empresa inteira.`:`${n} funcionários para ${S.projetos.length} projetos.`+(u?` Último ponto: ${A(u.agente).nome}, ${fd.format(ms(u))} às ${fh.format(ms(u))}. A bolinha verde marca quem está trabalhando.`:'');
+ if(tela==='posts')posts();else if(tela==='projetos')projetos();else if(tela==='crm')crm();else if(tela==='radar')radar();else if(tela==='plugins')plugins();else if(tela)ferramentas();else $('res').textContent=proj?`Equipe do projeto ${P(proj).nome}. Toque em Todos para ver a empresa inteira.`:`${n} funcionários para ${S.projetos.length} projetos.`+(u?` Último ponto: ${A(u.agente).nome}, ${fd.format(ms(u))} às ${fh.format(ms(u))}. A bolinha verde marca quem está trabalhando.`:'');
  const foco=document.activeElement?.dataset?.p,caixa=document.activeElement?.closest('#time,#quadro,#chefe,#atalhos,#fichas,#tarefas')?.id,focoA=document.activeElement?.dataset?.a,focoI=document.activeElement?.dataset?.ir;
- document.documentElement.classList.toggle('tela-prj',tela==='projetos');document.documentElement.classList.toggle('tela-crm',tela==='crm');document.documentElement.classList.toggle('tela-posts',tela==='posts');document.documentElement.classList.toggle('tela-plug',tela==='plugins');document.documentElement.classList.toggle('tela-fer',tela==='ferramentas');if($('agd').open)agenda();
+ document.documentElement.classList.toggle('tela-prj',tela==='projetos');document.documentElement.classList.toggle('tela-crm',tela==='crm');document.documentElement.classList.toggle('tela-radar',tela==='radar');document.documentElement.classList.toggle('tela-posts',tela==='posts');document.documentElement.classList.toggle('tela-plug',tela==='plugins');document.documentElement.classList.toggle('tela-fer',tela==='ferramentas');if($('agd').open)agenda();
  $('abas').innerHTML=[{id:'',nome:'Mapa'},...Object.entries(TELAS).map(([id,nome])=>({id,nome}))].map(p=>`<button data-p="${esc(p.id)}" aria-pressed="${p.id===tela}">${esc(p.nome)}${p.id==='projetos'?selo(vencem()):p.id==='posts'?selo(paraPostar()):''}${(n=>n?`<span class="n" title="trabalhando agora">${n}</span>`:'')(ativos().filter(t=>!p.id||t.projeto===p.id).length)}</button>`).join('');
  if(foco!=null&&!caixa)[...$('abas').children].find(b=>b.dataset.p===foco)?.focus();
  if(!tela)mapa(l);
