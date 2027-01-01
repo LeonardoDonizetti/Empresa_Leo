@@ -79,7 +79,7 @@ function escolhe(x, voa) { sel = x; ficha(); realca(); lista(true); if (voa) { i
 function tela() { if (tudo.length) numeros(); ramosH(); lista(); pinta(); ficha() }
 
 // ---- mapear
-async function mapeia(caixa, nome, forma) {
+async function mapeia(caixa, nome, forma, inteiro) {
   const eu = ++pedido, p = q('.rp'), barra = (f, t) => { if (eu === pedido) { p.style.setProperty('--f', f); p.firstChild.textContent = t } }
   p.hidden = false; barra(.05, 'Abrindo o mapa de empresas…'); q('.ra').hidden = true; diz('')
   try {
@@ -87,7 +87,7 @@ async function mapeia(caixa, nome, forma) {
     tudo = arruma(forma ? r.lista.filter(l => dentro(forma, l.lng, l.lat)) : r.lista); edicao = r.edicao; onde = nome; sel = null; quantos = 30; marc.clear(); movido = false
     q('.vz').hidden = true; for (const c of ['.res', '.lt']) q(c).hidden = false
     tela(); const n = base().filter(x => noRamo(x) && x.situacao !== 'com').length
-    diz(tudo.length ? `Achei ${num(n)} ${n === 1 ? 'empresa' : 'empresas'} sem site próprio. Dados de ${edicao.split('-').reverse().join('/')}.` : 'Não achei empresas nesta área. Afaste um pouco o mapa e tente de novo.')
+    diz(tudo.length ? `Achei ${num(n)} ${n === 1 ? 'empresa' : 'empresas'} sem site próprio${inteiro ? ' em ' + inteiro : ''}. Dados de ${edicao.split('-').reverse().join('/')}.` : 'Não achei empresas nesta área. Afaste um pouco o mapa e tente de novo.')
   } catch (e) { if (eu === pedido) diz(e.message === 'grande' ? 'Essa área é grande demais para uma vez só. Escolha um bairro ou aproxime o mapa.' : 'A lista de empresas não respondeu. Confira a internet e tente de novo.', true) }
   if (eu === pedido) p.hidden = true
 }
@@ -100,11 +100,11 @@ async function busca(t) {
     if (!r.ok) throw 0; l = await r.json()
   } catch { return eu === pedido && diz('A busca de lugares não respondeu. Arraste o mapa até o lugar e toque em Mapear esta área.', true) }
   if (eu !== pedido) return
-  const a = l.find(x => /Polygon/.test(x.geojson?.type)) || l[0]; if (!a) return diz('Não achei esse lugar. Escreva também a cidade, como "Centro, Paraty".', true)
+  const a = l.find(x => x.category === 'boundary' && /Polygon/.test(x.geojson?.type) && Math.hypot(x.lat - l[0].lat, x.lon - l[0].lon) < .2) || l[0]; if (!a) return diz('Não achei esse lugar. Escreva também a cidade, como "Centro, Paraty".', true)
   const forma = /Polygon/.test(a.geojson?.type) ? a.geojson : null, [s, n, o, e] = a.boundingbox.map(Number), la = +a.lat, lo = +a.lon
   const c = forma ? [o, s, e, n] : [lo - .013, la - .012, lo + .013, la + .012] // bairro sem contorno: uns 1,3 km para cada lado
   guardado('lugar', t); limites(c); if (forma) contorno = L.geoJSON(forma, { style: { color: '#12151f', weight: 2, dashArray: '5 5', fill: false }, interactive: false }).addTo(mapa)
-  await mapeia(c, a.name || t, forma)
+  await mapeia(c, a.name || t, forma, (a.display_name || t).split(', ').filter(p => !/^Região/.test(p)).slice(0, 2).join(', ')) // com a cidade, para ele ver se é o lugar certo
 }
 const daTela = () => { const b = mapa.getBounds(); contorno?.remove(); return mapeia([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()], 'Área do mapa') }
 function perto() {

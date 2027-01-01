@@ -51,7 +51,7 @@ export function telefone(l) {
   return ''
 }
 
-const REDES_GRANDES = /\b(mc ?donald|burger king|subway|habib|bob'?s burger|outback|starbucks|cacau show|kopenhagen|brasil cacau|o boticario|natura|smart ?fit|bluefit|drogasil|droga ?raia|drogaria sao paulo|carrefour|pao de acucar|extra hiper|assai|atacadao|dia supermercado|oxxo|petz|cobasi|cvc|localiza|kumon|wizard|ccaa|fisk|5 ?a ?sec|chilli beans|oticas carol|casas bahia|magazine luiza|americanas|renner|riachuelo|hering|pizza hut|domino'?s|spoleto|giraffas|espaco ?laser|odontocompany|sorridents|oral ?sin|ipiranga|petrobras|shell|ibis|accor)\b/
+const REDES_GRANDES = /\b(mc ?donald|burger king|subway|habib|bob'?s\b|sodie|fabrica de bolo|rei do mate|casa do pao de queijo|china in box|divino fogao|outback|starbucks|cacau show|kopenhagen|brasil cacau|o boticario|natura|smart ?fit|bluefit|drogasil|droga ?raia|drogaria sao paulo|carrefour|pao de acucar|extra hiper|assai|atacadao|dia supermercado|oxxo|petz|cobasi|cvc|localiza|kumon|wizard|ccaa|fisk|5 ?a ?sec|chilli beans|oticas carol|casas bahia|magazine luiza|americanas|renner|riachuelo|hering|pizza hut|domino'?s|spoleto|giraffas|espaco ?laser|odontocompany|sorridents|oral ?sin|ipiranga|petrobras|shell|ibis|accor)\b/
 
 /** Transforma o registro da Overture no que a tela usa, ou null se não serve. */
 export function empresa(l) {
