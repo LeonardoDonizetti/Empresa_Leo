@@ -1132,7 +1132,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button'),d
 let radarJs;const radarD={contatos:()=>S.contatos||[],hoje:()=>diaSP(Date.now()),agora:agoraSP,soma:somaD,bom:diaBom,cria:l=>db.criaV('contatos',l),abre:id=>{abreAba('crm');abreC(id,'ficha')}};
 function radar(){$('res').textContent='Escolha o lugar e o ramo. O mapa mostra quem não tem site, e um toque manda para o CRM.';document.documentElement.classList.add('tela-radar');
  if(window.Radar)return Radar.mostra($('radar'),radarD);
- radarJs||=new Promise((ok,ruim)=>{const s=document.createElement('script');s.src='radar/radar.js?v=1';s.onload=ok;s.onerror=()=>{s.remove();ruim()};document.head.append(s)}).then(()=>tela==='radar'&&radar(),()=>{radarJs=null;$('radar').textContent='O mapa não abriu. Confira a conexão e toque na aba de novo.'})}
+ radarJs||=new Promise((ok,ruim)=>{const s=document.createElement('script');s.src='radar/radar.js?v=2';s.onload=ok;s.onerror=()=>{s.remove();ruim()};document.head.append(s)}).then(()=>tela==='radar'&&radar(),()=>{radarJs=null;$('radar').textContent='O mapa não abriu. Confira a conexão e toque na aba de novo.'})}
 function plugins(){
  $('p-todos').hidden=ligados().length<2;
  const l=(S.plugins||[]).slice().sort((a,b)=>(a.estado!=='aguarda')-(b.estado!=='aguarda')||a.ordem-b.ordem),n=ligados().length,e=l.filter(p=>p.estado==='aguarda').length,c=l.map(p=>p.conferido||'').sort().pop();
