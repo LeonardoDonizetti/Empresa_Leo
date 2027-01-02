@@ -77,7 +77,7 @@ function ficha() {
   f.innerHTML = `<button type="button" class="fx" data-fecha>Fechar</button><h3>${esc(x.nome)}</h3><p>${esc([R[x.ramo], x.rua, x.cidade].filter(Boolean).join(', '))}</p><p><b>${esc([x.tel && fone(x.tel), x.insta && '@' + x.insta].filter(Boolean).join(' · ') || 'Sem telefone nem Instagram')}</b></p>${etiqueta(x)}
 ${x.situacao === 'com' || c ? '' : a?.acha ? `<p>O endereço <a href="http://${esc(a.acha)}" target="_blank" rel="noopener">${esc(a.acha)}</a> existe. Abra para ver se é desta empresa.</p>` : a?.ok ? '<p>Testei os endereços mais prováveis e nenhum existe.</p>' : ''}
 <div class="ac lks">${lk('https://www.google.com/search?q=' + busca, 'Conferir no Google')}${x.site ? lk(/^https?:/i.test(x.site) ? x.site : 'http://' + x.site, 'Ver o site') : ''}${x.insta ? lk('https://www.instagram.com/' + encodeURIComponent(x.insta) + '/', 'Instagram') : /^https?:/i.test(x.face) ? lk(x.face, 'Facebook') : ''}</div>
-<div class="ac dec">${c ? `<button type="button" class="bt ch" data-crm="${esc(c.id)}">Abrir no CRM</button>` : `<button type="button" class="bt" data-esconde${ocupado ? ' disabled' : ''}>Não serve</button>`}<button type="button" class="bt" data-pula>Pular</button>${c || x.situacao === 'com' ? '' : `<button type="button" class="bt ch" data-um${podeIr(x) && !ocupado ? '' : ' disabled'}>${ocupado ? 'Mandando…' : podeIr(x) ? 'Mandar para o CRM' : 'Sem contato'}</button>`}</div>`
+<div class="ac dec">${c ? `<button type="button" class="bt ch" data-crm="${esc(c.id)}">Abrir no CRM</button>` : `<button type="button" class="bt" data-esconde${ocupado ? ' disabled' : ''}>Não serve</button>`}<button type="button" class="bt" data-pula>Pular</button>${c || x.situacao === 'com' ? '' : `<button type="button" class="bt" data-um${podeIr(x) && !ocupado ? '' : ' disabled'}>${ocupado ? 'Mandando…' : podeIr(x) ? 'Pôr na fila' : 'Sem contato'}</button>${podeIr(x) ? `<button type="button" class="bt ch" data-ja${ocupado ? ' disabled' : ''}>Chamar agora</button>` : ''}`}</div>`
 }
 // próxima da lista que ainda pode ir para o CRM, a partir da posição `i`
 function avanca(i) { const l = vista(), x = l.slice(i).find(podeIr); if (x) escolhe(x, true, true); else { sel = null; tela(); diz(q('.rs').textContent + ' Você chegou ao fim desta lista.') } }
@@ -145,15 +145,17 @@ async function melhores(n) {
   while (bons.length < n && f.length) { const g = f.splice(0, Math.min(10, n - bons.length)), r = await Promise.all(g.map(confere)); g.forEach((x, i) => r[i] ? pulou++ : bons.push(x)) }
   ocupado = false; bons.forEach(x => marc.add(x.id)); lista(true); diz(`Marquei ${bons.length}${pulou ? ` e pulei ${pulou} que ${pulou === 1 ? 'parece' : 'parecem'} ter site` : ''}. Confira e toque em Mandar.`)
 }
-async function manda(l, avisa) {
-  if (ocupado) return; ocupado = true; lista(true); ficha(); let duvida = [], foi = false; const onde = posicao()
+// `ja`: abre o cartão com a mensagem pronta assim que salva
+async function manda(l, avisa, ja) {
+  if (ocupado) return; ocupado = true; lista(true); ficha(); let duvida = [], foi = false, id; const onde = posicao()
   try {
     if (avisa) { const r = await Promise.all(l.map(confere)); duvida = l.filter((x, i) => r[i]); l = l.filter((x, i) => !r[i]) }
-    l = l.filter(podeIr); const p = prontos(l), dias = [...new Set(p.map(x => x[1].quando.slice(0, 10)))], frase = p.length ? await D.cria(p) : ''; atualiza(); l.forEach(x => marc.delete(x.id)); duvida.forEach(x => marc.delete(x.id)); foi = p.length > 0
+    l = l.filter(podeIr); const p = prontos(l), dias = [...new Set(p.map(x => x[1].quando.slice(0, 10)))], frase = p.length ? await D.cria(p) : ''; atualiza(); id = p[0]?.[0]; l.forEach(x => marc.delete(x.id)); duvida.forEach(x => marc.delete(x.id)); foi = p.length > 0
     const dt = d => d.slice(5).split('-').reverse().join('/')
     diz((typeof frase === 'string' && frase ? frase : p.length ? `${p.length === 1 ? p[0][1].nome + ' entrou' : p.length + ' empresas entraram'} no CRM. ${p[0][1].acao === 'ligar' || p.length > 1 ? 'Primeiro contato' : 'Direct'} ${dias.length > 1 ? `de ${dt(dias[0])} a ${dt(dias.at(-1))}` : 'em ' + dt(dias[0])}.` : '') + (duvida.length ? ` ${duvida.length === 1 ? duvida[0].nome + ' ficou de fora porque pode ter site.' : duvida.length + ' ficaram de fora porque podem ter site.'}` : ''), false, p.length === 1 ? `<button type="button" data-crm="${esc(p[0][0])}">Abrir no CRM</button>` : '')
   } catch { diz('Não salvou no CRM. Confira a internet e tente de novo.', true) }
   ocupado = false; lembra(); numeros(); lista(true); pinta(); if (!avisa && foi) avanca(onde + 1); else ficha()
+  if (ja && foi) D.chama(id)
 }
 function planilha() {
   const c = v => { v = String(v ?? ''); return '"' + (/^[=+\-@]/.test(v) ? "'" + v : v).replace(/"/g, '""') + '"' }, l = [['Nome', 'Ramo', 'Telefone', 'Instagram', 'Endereço', 'Cidade', 'Situação', 'Pode ter site'], ...vista().map(x => [x.nome, R[x.ramo], fone(x.tel), x.insta, x.rua, x.cidade, NOME[x.situacao], x.site || dns.get(x.id)?.acha || ''])]
@@ -192,7 +194,7 @@ function monta() {
     else if ('pula' in d) avanca(posicao() + 1)
     else if (d.ver) escolhe(tudo.find(x => x.id === d.ver), true); else if ('fecha' in d) { sel = null; ficha(); realca(); lista(true) }
     else if ('mais' in d) { quantos += 30; lista() } else if ('csv' in d) planilha()
-    else if ('manda' in d) manda(tudo.filter(x => marc.has(x.id)), true); else if ('um' in d) manda([sel]); else if (d.crm) D.abre(d.crm)
+    else if ('manda' in d) manda(tudo.filter(x => marc.has(x.id)), true); else if ('um' in d) manda([sel]); else if ('ja' in d) manda([sel], false, true); else if (d.crm) D.abre(d.crm)
     else if ('esconde' in d) { const i = posicao(); desfaz = sel; fora.add(sel.id); guardado('fora', [...fora].slice(-2000)); marc.delete(sel.id); diz(sel.nome + ' saiu da lista neste aparelho.', false, '<button type="button" data-rvolta>Desfazer</button>'); sel = null; tela(); lembra(); avanca(i) }
     else if ('rvolta' in d && desfaz) { fora.delete(desfaz.id); guardado('fora', [...fora]); const x = desfaz; desfaz = null; diz(x.nome + ' voltou para a lista.'); tela(); lembra(); escolhe(x, true, true) }
   })
