@@ -19,6 +19,8 @@ const ASSUNTOS={
  confirma:{ex:['confirmado','confirmo','tudo certo confirmado','qual a chave pix','me passa o pix','manda o pix','posso fazer o pix','pode mandar a chave']},
  pagou:{ex:['fiz o pix','já paguei','pix feito','segue o comprovante','comprovante','transferi','acabei de pagar','enviei o pix','mandei o pix','pix enviado','fiz o pagamento','pagamento feito']},
  paga:{r:'Como é o pagamento?',ex:['como é o pagamento','aceita cartão','parcela','dá pra parcelar','em quantas vezes','forma de pagamento','pago tudo antes','pode ser boleto','paga quando']},
+ hoje:{r:'Como fazem hoje',ex:['a pessoa chama no whatsapp','chama a gente no whats','pergunta no whatsapp e a gente responde','liga aqui','eles ligam','manda mensagem e a gente responde','vem aqui na loja','passa aqui e vê','vem pessoalmente','pelo google mesmo','tá no google','vê no google maps','pergunta pra gente','a gente responde um por um','é no boca a boca','por indicação','mando foto do cardápio','a gente manda o cardápio','mando a tabela de preços','não tem como','não faz','nunca pensei nisso','pelo telefone','é só perguntar']},
+ barato:{r:'Por que é mais barato?',ex:['por que é tão barato','por que tão barato','tá barato demais','por que esse preço','por que seu preço é menor','como você cobra tão pouco','qual a pegadinha','barato assim desconfio']},
  porque:{r:'Por que eu preciso de site?',ex:['por que eu preciso de site','para que serve um site','não preciso de site','não vejo necessidade de site','site não funciona mais','ninguém entra em site','qual a vantagem de ter site','o que eu ganho com isso','já tenho cliente suficiente','não vejo vantagem','não sei se vale a pena ter site','será que compensa ter site']},
  insta:{r:'Já tenho Instagram',ex:['já tenho instagram','já temos insta','a gente usa o instagram','só trabalhamos com instagram','nosso instagram já resolve','já uso o ifood','estamos no ifood','já uso whatsapp e instagram','tenho facebook','uso só o insta','só uso instagram mesmo','nosso contato é pelo instagram','atendo tudo pelo whatsapp']},
  temsite:{r:'Já temos site',ex:['já tenho site','já temos site','nós já temos um site','temos site sim','nosso site é','o site está no ar','já tem gente que faz nosso site','tenho uma pessoa que cuida do site','nosso site está em manutenção','já estão fazendo um site pra gente','agradeço mas já temos quem faça','meu sobrinho faz isso para mim','um amigo faz nosso site','já possuo um site','já possuímos site','tenho um site pronto']},
@@ -41,8 +43,8 @@ const ASSUNTOS={
 };
 // respostas que ainda não existem no banco; se o Leo criar uma com o mesmo título, a dele vale
 const TEXTOS={
- 'Cumprimentou':'Oi, tudo bem? Aqui é o Leonardo, que faz sites. Posso te mandar os dois que eu já fiz, pra você ver o estilo?',
- 'Cumprimentou depois do link':'Oi, tudo bem? Conseguiu abrir os dois sites que eu te mandei? O que você achou?',
+ 'Cumprimentou':'Oi, tudo bem? Aqui é o Leonardo, que faz sites. Quem ainda não conhece a {empresa} e quer saber o que tem e o horário, faz como hoje?',
+ 'Cumprimentou depois do link':'Oi, tudo bem? Conseguiu abrir o exemplo que eu te mandei? O que você achou?',
  'Gostou dos sites':'Que bom que gostou! O da {empresa} eu faria com as suas fotos, as suas cores e os seus textos.\nO que não poderia faltar no de vocês?',
  'Como é o pagamento?':'É no Pix: metade pra começar e metade na entrega, depois que você vê o site pronto. A mensalidade só começa depois do primeiro mês, que é grátis.\nFicou alguma dúvida sobre o valor?',
  'Já temos site':'Que bom, desculpe! Eu procurei e não achei. Me manda o endereço? Aí eu vejo por que ele não apareceu na minha busca e te conto.',
@@ -83,6 +85,7 @@ const TEXTO_DIA=(q,hoje)=>{const d=new Date(q+'T12:00Z'),n=Math.round((d-new Dat
 const SEMOI=t=>t.replace(/^((oi|oii|ola|opa|bom dia|boa tarde|boa noite|tudo bem|tudo bom|amigo|leonardo|leo|obrigado) )+(?=\w)/,'');
 // palavras que decidem sozinhas, para frases longe dos exemplos; valem sobre o texto já limpo, a primeira que bater ganha
 const CHAVE=Object.entries({
+ barato:/\b(barato demais|(tao|muito) barato|tao pouco|pegadinha)\b/,
  golpe:/\b(golpe|virus|cnpj|nota fiscal|confiavel|robo|trabalha sozinho)\b|\bquem (e|esta falando|te passou|passou|fala)\b|(conseguiu|pegou|achou) (o )?(meu|nosso)/,
  pagou:/\b(comprovante|esta pago|ja paguei|paguei)\b|\b(fiz|enviei|mandei|caiu|acabei de fazer) o (pix|pagamento)/,
  confirma:/\b(confirmad[oa]|confirmo)\b|\b(sua|tua|qual|manda|passa) (a |o )?(sua )?(chave|pix)\b|\bchave pix\b/,
@@ -107,6 +110,7 @@ const CHAVE=Object.entries({
  link:/\b(link|portfolio|exemplos?|(ver|mostra|manda) (algum|uns|um|os|seus?) (trabalho|site)\w*|trabalhos?)\b/,
  gostei:/\b(gostei|amei|adorei|lindo|lindos|bonito|bonitos|chique|top|show|massa|incrivel|maravilhos\w+|parabens)\b/,
 });
+const HOJE=/\b(pergunt\w+|(liga|ligam|chama|chamam|manda|mandam|vem|vai|passa|entra) .{0,14}(aqui|la|gente|whatsapp|direct|mensagem|loja|contato)|respond(e|emos|o)|boca a boca|indicacao|(pelo|no) (google|whatsapp|telefone|direct)|mando (foto|o cardapio|a tabela))\b/,FALA=/\b(me|voce|quanto|qual|pode|podemos|quero|vou|aparec\w*|seu|sua)\b/;
 const CORTE=.34,ULT={parar:1,tirar:1};
 /* recebe: o que a empresa escreveu; x={viuLink, hoje}. Devolve
    {assuntos, titulos, quando, faz, ok, aviso}: faz = nada|parar|link|fechou|responde; ok=false pede que o Leo leia e escolha */
@@ -120,7 +124,7 @@ function entende(bruto,x={}){
  const sei=aprendidas.get(tudo);if(sei&&sei!=='parar'&&sei!=='link'&&tituloDe(sei))return sai(sei==='confirma'?'fechou':sei==='engano'?'parar':'responde',[sei],[tituloDe(sei)]);
  const partes=String(bruto).replace(/(\d)\.(\d)/g,'$1$2').split(/[?!.\n;]+|,\s+(?=(?:mas|e|qual|quanto|tem|já|vc|voc))/i).map(limpa).filter(Boolean),achou=new Map();
  if(partes.some(k=>PARE.test(k)||/^mas nao( quero)?$|\bagora nao$/.test(k)))return sai('parar',['parar'],[],{ok:false,aviso:'Disseram não, mas falaram de outra coisa também. Leia antes de mandar.'});
- for(const p of partes.length>1?[...partes,tudo]:[tudo]){const [[a,n],[b,m]]=notas(SEMOI(p));const ja=aprendidas.get(p);if(ja){achou.set(ja,1);continue}const ch=CHAVE.find(k=>k[1].test(p));if(ch&&!(n>=.6))achou.set(ch[0],Math.max(achou.get(ch[0])||0,ch[0]===a?Math.max(n,.6):.5));else if(n>=CORTE&&n>(achou.get(a)||0))achou.set(a,n-(n-m<.04&&b!==a?.001:0))}
+ for(const p of partes.length>1?[...partes,tudo]:[tudo]){const [[a,n],[b,m]]=notas(SEMOI(p));const ja=aprendidas.get(p);if(ja){achou.set(ja,1);continue}if(!x.viuLink&&HOJE.test(p)&&!FALA.test(p)){achou.set('hoje',.7);continue}const ch=CHAVE.find(k=>k[1].test(p));if(ch&&!(n>=.6))achou.set(ch[0],Math.max(achou.get(ch[0])||0,ch[0]===a?Math.max(n,.6):.5));else if(n>=CORTE&&n>(achou.get(a)||0))achou.set(a,n-(n-m<.04&&b!==a?.001:0))}
  const q=dia(tudo,hoje);let l=[...achou].sort((a,b)=>b[1]-a[1]).map(k=>k[0]);
  if(l[0]==='parar'||l.includes('parar')&&l.length<3&&achou.get('parar')>.6)return sai('parar',['parar'],[],{ok:achou.get('parar')>.5});
  if(l.includes('tirar'))return sai('parar',['tirar'],[],{aviso:'Pediram para tirar algo do ar. Me avise para eu tirar.'});
