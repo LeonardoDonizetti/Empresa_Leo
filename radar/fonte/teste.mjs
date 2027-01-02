@@ -9,8 +9,10 @@ assert.equal(e({ websites: ['http://netflix.com'] }).situacao, 'com') // termina
 assert.equal(e({ names: { primary: 'Condomínio Bolos' }, basic_category: 'historic_site', taxonomy: null }), null)
 assert.equal(e({ operating_status: 'permanently_closed' }), null)
 assert.equal(e({ phones: ['+551161927060'] }).tel, '+5511961927060'); assert.equal(e({ phones: ['+5526718770'] }).tel, ''); assert.equal(e({ phones: ['+551120927060'] }).tel, '+551120927060')
-assert.equal(R.arruma([{ ...base, phones: ['+551120927060'] }, { ...base, names: { primary: 'Pad. Teste' }, phones: ['+551120927060'], websites: ['http://padteste.com.br'] }]).length, 1)
+assert.equal(R.arruma([e({ phones: ['+551120927060'] }), e({ names: { primary: 'Pad. Teste' }, phones: ['+551120927060'], websites: ['http://padteste.com.br'] })]).length, 1)
 assert(R.palpites(e({ names: { primary: 'A Poesia Pães' } })).includes('apoesiapaes.com.br'))
 const q = { type: 'Polygon', coordinates: [[[0, 0], [2, 0], [2, 2], [0, 2], [0, 0]]] }; assert(R.dentro(q, 1, 1)); assert(!R.dentro(q, 3, 1))
-assert(R.noCrm(e({ phones: ['+551120927060'] }), [{ nome: 'x', telefone: '+551120927060' }])); assert(!R.noCrm(e({}), [{ nome: 'Outra', telefone: '', whatsapp: '', instagram: '' }]))
+assert(R.indice([{ nome: 'x', telefone: '+551120927060' }])(e({ phones: ['+551120927060'] }))); assert(!R.indice([{ nome: 'Outra', telefone: '', whatsapp: '', instagram: '' }])(e({})))
+assert(R.indice([{ nome: 'PADARIA  teste', status: 'sem interesse' }])(e({}))) // quem dispensou não volta
+assert(R.chance(e({ phones: ['+5511961927060'] })) > R.chance(e({ phones: ['+551120927060'] })))
 console.log('regras ok')

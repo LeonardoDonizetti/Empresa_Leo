@@ -3,7 +3,7 @@ import { asyncBufferFromUrl, parquetMetadataAsync, parquetReadObjects } from 'hy
 import { decompress } from 'fzstd'
 
 const BASE = 'https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/'
-const MAX_BLOCOS = 40 // cada bloco tem uns 12 mil lugares e 1 MB
+const AVISA = 40, MAX_BLOCOS = 260 // cada bloco tem uns 12 mil lugares e 1,2 MB
 const compressors = { ZSTD: entrada => decompress(entrada) }
 const pega = async (u, o) => { const r = await fetch(u, o); if (!r.ok) throw new Error('fonte ' + r.status); return r }
 
@@ -44,19 +44,20 @@ const abre = a => abertos[a.url] ||= (async () => {
 
 const COLUNAS = ['confidence', 'websites', 'emails', 'socials', 'phones', 'brand', 'addresses', 'names', 'operating_status', 'basic_category', 'taxonomy', 'bbox']
 
-/** Lugares dentro da caixa [oeste, sul, leste, norte]. `anda(feitos, total)` informa o progresso. */
-export async function lugares(caixa, anda = () => {}) {
+/** Lugares dentro da caixa [oeste, sul, leste, norte], já passados por `usa` (null descarta). `anda(feitos, total)` informa o progresso. Área grande só com `tudo`. */
+export async function lugares(caixa, anda, usa, tudo, vale = () => true) {
   const ed = await achaEdicao(), alvos = []
   for (const q of await Promise.all(ed.arquivos.filter(a => cruza(a.caixa, caixa)).map(abre))) for (const b of q.blocos) if (cruza(b.caixa, caixa)) alvos.push([q, b])
   if (alvos.length > MAX_BLOCOS) throw new Error('grande')
+  if (alvos.length > AVISA && !tudo) throw Object.assign(new Error('confirma'), { mb: Math.ceil(alvos.length * 1.2 / 10) * 10 })
   let feitos = 0; anda(0, alvos.length); const sai = []
-  const fila = alvos.slice(), trabalha = async () => { for (let x; x = fila.shift();) {
+  const fila = alvos.slice(), trabalha = async () => { for (let x; vale() && (x = fila.shift());) {
     const [q, b] = x
     for (const l of await parquetReadObjects({ file: q.file, metadata: q.metadata, compressors, rowStart: b.de, rowEnd: b.ate, columns: COLUNAS })) {
       const lng = l.bbox.xmin, lat = l.bbox.ymin
-      if (lng >= caixa[0] && lng <= caixa[2] && lat >= caixa[1] && lat <= caixa[3]) sai.push({ ...l, lng, lat })
+      if (lng >= caixa[0] && lng <= caixa[2] && lat >= caixa[1] && lat <= caixa[3]) { const x = usa(l, lng, lat); if (x) sai.push(x) }
     }
-    anda(++feitos, alvos.length)
+    if (vale()) anda(++feitos, alvos.length)
   } }
   await Promise.all([1, 2, 3, 4].map(trabalha))
   return { edicao: ed.nome, lista: sai }

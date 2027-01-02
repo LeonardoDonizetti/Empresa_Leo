@@ -54,7 +54,7 @@ export function telefone(l) {
 const REDES_GRANDES = /\b(mc ?donald|burger king|subway|habib|bob'?s\b|sodie|fabrica de bolo|rei do mate|casa do pao de queijo|china in box|divino fogao|outback|starbucks|cacau show|kopenhagen|brasil cacau|o boticario|natura|smart ?fit|bluefit|drogasil|droga ?raia|drogaria sao paulo|carrefour|pao de acucar|extra hiper|assai|atacadao|dia supermercado|oxxo|petz|cobasi|cvc|localiza|kumon|wizard|ccaa|fisk|5 ?a ?sec|chilli beans|oticas carol|casas bahia|magazine luiza|americanas|renner|riachuelo|hering|pizza hut|domino'?s|spoleto|giraffas|espaco ?laser|odontocompany|sorridents|oral ?sin|ipiranga|petrobras|shell|ibis|accor)\b/
 
 /** Transforma o registro da Overture no que a tela usa, ou null se não serve. */
-export function empresa(l) {
+export function empresa(l, lng = l.lng, lat = l.lat) {
   const nome = (l.names?.primary || '').trim(), ramo = ramoDe(l)
   if (!nome || !ramo || /clos/.test(l.operating_status || '')) return null
   const sites = (l.websites || []).filter(Boolean), links = [...sites, ...(l.socials || [])], tel = telefone(l)
@@ -62,25 +62,27 @@ export function empresa(l) {
   const e = l.addresses?.[0] || {}, email = (l.emails || []).map(x => String(x).split('@')[1]?.toLowerCase()).find(d => d && !CORREIO.test(d))
   const insta = links.map(u => String(u).match(PERFIL)?.[1]).find(x => x && !/^(p|reel|reels|explore|stories|accounts)$/i.test(x)) || ''
   return {
-    id: limpa(nome).replace(/[^a-z0-9]+/g, '-') + '@' + l.lat.toFixed(4) + ',' + l.lng.toFixed(4),
-    nome, ramo, lat: l.lat, lng: l.lng, tel, cel: /^\+55\d\d9/.test(tel), insta,
+    id: limpa(nome).replace(/[^a-z0-9]+/g, '-') + '@' + lat.toFixed(4) + ',' + lng.toFixed(4),
+    nome, ramo, lat, lng, tel, cel: /^\+55\d\d9/.test(tel), insta,
     face: links.find(u => /facebook\.com\//i.test(u)) || '', site: proprio || '', situacao: proprio ? 'com' : sites.some(u => casa(u)) || insta ? 'rede' : 'sem',
     rua: e.freeform || '', cidade: e.locality || '', dominio: email || '', certeza: l.confidence || 0,
     grande: !!l.brand?.wikidata || REDES_GRANDES.test(limpa(nome))
   }
 }
 
+/** Quanto vale a pena chamar: Instagram ativo e celular ajudam mais. */
+export const chance = x => (x.insta ? 2 : 0) + (x.cel ? 1.5 : x.tel ? 1 : 0) + x.certeza
+
 /** Tira repetidas (mesmo telefone, ou mesmo nome a menos de 150 m) e ordena pelas melhores de chamar. */
 export function arruma(lista) {
-  const nota = x => (x.insta ? 2 : 0) + (x.cel ? 1.5 : x.tel ? 1 : 0) + x.certeza
-  const l = lista.map(empresa).filter(Boolean).sort((a, b) => (b.site ? 1 : 0) - (a.site ? 1 : 0) || nota(b) - nota(a))
+  const nota = chance, l = lista.slice().sort((a, b) => (b.site ? 1 : 0) - (a.site ? 1 : 0) || nota(b) - nota(a))
   const tels = new Map(), nomes = new Map(), sai = []
   for (const x of l) { // as com site vêm antes: se a cópia sem site tem o mesmo telefone, ela sai
     const n = limpa(x.nome).replace(/[^a-z0-9]/g, ''), perto = (nomes.get(n) || []).some(y => Math.abs(y.lat - x.lat) < .00135 && Math.abs(y.lng - x.lng) < .00145)
     if (x.tel && tels.has(x.tel) || perto) continue
     if (x.tel) tels.set(x.tel, x); nomes.set(n, [...(nomes.get(n) || []), x]); sai.push(x)
   }
-  for (const v of nomes.values()) if (v.length > 3) for (const x of v) x.grande = true // mesmo nome em 4 pontos da área: rede
+  for (const v of nomes.values()) if (v.length > (l.length > 8000 ? 9 : 3)) for (const x of v) x.grande = true // mesmo nome em muitos pontos: rede. Em cidade grande o nome comum se repete mais
   return sai.sort((a, b) => nota(b) - nota(a))
 }
 
@@ -97,8 +99,10 @@ export function dentro(g, lng, lat) {
   return (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).some(([fora, ...furos]) => anel(fora) && !furos.some(anel))
 }
 
-/** Já está no CRM? Compara telefone, Instagram e nome. */
-export function noCrm(x, contatos) {
-  const n = limpa(x.nome).replace(/[^a-z0-9]/g, '')
-  return contatos.find(c => x.tel && [soN(c.telefone), soN(c.whatsapp)].includes(soN(x.tel)) || x.insta && limpa(c.instagram) === limpa(x.insta) || c.mapa === x.id || limpa(c.nome).replace(/[^a-z0-9]/g, '') === n)
+const so = s => limpa(s).replace(/[^a-z0-9]/g, '')
+/** Índice do CRM: devolve uma função que diz se a empresa já está lá, por telefone, Instagram, nome ou lugar. */
+export function indice(contatos) {
+  const m = new Map(), poe = (k, v, c) => v && m.set(k + v, c)
+  for (const c of contatos) { poe('t', soN(c.telefone), c); poe('t', soN(c.whatsapp), c); poe('i', limpa(c.instagram), c); poe('n', so(c.nome), c); poe('m', c.mapa, c) }
+  return x => x.tel && m.get('t' + soN(x.tel)) || x.insta && m.get('i' + limpa(x.insta)) || m.get('m' + x.id) || m.get('n' + so(x.nome))
 }
