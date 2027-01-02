@@ -38,3 +38,4 @@
 .tela-radar #barra{display:none}
 @media(prefers-reduced-motion:reduce){#radar *{animation:none!important;transition:none!important}}
 #radar .rs{scroll-margin-top:10px}
+#radar .rf{overflow-x:hidden}
